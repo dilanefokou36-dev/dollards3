@@ -1,0 +1,535 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning}
+
+\geometry{top=2cm,bottom=2cm,left=2.5cm,right=2.5cm}
+\setstretch{1.2}
+
+\definecolor{accentcolor}{HTML}{ff6944}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyhead[L]{\color{accentcolor}\textbf{BookStore Business Core}}
+\fancyhead[R]{\textbf{Descriptions des cas d'utilisation}}
+\fancyfoot[C]{\thepage}
+
+\titleformat{\section}{\Large\bfseries\color{accentcolor}}{}{0em}{}[\vspace{-0.3cm}\rule{\textwidth}{0.5pt}]
+\titleformat{\subsection}{\large\bfseries\color{accentcolor!80!black}}{}{0em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\itshape}{}{0em}{}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+
+\vspace*{3cm}
+
+{\color{accentcolor}\rule{\textwidth}{2pt}}\\[0.5cm]
+{\Huge \bfseries BookStore Business Core}\\[0.5cm]
+{\Large Descriptions détaillées des cas d'utilisation}\\[0.3cm]
+{\color{accentcolor}\rule{\textwidth}{2pt}}\\[1.5cm]
+
+\vspace{1cm}
+
+\begin{tabular}{ll}
+\textbf{Projet} & Plateforme d'information sur le métier de libraire au Cameroun \\
+\textbf{Diagramme} & Diagramme de cas d'utilisation UML \\
+\textbf{Nombre d'UC} & 12 \\
+\textbf{Acteurs} & Visiteur, Administrateur, Système de ChatBot \\
+\end{tabular}
+
+\vfill
+
+{\small Document généré le \today}
+
+\end{center}
+\end{titlepage}
+
+\newpage
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+Ce document présente les descriptions textuelles détaillées des 12 cas d'utilisation du projet \textbf{BookStore Business Core}. Chaque fiche comprend les informations suivantes :
+
+\begin{itemize}
+    \item \textbf{Acteur} : personne ou système qui interagit avec le cas
+    \item \textbf{Description} : résumé du cas
+    \item \textbf{Précondition} : état requis avant l'exécution
+    \item \textbf{Déclencheur} : événement qui initie le cas
+    \item \textbf{Scénario nominal} : déroulement normal
+    \item \textbf{Postcondition} : état après exécution réussie
+    \item \textbf{Extensions} : variantes ou cas d'erreur
+\end{itemize}
+
+\vspace{0.5cm}
+
+\subsection*{Acteurs du système}
+
+\begin{tabularx}{\textwidth}{@{}p{3.5cm}X@{}}
+\toprule
+\textbf{Acteur} & \textbf{Description} \\
+\midrule
+Visiteur & Utilisateur consultant les pages d'information, interagissant avec le chatbot et le formulaire de contact. Aucune authentification requise. \\
+\midrule
+Administrateur & Gère le contenu (fichiers JSON), supervise le chatbot et consulte les messages du formulaire de contact. Accès via le dépôt GitHub. \\
+\midrule
+Système de ChatBot & Sous-système automatisé qui traite les questions et génère des réponses depuis la FAQ locale ou via l'API OpenRouter (IA). \\
+\bottomrule
+\end{tabularx}
+
+\newpage
+
+\section{Acteur : Visiteur}
+
+\subsubsection{UC01 -- Consulter l'accueil}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\arraybackslash}p{3.5cm}X@{}}
+\toprule
+Acteur & Visiteur \\
+\midrule
+Description & Le visiteur accède à la page d'accueil et visualise le carrousel automatique (5 slides), les 4 cartes d'accès rapide et la section « Le libraire au Cameroun ». \\
+\midrule
+Précondition & Aucune \\
+\midrule
+Déclencheur & Saisie de l'URL ou clic sur le logo \\
+\midrule
+Scénario nominal &
+1. Le système charge la page d'accueil \\
+2. Le carrousel défile automatiquement (intervalle 5,5 secondes) \\
+3. Le visiteur peut naviguer via les flèches ou les points indicateurs \\
+4. Le visiteur survole le carrousel → la lecture se met en pause \\
+5. Le visiteur clique sur une carte → redirection vers la page correspondante \\
+\midrule
+Postcondition & Le visiteur a une vue d'ensemble de la plateforme \\
+\midrule
+Extensions & Aucune \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8cm}
+
+\subsubsection{UC02 -- Consulter le métier de libraire}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\arraybackslash}p{3.5cm}X@{}}
+\toprule
+Acteur & Visiteur \\
+\midrule
+Description & Le visiteur parcourt la page présentant la définition du métier, les 4 types de libraires (indépendant, grande surface, CLAC, institutionnel) et les 5 conditions de travail (horaires, environnement, statut, régime fiscal, contraintes). \\
+\midrule
+Précondition & Aucune \\
+\midrule
+Déclencheur & Clic sur « Métier » dans le menu de navigation \\
+\midrule
+Scénario nominal &
+1. Le visiteur clique sur le lien « Métier » \\
+2. Le système affiche la page avec hero image \\
+3. La définition du métier s'affiche sous forme de liste \\
+4. Les 4 catégories de libraires sont présentées avec images et descriptions \\
+5. Les 5 conditions de travail sont affichées dans un tableau \\
+\midrule
+Postcondition & Le visiteur connaît les bases du métier de libraire au Cameroun \\
+\midrule
+Extensions & Aucune \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8cm}
+
+\subsubsection{UC03 -- Consulter la formation et compétences}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\arraybackslash}p{3.5cm}X@{}}
+\toprule
+Acteur & Visiteur \\
+\midrule
+Description & Le visiteur consulte les 7 parcours de formation (du Baccalauréat au Master, incluant les formations professionnelles et informelles) et les 8 compétences requises pour exercer le métier de libraire au Cameroun. \\
+\midrule
+Précondition & Aucune \\
+\midrule
+Déclencheur & Clic sur « Formation » dans le menu de navigation \\
+\midrule
+Scénario nominal &
+1. Le visiteur clique sur le lien « Formation » \\
+2. Le système affiche la page avec l'introduction \\
+3. Les 7 diplômes et parcours sont affichés (niveau, nom, compétences acquises) \\
+4. Les 8 compétences requises sont listées \\
+\midrule
+Postcondition & Le visiteur connaît les voies d'accès au métier et les compétences attendues \\
+\midrule
+Extensions & Aucune \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8cm}
+
+\subsubsection{UC04 -- Consulter les outils du métier}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\arraybackslash}p{3.5cm}X@{}}
+\toprule
+Acteur & Visiteur \\
+\midrule
+Description & Le visiteur découvre les 7 catégories d'outils professionnels : logiciels de gestion, Dilicom/Tite-Live, Mobile Money, plateformes e-commerce locales, réseaux sociaux, gestion des importations et éditeurs locaux. \\
+\midrule
+Précondition & Aucune \\
+\midrule
+Déclencheur & Clic sur « Outils » dans le menu de navigation \\
+\midrule
+Scénario nominal &
+1. Le visiteur clique sur le lien « Outils » \\
+2. Le système affiche la page d'introduction \\
+3. Les 7 outils sont présentés sous forme de cartes (nom, catégorie, description, image) \\
+\midrule
+Postcondition & Le visiteur connaît les outils requis pour exercer le métier \\
+\midrule
+Extensions & Aucune \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8cm}
+
+\subsubsection{UC05 -- Consulter la galerie}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\arraybackslash}p{3.5cm}X@{}}
+\toprule
+Acteur & Visiteur \\
+\midrule
+Description & Le visiteur parcourt la galerie d'images organisée en grille masonry avec 9 images accompagnées de légendes, lieux et crédits photographiques. \\
+\midrule
+Précondition & Aucune \\
+\midrule
+Déclencheur & Clic sur « Galerie » dans le menu de navigation \\
+\midrule
+Scénario nominal &
+1. Le visiteur clique sur le lien « Galerie » \\
+2. Le système affiche les images en grille à hauteurs variables \\
+3. Le visiteur peut faire défiler la page pour voir toutes les images \\
+4. Sur mobile, la grille s'adapte à 2 colonnes ; sur desktop à 3 colonnes \\
+\midrule
+Postcondition & Le visiteur a exploré les visuels illustrant le projet \\
+\midrule
+Extensions & Aucune \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8cm}
+
+\subsubsection{UC06 -- Consulter la FAQ}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\arraybackslash}p{3.5cm}X@{}}
+\toprule
+Acteur & Visiteur \\
+\midrule
+Description & Le visiteur parcourt les questions fréquentes intégrées dans le chatbot. La FAQ locale contient plus de 40 entrées couvrant : salaire, formation, importation, TVA, marges, auteurs camerounais, ouverture de librairie, etc. \\
+\midrule
+Précondition & Le chatbot est ouvert \\
+\midrule
+Déclencheur & Ouverture de la fenêtre du chatbot \\
+\midrule
+Scénario nominal &
+1. Le visiteur clique sur le bouton flottant du chatbot \\
+2. Le système affiche la fenêtre de chat \\
+3. Des questions suggérées s'affichent sous forme de boutons \\
+4. Le visiteur clique sur une question suggérée \\
+5. Le système affiche la réponse depuis la FAQ locale \\
+\midrule
+Postcondition & Le visiteur obtient une réponse immédiate sans solliciter l'IA \\
+\midrule
+Extensions & Aucune \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8cm}
+
+\subsubsection{UC07 -- Poser une question au ChatBot}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\arraybackslash}p{3.5cm}X@{}}
+\toprule
+Acteur & Visiteur \\
+\midrule
+Description & Le visiteur saisit une question libre dans le chatbot. Le système cherche d'abord dans la FAQ locale (40+ entrées). Si aucune correspondance n'est trouvée, il interroge l'IA via l'API OpenRouter (Gemma 4) pour générer une réponse contextuelle. \\
+\midrule
+Précondition & La fenêtre du chatbot est ouverte \\
+\midrule
+Déclencheur & Saisie d'un message dans le champ de texte et appui sur Envoyer \\
+\midrule
+Scénario nominal &
+1. Le visiteur tape sa question dans le champ de saisie \\
+2. Le système affiche « ChatBot tape... » \\
+3. Le système cherche dans la FAQ locale par mot-clé \\
+4. Si une correspondance est trouvée → la réponse FAQ s'affiche \\
+5. Si aucune correspondance → le système appelle l'API OpenRouter \\
+6. La réponse générée par l'IA s'affiche dans la conversation \\
+\midrule
+Postcondition & Le visiteur reçoit une réponse à sa question \\
+\midrule
+Extensions &
+4a. API OpenRouter indisponible → message d'indisponibilité \\
+4b. Timeout de l'API → message de résilience \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8cm}
+
+\subsubsection{UC08 -- Envoyer un message}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\arraybackslash}p{3.5cm}X@{}}
+\toprule
+Acteur & Visiteur \\
+\midrule
+Description & Le visiteur remplit le formulaire de contact (nom, email, message) et le soumet. L'email est envoyé à l'administrateur via Nodemailer (SMTP Gmail). En l'absence de configuration SMTP, le système fonctionne en mode démonstration. \\
+\midrule
+Précondition & Aucune \\
+\midrule
+Déclencheur & Clic sur le bouton « Envoyer » du formulaire \\
+\midrule
+Scénario nominal &
+1. Le visiteur saisit son nom, son email et son message \\
+2. Le système valide les champs côté client (email valide, champs non vides) \\
+3. Le système envoie une requête POST à /api/contact \\
+4. Le serveur transmet l'email via le transport SMTP \\
+5. Un message de confirmation « Message envoyé avec succès » s'affiche \\
+\midrule
+Postcondition & Le message est transmis à l'administrateur \\
+\midrule
+Extensions &
+2a. Champs invalides → messages d'erreur individuels \\
+4a. SMTP non configuré → mode démo : simulation d'envoi \\
+\bottomrule
+\end{tabularx}
+
+\newpage
+
+\section{Acteur : Administrateur}
+
+\subsubsection{UC09 -- Gérer le contenu informatif}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\arraybackslash}p{3.5cm}X@{}}
+\toprule
+Acteur & Administrateur \\
+\midrule
+Description & L'administrateur modifie les fichiers JSON dans le dossier public/content-fr/ pour mettre à jour les textes, images, statistiques et données des 14 pages thématiques. Les modifications sont déployées automatiquement via Vercel après un push sur GitHub. \\
+\midrule
+Précondition & Accès au dépôt GitHub \\
+\midrule
+Déclencheur & Besoin de mettre à jour le contenu d'une page \\
+\midrule
+Scénario nominal &
+1. L'administrateur ouvre le fichier JSON de la page concernée \\
+2. Il modifie les champs nécessaires (textes, URLs d'images, données) \\
+3. Il sauvegarde le fichier \\
+4. Il commit les changements avec un message descriptif \\
+5. Il push sur la branche de déploiement \\
+6. Vercel détecte le push et redéploie automatiquement le site \\
+\midrule
+Postcondition & Le contenu du site est mis à jour et accessible en production \\
+\midrule
+Extensions & Aucune \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8cm}
+
+\subsubsection{UC10 -- Gérer le formulaire de contact}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\arraybackslash}p{3.5cm}X@{}}
+\toprule
+Acteur & Administrateur \\
+\midrule
+Description & L'administrateur consulte et traite les messages reçus via le formulaire de contact. Les messages sont envoyés à l'adresse Gmail configurée dans les variables d'environnement. \\
+\midrule
+Précondition & SMTP configuré avec une adresse Gmail valide \\
+\midrule
+Déclencheur & Réception d'un nouveau message de la part d'un visiteur \\
+\midrule
+Scénario nominal &
+1. Un visiteur soumet le formulaire de contact \\
+2. L'email est transmis via Nodemailer à l'adresse configurée \\
+3. L'administrateur reçoit l'email dans sa boîte de réception Gmail \\
+4. L'administrateur lit le message et peut y répondre directement \\
+\midrule
+Postcondition & La demande du visiteur est traitée \\
+\midrule
+Extensions & Aucune \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8cm}
+
+\subsubsection{UC11 -- Superviser le ChatBot}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\arraybackslash}p{3.5cm}X@{}}
+\toprule
+Acteur & Administrateur \\
+\midrule
+Description & L'administrateur supervise le fonctionnement du chatbot : il peut enrichir la FAQ locale (ajout, modification ou suppression de questions-réponses), vérifier la clé API OpenRouter et tester les réponses en environnement de développement. \\
+\midrule
+Précondition & Accès au dépôt GitHub \\
+\midrule
+Déclencheur & Nouvelle question récurrente ou dysfonctionnement du chatbot \\
+\midrule
+Scénario nominal &
+1. L'administrateur identifie une question fréquente non couverte par la FAQ \\
+2. Il ajoute la question et sa réponse dans la structure de données FAQ \\
+3. Il met à jour la clé API OpenRouter si nécessaire \\
+4. Il teste le chatbot en mode développement \\
+5. Il commit et push les modifications \\
+\midrule
+Postcondition & Le chatbot répond correctement aux nouvelles questions \\
+\midrule
+Extensions &
+2a. API OpenRouter change → mise à jour de l'URL et du modèle dans le code \\
+\bottomrule
+\end{tabularx}
+
+\newpage
+
+\section{Acteur : Système de ChatBot}
+
+\subsubsection{UC12 -- Répondre aux questions}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\arraybackslash}p{3.5cm}X@{}}
+\toprule
+Acteur & Système de ChatBot \\
+\midrule
+Description & Le système traite les questions soumises par le visiteur selon un processus en deux étapes : recherche dans la FAQ locale (40+ entrées structurées) puis, si nécessaire, appel à l'IA via l'API OpenRouter (Gemma 4) pour une réponse générative contextuelle. \\
+\midrule
+Précondition & Une question a été soumise par le visiteur \\
+\midrule
+Déclencheur & Soumission d'un message par le visiteur \\
+\midrule
+Scénario nominal &
+1. Le système reçoit la question du visiteur \\
+2. Il normalise la requête (minuscules, suppression des accents) \\
+3. Il recherche dans la FAQ locale par correspondance de mots-clés \\
+4. Si une entrée FAQ correspond → il retourne la réponse prédéfinie \\
+5. Si aucune correspondance → il construit un prompt contextuel \\
+6. Il envoie une requête POST à l'API OpenRouter \\
+7. Il reçoit la réponse générée par le modèle Gemma 4 \\
+8. Il formate et retourne la réponse au visiteur \\
+\midrule
+Postcondition & Une réponse est affichée dans la conversation \\
+\midrule
+Extensions &
+3a. Plusieurs correspondances FAQ → retourne la plus pertinente \\
+6a. API retourne 429 (rate limit) → message d'attente \\
+6b. API retourne 5xx → message d'indisponibilité \\
+6c. Timeout > 10 secondes → message de résilience \\
+\bottomrule
+\end{tabularx}
+
+\newpage
+
+\section{Tableau récapitulatif}
+
+\begin{tabularx}{\textwidth}{@{}c c X@{}}
+\toprule
+\textbf{UC} & \textbf{Acteur} & \textbf{Intitulé} \\
+\midrule
+UC01 & Visiteur & Consulter l'accueil \\
+UC02 & Visiteur & Consulter le métier de libraire \\
+UC03 & Visiteur & Consulter la formation et compétences \\
+UC04 & Visiteur & Consulter les outils du métier \\
+UC05 & Visiteur & Consulter la galerie \\
+UC06 & Visiteur & Consulter la FAQ \\
+UC07 & Visiteur & Poser une question au ChatBot \\
+UC08 & Visiteur & Envoyer un message \\
+UC09 & Administrateur & Gérer le contenu informatif \\
+UC10 & Administrateur & Gérer le formulaire de contact \\
+UC11 & Administrateur & Superviser le ChatBot \\
+UC12 & Système de ChatBot & Répondre aux questions \\
+\bottomrule
+\end{tabularx}
+
+\vspace{1cm}
+
+\subsection*{Relations entre cas d'utilisation}
+
+\begin{tabularx}{\textwidth}{@{}X@{}}
+\hline
+\multicolumn{1}{c}{\textbf{Relations}} \\
+\hline
+UC08 (Envoyer un message) : formulaire accessible depuis la page d'accueil et le footer \\
+UC07 (Poser une question) → UC12 (Répondre aux questions) : le chatbot délègue au système \\
+UC09 (Gérer le contenu) → UC01 à UC05 : toute modification JSON met à jour ces pages \\
+UC11 (Superviser ChatBot) → UC12 : l'admin configure le système de chatbot \\
+\hline
+\end{tabularx}
+
+\newpage
+
+\section{Diagramme de cas d'utilisation}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    actor/.style={draw, cylinder, shape border rotate=90, minimum width=0.7cm, minimum height=1.1cm, fill=accentcolor!5},
+    usecase/.style={draw, ellipse, minimum width=2.2cm, minimum height=0.5cm, fill=accentcolor!15},
+    every node/.style={font=\footnotesize}
+]
+
+% Cadre système
+\draw[fill=accentcolor!5, rounded corners] (0, -3.5) rectangle (13, 4.5);
+\node[below] at (6.5, 4.5) {\textbf{Plateforme BookStore Business Core}};
+
+% Acteurs
+\node[actor] at (-1.5, 2.5) (visiteur) {};
+\node at (-1.5, 1) {\textbf{Visiteur}};
+
+\node[actor] at (-1.5, -1.5) (admin) {};
+\node at (-1.5, -3) {\textbf{Administrateur}};
+
+\node[draw, rectangle, rounded corners, fill=accentcolor!10] at (11.5, -1) (chatbot) {\textbf{Système de\\ChatBot}};
+
+% UC Visiteur
+\node[usecase] at (3, 3.8) (uc1) {Consulter accueil};
+\node[usecase] at (5.5, 3.8) (uc2) {Consulter métier};
+\node[usecase] at (8, 3.8) (uc3) {Consulter formation};
+\node[usecase] at (3.5, 2.2) (uc4) {Consulter outils};
+\node[usecase] at (6, 2.2) (uc5) {Consulter galerie};
+\node[usecase] at (8.5, 2.2) (uc6) {Consulter FAQ};
+\node[usecase] at (4, 0.6) (uc7) {Poser question};
+\node[usecase] at (7, 0.6) (uc8) {Envoyer message};
+
+% UC Admin
+\node[usecase] at (3.5, -1.5) (uc9) {Gérer contenu};
+\node[usecase] at (6, -1.5) (uc10) {Gérer contact};
+\node[usecase] at (8.5, -1.5) (uc11) {Superviser ChatBot};
+
+% UC Système
+\node[usecase] at (11.5, -2.5) (uc12) {Répondre aux\\questions};
+
+% Flèches Visiteur
+\draw[->] (visiteur.east) -- (uc1.west);
+\draw[->] (visiteur.east) -- (uc2.west);
+\draw[->] (visiteur.east) -- (uc3.west);
+\draw[->] (visiteur.east) -- (uc4.west);
+\draw[->] (visiteur.east) -- (uc5.west);
+\draw[->] (visiteur.east) -- (uc6.west);
+\draw[->] (visiteur.east) -- (uc7.west);
+\draw[->] (visiteur.east) -- (uc8.west);
+
+% Flèches Admin
+\draw[->] (admin.east) -- (uc9.west);
+\draw[->] (admin.east) -- (uc10.west);
+\draw[->] (admin.east) -- (uc11.west);
+
+% Relation ChatBot
+\draw[->] (uc7.east) -- (11.5, 0.6) -- (uc12.north);
+\draw[<-] (chatbot.west) -- (uc12.east);
+
+% Inclusion
+\draw[->, dashed] (uc6.east) -- (uc7.east);
+\node[above, font=\tiny] at (7.5, 0.6) {« include »};
+
+\end{tikzpicture}
+}
+\caption{Diagramme de cas d'utilisation — BookStore Business Core}
+\label{fig:usecase}
+\end{figure}
+
+\end{document}

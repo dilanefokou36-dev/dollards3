@@ -1,0 +1,1166 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{textcomp}
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage{multirow}
+
+\geometry{top=2cm,bottom=2cm,left=2.5cm,right=2.5cm}
+\setstretch{1.2}
+
+% TikZ libraries
+\usetikzlibrary{shapes.geometric, arrows, positioning, fit, backgrounds, calc}
+\usetikzlibrary{decorations.pathmorphing, decorations.markings}
+\usetikzlibrary{shadows, shapes.multipart}
+
+% Colors
+\definecolor{accentcolor}{HTML}{ff6944}
+\definecolor{umlbg}{HTML}{f8f9fa}
+\definecolor{umlborder}{HTML}{dee2e6}
+\definecolor{umltext}{HTML}{212529}
+\definecolor{actorcolor}{HTML}{e9ecef}
+\definecolor{usecasecolor}{HTML}{d4edda}
+\definecolor{systemboundary}{HTML}{cce5ff}
+\definecolor{classcolor}{HTML}{fff3cd}
+\definecolor{interfacecolor}{HTML}{d1ecf1}
+
+% Section formatting
+\titleformat{\part}{\Huge\bfseries\color{accentcolor}}{}{0em}{}[\vspace{-0.3cm}\rule{\textwidth}{1pt}]
+\titleformat{\section}{\Large\bfseries\color{accentcolor}}{}{0em}{}[\vspace{-0.3cm}\rule{\textwidth}{0.5pt}]
+\titleformat{\subsection}{\large\bfseries}{}{0em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\itshape}{}{0em}{}
+
+% TColorBox style
+\newtcolorbox{themestyle}[1][]{
+  colback=accentcolor!5,
+  colframe=accentcolor,
+  arc=4pt,
+  #1
+}
+
+% Listings
+\lstdefinestyle{typescript}{
+  language=JavaScript,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  stringstyle=\color{orange},
+  morekeywords={import, export, from, const, let, var, function, return, if, else, async, await, interface, type, typeof, extends, implements, default, null, undefined, true, false},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  stepnumber=1,
+  numbersep=5pt,
+  showstringspaces=false,
+  tabsize=2,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!5}
+}
+
+\lstset{
+  inputencoding=utf8,
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {ù}{{\`u}}1 {É}{{\'E}}1 {È}{{\`E}}1 {À}{{\`A}}1 {ç}{{\c{c}}}1 {œ}{{\oe}}1,
+  frame=single,
+  backgroundcolor=\color{gray!5}
+}
+
+\begin{document}
+
+% ==========================================
+% PAGE DE GARDE
+% ==========================================
+\begin{titlepage}
+\begin{center}
+
+\includegraphics[width=3cm]{logo4.png}\\[0.5cm]
+
+\textsc{\large République du Cameroun}\\[0.2cm]
+\textsc{\normalsize Paix -- Travail -- Patrie}\\[1cm]
+
+\textsc{\large Université de Yaoundé I}\\[0.3cm]
+\textsc{\large École Nationale Supérieure Polytechnique de Yaoundé}\\[0.2cm]
+Département de Génie Informatique\\[1.5cm]
+
+\rule{\textwidth}{1.5pt}\\[0.4cm]
+{\Huge \bfseries BookStore Business Core}\\[0.5cm]
+{\Large Plateforme d'information sur le métier de libraire au Cameroun}\\[0.3cm]
+\rule{\textwidth}{1.5pt}\\[1.5cm]
+
+{\large \textbf{Rapport de Projet}}\\[0.5cm]
+{\large 3\textsuperscript{e} année — Génie Informatique (3GI)}\\[1cm]
+
+\begin{tabular}{ll}
+\textbf{Présenté par :} & \hspace{3cm} \\
+\textbf{Encadré par :} & \\
+\end{tabular}
+
+\vfill
+{\small Année académique 2025/2026}
+
+\end{center}
+\end{titlepage}
+
+% ==========================================
+% TABLE DES MATIÈRES
+% ==========================================
+\newpage
+\tableofcontents
+\newpage
+
+% ==========================================
+% INTRODUCTION
+% ==========================================
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+\subsection*{1.1 Contexte et problématique}
+
+Dans un monde où l'information numérique devient le principal vecteur de connaissance, le métier de libraire — pilier essentiel de la chaîne du livre — reste méconnu du grand public, particulièrement dans le contexte camerounais et africain.
+
+Le Cameroun présente un paysage éditorial et commercial spécifique :
+\begin{itemize}
+    \item \textbf{80\% des livres sont importés} de France, avec des délais maritimes de 4 à 8 semaines ;
+    \item \textbf{TVA de 19,25\%} sur les livres importés, contre 5,5\% en France ;
+    \item \textbf{Faible pouvoir d'achat} : SMIG à 42 000 FCFA, un livre coûte entre 5 000 et 15 000 FCFA ;
+    \item \textbf{Saisonnalité extrême} : 40 à 60\% du chiffre d'affaires concentré sur août-octobre (rentrée scolaire) ;
+    \item \textbf{Concurrence du secteur informel} : photocopies illégales, contrefaçon, marché parallèle ;
+    \item \textbf{Absence de formation spécifique} au métier de libraire dans le système éducatif camerounais.
+\end{itemize}
+
+Face à ce constat, le projet \textbf{BookStore Business Core} est né de la nécessité de créer une plateforme web centralisée qui documente, analyse et valorise le métier de libraire au Cameroun.
+
+\subsection*{1.2 Objectifs généraux du système}
+
+\begin{enumerate}
+    \item Documenter l'ensemble des dimensions du métier de libraire (définition, formation, quotidien, difficultés, économie, outils, espaces) ;
+    \item Modéliser la chaîne du livre camerounaise et ses flux financiers ;
+    \item Informatiser les règles métier sous forme de protocoles formels ;
+    \item Transposer les concepts de réseaux au domaine métier (émetteur/récepteur, protocoles, messages) ;
+    \item Offrir une expérience interactive via un chatbot intelligent (FAQ locale + IA) ;
+    \item Assurer l'accessibilité et le responsive design sur tous les supports.
+\end{enumerate}
+
+\subsection*{1.3 Périmètre du projet}
+
+\textbf{Dans le périmètre :}
+\begin{itemize}
+    \item 14 pages thématiques d'information sur le métier de libraire ;
+    \item Chatbot avec FAQ locale (40+ questions) et fallback IA (OpenRouter) ;
+    \item Formulaire de contact avec envoi d'email (Nodemailer) ;
+    \item Galerie d'images interactive ;
+    \item Carrousel d'accueil automatique ;
+    \item Architecture headless (contenu externalisé en JSON).
+\end{itemize}
+
+\textbf{Hors périmètre :}
+\begin{itemize}
+    \item Transactions e-commerce ;
+    \item Gestion de stock temps réel ;
+    \item Comptes utilisateurs et authentification ;
+    \item Base de données relationnelle.
+\end{itemize}
+
+\newpage
+
+% ==========================================
+% PARTIE 1 : CAHIER DE CHARGE
+% ==========================================
+\part{Cahier de charge}
+
+\section{Contexte et objectifs}
+
+\subsection{Contexte général}
+
+Le métier de libraire constitue un maillon essentiel de la chaîne du livre. Le projet \textbf{BookStore Business Core} est une plateforme web d'information exhaustive dédiée à ce métier, développée dans le cadre de la formation en Génie Informatique à l'École Nationale Supérieure Polytechnique de Yaoundé.
+
+\subsection{Objectifs du cahier de charge}
+
+Ce document a pour objectifs de :
+\begin{itemize}
+    \item Définir le contexte et les objectifs du projet ;
+    \item Identifier les acteurs intervenant dans le système ;
+    \item Spécifier l'ensemble des fonctionnalités attendues ;
+    \item Fixer les contraintes techniques et non fonctionnelles.
+\end{itemize}
+
+\section{Acteurs du système}
+
+\begin{longtable}{@{}p{3.5cm}p{4cm}p{5.5cm}@{}}
+\toprule
+\textbf{Acteur} & \textbf{Type} & \textbf{Description} \\
+\midrule
+Visiteur & Acteur primaire & Consulte les pages, interagit avec le chatbot, envoie des messages \\
+Administrateur & Acteur primaire & Gère le contenu via les fichiers JSON \\
+Chatbot IA & Système externe & API OpenRouter (Gemma 4) \\
+Service SMTP & Système externe & Serveur Gmail (Nodemailer) \\
+\bottomrule
+\end{longtable}
+
+\section{Spécifications fonctionnelles}
+
+\subsection{Module navigation}
+
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{ID} & \textbf{Fonction} & \textbf{Description} \\
+\midrule
+F-NAV-01 & Menu principal & Barre de navigation responsive avec 14 liens \\
+F-NAV-02 & Hamburger mobile & Menu replié en icône sur écrans < 768px \\
+F-NAV-03 & Indicateur actif & Mise en évidence de la page active \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Pages thématiques}
+
+\begin{enumerate}
+    \item \textbf{Accueil} : Carrousel, cartes rapides, section focus, teaser e-commerce
+    \item \textbf{Métier} : Définition, 4 types de libraires, 5 conditions de travail
+    \item \textbf{Quotidien} : Emploi du temps, 4 réalités, témoignage, vidéo
+    \item \textbf{Difficultés} : 6 défis avec impact, 7 solutions
+    \item \textbf{Formation} : 7 parcours (Bac à Master), 8 compétences
+    \item \textbf{Espaces} : 7 types d'espaces avec exemples camerounais
+    \item \textbf{Produits} : 11 types de produits, 9 services
+    \item \textbf{Achats} : Circuit 5 étapes, flux financiers (10 000 FCFA), 5 moyens de paiement
+    \item \textbf{Économie} : 6 leviers, répartition des revenus
+    \item \textbf{Outils} : 7 outils professionnels
+    \item \textbf{Réseau} : Mapping réseau-métier (8 concepts), 6 acteurs
+    \item \textbf{Protocoles} : 7 règles métier formalisées
+    \item \textbf{Galerie} : 9 images en grille masonry
+    \item \textbf{Contact} : Formulaire nom, email, message
+\end{enumerate}
+
+\subsection{Module ChatBot}
+
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{ID} & \textbf{Fonction} & \textbf{Description} \\
+\midrule
+F-CB-01 & Bouton flottant & Icône chat fixée en bas à droite \\
+F-CB-02 & Fenêtre de chat & Interface avec historique \\
+F-CB-03 & FAQ locale & 40+ questions-réponses prédéfinies \\
+F-CB-04 & Fallback IA & OpenRouter Gemma 4 \\
+F-CB-05 & Questions rapides & Boutons de questions suggérées \\
+F-CB-06 & Gestion d'erreurs & Message si API indisponible \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Module contact}
+
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{ID} & \textbf{Fonction} & \textbf{Description} \\
+\midrule
+F-CT-01 & Formulaire & Champs : nom, email, message \\
+F-CT-02 & Validation & Validation côté client \\
+F-CT-03 & Envoi SMTP & Nodemailer Gmail \\
+F-CT-04 & Mode démo & Simulation si SMTP non configuré \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Module galerie et carrousel}
+
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{ID} & \textbf{Fonction} & \textbf{Description} \\
+\midrule
+F-GAL-01 & Grille masonry & Affichage 9 images à hauteurs variables \\
+F-GAL-02 & Carrousel auto & Défilement 5,5s avec pause au survol \\
+F-GAL-03 & Contrôles & Flèches et points indicateurs \\
+\bottomrule
+\end{tabularx}
+
+\section{Spécifications non fonctionnelles}
+
+\begin{longtable}{@{}p{2cm}p{4cm}p{7cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Exigence} & \textbf{Description} \\
+\midrule
+NF-PERF-01 & Performance & Pages < 3s, API < 5s \\
+NF-PERF-02 & ISR & Regénération statique incrémentale (60s) \\
+NF-SEC-01 & HTTPS & Chiffrement TLS (Vercel) \\
+NF-SEC-02 & Env vars & Clés API en variables d'environnement \\
+NF-COMP-01 & Navigateurs & Chrome, Firefox, Safari, Edge \\
+NF-COMP-02 & Responsive & 320px à 2560px \\
+NF-MAINT-01 & Code typé & TypeScript strict \\
+NF-MAINT-02 & Headless & Contenu en JSON séparé du code \\
+\bottomrule
+\end{longtable}
+
+\section{Contraintes techniques}
+
+\begin{itemize}
+    \item \textbf{Framework} : Next.js 14 (App Router, Server Components)
+    \item \textbf{Langage} : TypeScript 5
+    \item \textbf{Style} : Tailwind CSS 3
+    \item \textbf{API IA} : OpenRouter (Gemma 4 31B)
+    \item \textbf{Email} : Nodemailer + SMTP Gmail
+    \item \textbf{Déploiement} : Vercel (serverless)
+    \item \textbf{Versioning} : Git + GitHub
+    \item \textbf{Architecture} : Headless, 4 couches (Présentation, Métier, API, Données)
+\end{itemize}
+
+\section{Glossaire}
+
+\begin{longtable}{@{}p{3.5cm}p{10cm}@{}}
+\toprule
+\textbf{Terme} & \textbf{Définition} \\
+\midrule
+API & Interface de programmation applicative \\
+CDN & Réseau de distribution de contenu \\
+FCFA & Franc CFA, monnaie du Cameroun \\
+FILYA & Foire Internationale du Livre de Yaoundé \\
+ISR & Regénération statique incrémentale \\
+JSON & Format de données structurées \\
+Mobile Money & Paiement via téléphone (Orange Money, MTN) \\
+Nodemailer & Bibliothèque Node.js d'envoi d'emails \\
+OpenRouter & API d'accès à des modèles d'IA \\
+SSR & Rendu côté serveur \\
+TVA & Taxe sur la Valeur Ajoutée \\
+UML & Langage de modélisation unifié \\
+\bottomrule
+\end{longtable}
+
+\newpage
+
+% ==========================================
+% PARTIE 2 : MODÈLE MATHÉMATIQUE
+% ==========================================
+\part{Modèle mathématique}
+
+\section{Ensembles et notations}
+
+\subsection{Ensembles fondamentaux}
+
+Soit les ensembles suivants définissant le système :
+
+\begin{align*}
+P &= \{p_1, p_2, \dots, p_n\} &&\text{Ensemble des produits (livres, fournitures)} \\
+C &= \{c_1, c_2, \dots, c_m\} &&\text{Ensemble des clients} \\
+O &= \{o_1, o_2, \dots, o_k\} &&\text{Ensemble des commandes} \\
+A &= \{a_1, a_2, \dots, a_t\} &&\text{Ensemble des acteurs de la chaîne} \\
+F &= \{f_1, f_2, \dots, f_s\} &&\text{Ensemble des flux financiers} \\
+R &= \{r_1, r_2, \dots, r_u\} &&\text{Ensemble des règles métier}
+\end{align*}
+
+\subsection{Types de produits}
+
+Le sous-ensemble des types de livres est défini par :
+\[
+P_{\text{types}} = \{\text{scolaire, littérature, africain, jeunesse, BD, SHS, religieux, sciences, pratique, fourniture, numérique}\}
+\]
+
+Avec une fonction de classification :
+\[
+\tau : P \to P_{\text{types}}
+\]
+
+\section{Modélisation des prix et marges}
+
+\subsection{Prix de vente}
+
+Soit un produit $p \in P$. Le prix de vente TTC est défini par :
+
+\[
+PV_{\text{TTC}}(p) = PA(p) \times (1 + m(p)) \times (1 + t)
+\]
+
+où :
+\begin{itemize}
+    \item $PA(p)$ : prix d'achat auprès de l'éditeur/distributeur
+    \item $m(p)$ : taux de marge commerciale ($0{,}35 \leq m \leq 0{,}40$ pour les livres)
+    \item $t$ : taux de TVA ($t = 0{,}1925$ pour les livres importés au Cameroun, $t = 0{,}05$ pour les livres produits localement)
+\end{itemize}
+
+\subsection{Marge nette après importation}
+
+Pour un livre importé, la marge nette est :
+\[
+m_{\text{nette}}(p) = \frac{PV(p) - PA(p) - C_{\text{import}}(p)}{PV(p)}
+\]
+
+avec :
+\[
+C_{\text{import}}(p) = C_{\text{fret}}(p) + C_{\text{assurance}}(p) + C_{\text{douane}}(p) + TVA(p)
+\]
+
+En prenant l'exemple d'un livre vendu 10 000 FCFA au Cameroun :
+\[
+\begin{aligned}
+PA(p) &= 5\,500 \text{ FCFA (prix d'achat + frais)} \\
+PV(p) &= 10\,000 \text{ FCFA} \\
+m_{\text{nette}} &= \frac{10\,000 - 5\,500}{10\,000} = 45\% \text{ (marge brute)}
+\end{aligned}
+\]
+
+Après déduction des charges (loyer, salaires, électricité), la marge nette réelle est estimée entre 20\% et 25\%.
+
+\subsection{Prix des livres d'occasion}
+
+\[
+PV_{\text{occasion}}(p) = PV_{\text{neuf}}(p) \times \alpha
+\]
+
+où $\alpha \in [0{,}50; 0{,}70]$ est le coefficient de décote.
+
+\subsection{Remise institutionnelle}
+
+Pour un client institutionnel $c_i$ avec contrat-cadre :
+\[
+PV_{\text{inst}}(p, c_i) = PV(p) \times (1 - d(c_i))
+\]
+
+où $d(c_i) \in [0{,}05; 0{,}15]$ est le taux de remise négocié.
+
+\section{Modélisation des flux financiers}
+
+\subsection{Graphe des flux}
+
+Le système financier est modélisé par un graphe orienté pondéré $G_F = (A, F)$ où :
+\begin{itemize}
+    \item $A$ est l'ensemble des acteurs
+    \item $F \subseteq A \times A \times \mathbb{R}^+$ est l'ensemble des flux financiers
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    actor/.style={draw, rectangle, rounded corners, minimum width=2.5cm, minimum height=0.7cm, text centered, font=\footnotesize, fill=accentcolor!15},
+    flow/.style={draw, ->, >=stealth, thick, font=\tiny},
+    money/.style={font=\tiny, color=accentcolor}
+]
+\node[actor] (auteur) {Auteur};
+\node[actor, below=0.6 of auteur] (editeur) {Éditeur};
+\node[actor, below=0.6 of editeur] (distributeur) {Distributeur};
+\node[actor, below=0.6 of distributeur] (libraire) {Libraire};
+\node[actor, below=0.6 of libraire] (client) {Client};
+\node[actor, right=1.5 of editeur] (etat) {État (TVA)};
+
+\draw[flow] (auteur.south) -- node[right] {Manuscrit} (editeur.north);
+\draw[flow] (editeur.south) -- node[right] {Livres} (distributeur.north);
+\draw[flow] (distributeur.south) -- node[right] {Livres} (libraire.north);
+\draw[flow] (libraire.south) -- node[right] {Livres} (client.north);
+\draw[flow] (client.west) -- node[above] {10 000 FCFA} (libraire.west);
+\draw[flow, dashed] (libraire.east) -- node[above] {TVA 19,25\%} (etat.west);
+\draw[flow, dashed, <-] (editeur.east) -- node[above] {Droits 8-15\%} (auteur.east);
+\end{tikzpicture}
+\caption{Graphe des flux financiers de la chaîne du livre au Cameroun}
+\label{fig:financial-graph}
+\end{figure}
+
+\subsection{Répartition des revenus}
+
+Soit $R_{\text{total}}$ le revenu total annuel d'une librairie. La répartition par source est :
+
+\[
+R_{\text{total}} = R_{\text{neufs}} + R_{\text{fournitures}} + R_{\text{occasion}} + R_{\text{services}} + R_{\text{events}}
+\]
+
+avec les proportions suivantes :
+\begin{align*}
+R_{\text{neufs}} &\in [0{,}50; 0{,}70] \times R_{\text{total}} \\
+R_{\text{fournitures}} &\in [0{,}15; 0{,}30] \times R_{\text{total}} \\
+R_{\text{occasion}} &\in [0{,}05; 0{,}15] \times R_{\text{total}} \\
+R_{\text{services}} &\in [0{,}05; 0{,}10] \times R_{\text{total}} \\
+R_{\text{events}} &\in [0{,}02; 0{,}05] \times R_{\text{total}}
+\end{align*}
+
+\subsection{Saisonnalité}
+
+La fonction de saisonnalité $S(m)$ pour le mois $m$ est :
+\[
+S(m) = 
+\begin{cases}
+0{,}30 \leq S(m) \leq 0{,}50, & m \in \{\text{août, septembre, octobre}\} \\
+0{,}05 \leq S(m) \leq 0{,}10, & m \in \{\text{autres mois}\}
+\end{cases}
+\]
+
+avec $\sum_{m=1}^{12} S(m) = 1$.
+
+\section{Modélisation réseau}
+
+\subsection{Graphe des acteurs}
+
+Le système de communication entre acteurs est modélisé par un graphe orienté $G_R = (A, E, \mathcal{P})$ où :
+\begin{itemize}
+    \item $A$ : ensemble des acteurs (client, libraire, éditeur, distributeur, plateforme)
+    \item $E \subseteq A \times A$ : ensemble des échanges possibles
+    \item $\mathcal{P}$ : ensemble des protocoles régissant les échanges
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node/.style={draw, circle, minimum size=1.2cm, font=\footnotesize, fill=accentcolor!10},
+    edge/.style={draw, ->, >=stealth, thick, font=\tiny}
+]
+\node[node] (C) {Client};
+\node[node, above right=1.5 of C] (P) {Plateforme};
+\node[node, above left=1.5 of C] (L) {Libraire};
+\node[node, above=1.5 of P] (E) {Éditeur};
+\node[node, right=1.5 of P] (D) {Distributeur};
+
+\draw[edge] (C) -- node[above] {Requête} (P);
+\draw[edge] (P) -- node[above] {Notification} (L);
+\draw[edge, <-] (P) -- node[below] {Réponse} (C);
+\draw[edge] (L) -- node[left] {Commande} (E);
+\draw[edge] (E) -- node[above] {Livres} (D);
+\draw[edge] (D) -- node[below] {Livres} (L);
+\end{tikzpicture}
+\caption{Graphe des acteurs et échanges}
+\label{fig:network-graph}
+\end{figure}
+
+\subsection{Fonction de mapping réseau-métier}
+
+Soit $\phi : C_{\text{réseau}} \to C_{\text{métier}}$ une fonction bijective qui transpose les concepts réseau au domaine métier :
+
+\[
+\begin{aligned}
+\phi(\text{Émetteur}) &= \text{Client passant commande} \\
+\phi(\text{Récepteur}) &= \text{Libraire recevant la commande} \\
+\phi(\text{Protocole}) &= \text{Règles de vente et politique de retour} \\
+\phi(\text{Message}) &= \text{Bon de commande, facture, confirmation} \\
+\phi(\text{Canal}) &= \text{Application web, mobile, comptoir physique} \\
+\phi(\text{Accusé réception}) &= \text{Confirmation de commande} \\
+\phi(\text{Routage}) &= \text{Attribution au bon vendeur/entrepôt} \\
+\phi(\text{Adresse}) &= \text{Identifiant librairie (storeId)}
+\end{aligned}
+\]
+
+\section{Règles de gestion formalisées}
+
+\subsection{Protocoles métier}
+
+Soit $\mathcal{P} = \{p_1, p_2, \dots, p_7\}$ l'ensemble des protocoles métier :
+
+\begin{align*}
+p_1 &: \forall p \in P, PV(p) \geq PA(p) \times (1 + m_{\min}) &&\text{(Prix minimum)} \\
+p_2 &: \forall o \in O, \exists! \text{ numéro de commande} &&\text{(Traçabilité)} \\
+p_3 &: \text{Retour}(p, c) \implies \text{délai} \leq 7 \text{ jours} \land \neg\text{endommagé}(p) &&\text{(Retours)} \\
+p_4 &: \text{Client\_institutionnel}(c) \implies \exists \text{ contrat-cadre}(c) &&\text{(Remises)} \\
+p_5 &: \text{Stock}(p) < S_{\min}(p) \implies \text{Réapprovisionnement}(p) &&\text{(Seuil)} \\
+p_6 &: \forall \text{paiement} \implies \text{Reçu\_numérique}() &&\text{(Traçabilité fiscale)} \\
+p_7 &: \forall \text{commande\_fournisseur} \implies \text{Validation\_responsable}() &&\text{(Validation)}
+\end{align*}
+
+\subsection{Fonction de seuil de réapprovisionnement}
+
+\[
+S_{\min}(p) = D_{\text{moyen}}(p) \times L(p) \times 1{,}5
+\]
+
+où :
+\begin{itemize}
+    \item $D_{\text{moyen}}(p)$ : demande moyenne journalière
+    \item $L(p)$ : délai d'approvisionnement en jours ($L = 28$ à $56$ jours pour import maritime)
+    \item $1{,}5$ : coefficient de sécurité pour faire face aux pics de demande
+\end{itemize}
+
+\section{Statistiques et métriques}
+
+\subsection{Métriques de performance}
+
+\begin{align*}
+\text{Taux de conversion} &= \frac{\text{Nombre de messages chatbot}}{\text{Nombre de visiteurs uniques}} \\
+\text{Taux de rebond} &= \frac{\text{Visiteurs d'une seule page}}{\text{Total visiteurs}} \\
+\text{Temps moyen par session} &= \frac{\sum \text{temps sessions}}{\text{Nombre de sessions}} \\
+\text{Pages vues par session} &= \frac{\text{Total pages vues}}{\text{Nombre de sessions}}
+\end{align*}
+
+\subsection{Données du marché camerounais}
+
+\begin{align*}
+\text{Prix moyen d'un livre neuf} &\approx 8\,500 \text{ FCFA} \\
+\text{Prix moyen d'un livre occasion} &\approx 3\,500 \text{ FCFA} \\
+\text{SMIG camerounais} &= 42\,000 \text{ FCFA/mois} \\
+\text{Taux de bancarisation} &\approx 18\% \\
+\text{Pénétration mobile money} &\approx 85\% \text{ de la population}
+\end{align*}
+
+\subsection{Indice d'accessibilité du livre}
+
+\[
+I_{\text{acc}}(p) = \frac{PV(p)}{\text{SMIG}}
+\]
+
+Un livre est considéré accessible si $I_{\text{acc}}(p) < 0{,}10$ (moins de 10\% du SMIG). Au Cameroun, pour un livre à 8 500 FCFA :
+\[
+I_{\text{acc}} = \frac{8\,500}{42\,000} \approx 0{,}20
+\]
+
+Soit 20\% du SMIG, rendant le livre peu accessible.
+
+\newpage
+
+% ==========================================
+% PARTIE 3 : CONCEPTION
+% ==========================================
+\part{Conception}
+
+\section{Architecture globale}
+
+L'architecture suit le modèle \textbf{headless} en quatre couches :
+
+\begin{enumerate}
+    \item \textbf{Couche Présentation (Client)} : Composants React (Server et Client Components)
+    \item \textbf{Couche Métier (Serveur)} : Logique de chargement et traitement
+    \item \textbf{Couche API (Serveur)} : Points d'accès REST
+    \item \textbf{Couche Données} : Fichiers JSON et services externes
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    layer/.style={draw, rounded corners, minimum width=12cm, minimum height=0.8cm, text centered, font=\bfseries},
+    comp/.style={draw, rectangle, rounded corners, minimum width=2.5cm, minimum height=0.6cm, font=\footnotesize, fill=white}
+]
+\node[layer, fill=blue!10, minimum height=3.5cm] at (6, 0) (client) {};
+\node[above] at (client.north) {\textbf{Couche Présentation (Client)}};
+\node[comp] at (1.5, 0) (header) {Header};
+\node[comp] at (4, 0) (caro) {ImageCarousel};
+\node[comp] at (6.5, 0) (chat) {ChatBot};
+\node[comp] at (9, 0) (form) {ContactezNous};
+\node[comp] at (2.5, -0.8) (hero) {PageHero};
+\node[comp] at (5.5, -0.8) (gallery) {GalleryGrid};
+\node[comp] at (8.5, -0.8) (cards) {FeatureCards};
+
+\node[layer, fill=green!10, minimum height=2.5cm] at (6, -2.5) (metier) {};
+\node[above] at (metier.north) {\textbf{Couche Métier (Serveur)}};
+\node[comp] at (2, -2.5) (content) {getPageContent};
+\node[comp] at (5, -2.5) (loader) {loadJson};
+\node[comp] at (8, -2.5) (api) {apiFetch};
+
+\node[layer, fill=yellow!10, minimum height=1.8cm] at (6, -4.5) (apiLayer) {};
+\node[above] at (apiLayer.north) {\textbf{Couche API (Serveur)}};
+\node[comp] at (3.5, -4.5) (chatapi) {POST /api/chat};
+\node[comp] at (8.5, -4.5) (contactapi) {POST /api/contact};
+
+\node[layer, fill=red!10, minimum height=1.8cm] at (6, -6.2) (data) {};
+\node[above] at (data.north) {\textbf{Couche Données}};
+\node[comp] at (3, -6.2) (json) {Fichiers JSON};
+\node[comp] at (6.5, -6.2) (or) {OpenRouter API};
+\node[comp] at (9.5, -6.2) (smtp) {SMTP Gmail};
+
+\draw[->, thick] (0.5, 0.3) -- (0.5, -2.2);
+\draw[->, thick] (chat.south) -- (chatapi.north);
+\draw[->, thick] (form.south) -- (contactapi.north);
+\draw[->, thick] (chatapi.south) -- (or.north);
+\draw[->, thick] (contactapi.south) -- (smtp.north);
+\draw[->, thick] (loader.south) -- (json.north);
+\end{tikzpicture}
+\caption{Architecture en couches du système}
+\label{fig:architecture}
+\end{figure}
+
+\section{Diagramme de cas d'utilisation}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    actor/.style={draw, cylinder, shape border rotate=90, minimum width=0.7cm, minimum height=1.1cm, fill=actorcolor},
+    usecase/.style={draw, ellipse, minimum width=2.2cm, minimum height=0.5cm, fill=usecasecolor},
+    boundary/.style={draw, rounded corners, dashed, minimum width=10cm, minimum height=6.5cm},
+    every node/.style={font=\footnotesize}
+]
+
+\draw[fill=systemboundary!20, rounded corners] (0, -3.5) rectangle (13, 4.5);
+\node[below] at (6.5, 4.5) {\textbf{Plateforme BookStore Business Core}};
+
+\node[actor] at (-1.5, 2.5) (visiteur) {};
+\node at (-1.5, 1) {\textbf{Visiteur}};
+
+\node[actor] at (-1.5, -1.5) (admin) {};
+\node at (-1.5, -3) {\textbf{Administrateur}};
+
+\node[draw, rectangle, rounded corners, fill=interfacecolor] at (11.5, -1) (chatbot) {\textbf{Système\\ChatBot}};
+
+% UC Visiteur
+\node[usecase] at (3, 3.8) (uc1) {Consulter accueil};
+\node[usecase] at (5.5, 3.8) (uc2) {Consulter métier};
+\node[usecase] at (8, 3.8) (uc3) {Consulter formation};
+\node[usecase] at (3.5, 2.2) (uc4) {Consulter outils};
+\node[usecase] at (6, 2.2) (uc5) {Consulter galerie};
+\node[usecase] at (8.5, 2.2) (uc6) {Consulter FAQ};
+\node[usecase] at (4, 0.6) (uc7) {Poser question};
+\node[usecase] at (7, 0.6) (uc8) {Envoyer message};
+
+% UC Admin
+\node[usecase] at (3.5, -1.5) (uc9) {Gérer contenu};
+\node[usecase] at (6.5, -1.5) (uc10) {Gérer contact};
+
+% UC Système
+\node[usecase] at (11.5, -2.5) (uc12) {Répondre aux\\questions};
+
+\draw[->] (visiteur.east) -- (uc1.west);
+\draw[->] (visiteur.east) -- (uc2.west);
+\draw[->] (visiteur.east) -- (uc3.west);
+\draw[->] (visiteur.east) -- (uc4.west);
+\draw[->] (visiteur.east) -- (uc5.west);
+\draw[->] (visiteur.east) -- (uc6.west);
+\draw[->] (visiteur.east) -- (uc7.west);
+\draw[->] (visiteur.east) -- (uc8.west);
+\draw[->] (admin.east) -- (uc9.west);
+\draw[->] (admin.east) -- (uc10.west);
+\draw[->] (uc7.east) -- (11.5, 0.6) -- (uc12.north);
+\end{tikzpicture}
+}
+\caption{Diagramme de cas d'utilisation}
+\label{fig:usecase}
+\end{figure}
+
+\begin{longtable}{@{}p{1cm}p{3cm}p{5cm}p{2.5cm}@{}}
+\toprule
+\textbf{UC} & \textbf{Cas d'utilisation} & \textbf{Description} & \textbf{Acteur} \\
+\midrule
+UC01 & Consulter l'accueil & Carrousel, cartes rapides, section focus & Visiteur \\
+UC02 & Consulter le métier & Définition, 4 types, 5 conditions & Visiteur \\
+UC03 & Consulter la formation & 7 parcours, 8 compétences & Visiteur \\
+UC04 & Consulter les outils & 7 outils professionnels & Visiteur \\
+UC05 & Consulter la galerie & 9 images en masonry & Visiteur \\
+UC06 & Consulter la FAQ & 40+ questions fréquentes & Visiteur \\
+UC07 & Poser une question & Question libre → FAQ locale → IA & Visiteur \\
+UC08 & Envoyer un message & Formulaire de contact & Visiteur \\
+UC09 & Gérer le contenu & Modifier les fichiers JSON & Admin \\
+UC10 & Gérer le contact & Consulter les messages reçus & Admin \\
+UC11 & Superviser le chatbot & Enrichir FAQ, vérifier l'API & Admin \\
+UC12 & Répondre aux questions & Traitement FAQ + IA & Système ChatBot \\
+\bottomrule
+\end{longtable}
+
+\section{Diagramme de classes}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    class/.style={draw, rectangle, rounded corners, minimum width=5cm, minimum height=0.5cm, text centered, fill=classcolor, font=\footnotesize},
+    interface/.style={draw, rectangle, rounded corners, minimum width=5cm, minimum height=0.5cm, text centered, fill=interfacecolor, font=\footnotesize, dashed},
+    arrow/.style={draw, ->, >=stealth, thick},
+    arrowdashed/.style={draw, ->, >=stealth, thick, dashed},
+    every node/.style={font=\footnotesize}
+]
+
+\node[class] at (0, 0) (hero) {\textbf{PageHero}};
+\node[class, minimum height=1.8cm, anchor=north] at (hero.south) {\phantom{}};
+\node[align=left] at (0, -0.8) {- title: string\\- intro: string\\- image: ImageMeta};
+\node[align=left] at (0, -1.6) {+ render(): JSX};
+
+\node[class] at (6, 0) (imgmeta) {\textbf{ImageMeta}};
+\node[class, minimum height=1.8cm, anchor=north] at (imgmeta.south) {\phantom{}};
+\node[align=left] at (6, -0.8) {- src: string\\- alt: string\\- credit: string};
+
+\node[class] at (6, -2.8) (galleryimg) {\textbf{GalleryImage}};
+\node[class, minimum height=1.5cm, anchor=north] at (galleryimg.south) {\phantom{}};
+\node[align=left] at (6, -3.4) {- id: string\\- caption: string\\- location: string};
+
+\node[class] at (0, -3) (slide) {\textbf{CarouselSlide}};
+\node[class, minimum height=2cm, anchor=north] at (slide.south) {\phantom{}};
+\node[align=left] at (0, -3.8) {- id: string\\- src: string\\- alt: string\\- title: string\\- subtitle: string\\- credit: string};
+
+\node[class] at (-3, -6.5) (caro) {\textbf{ImageCarousel}};
+\node[class, minimum height=2.5cm, anchor=north] at (caro.south) {\phantom{}};
+\node[align=left] at (-3, -7.3) {- slides: CarouselSlide[]\\- intervalMs: int\\- current: int\\- paused: bool\\+ render(): JSX\\+ nextSlide(): void\\+ prevSlide(): void};
+
+\node[class] at (2, -6.5) (chat) {\textbf{ChatBot}};
+\node[class, minimum height=2.5cm, anchor=north] at (chat.south) {\phantom{}};
+\node[align=left] at (2, -7.3) {- open: bool\\- messages: Message[]\\- input: string\\+ render(): JSX\\+ sendMessage(): void\\+ matchFAQ(): string\\+ askAI(): string};
+
+\node[class] at (6, -6.5) (msg) {\textbf{Message}};
+\node[class, minimum height=1.2cm, anchor=north] at (msg.south) {\phantom{}};
+\node[align=left] at (6, -7) {- role: string\\- text: string};
+
+\node[class] at (3, -10) (contact) {\textbf{ContactezNous}};
+\node[class, minimum height=2.5cm, anchor=north] at (contact.south) {\phantom{}};
+\node[align=left] at (3, -10.8) {- name, email, message: string\\- sent, loading: bool\\- error: string\\+ render(): JSX\\+ handleSubmit(): void};
+
+\node[class] at (-3.5, -10) (gallery) {\textbf{GalleryGrid}};
+\node[class, minimum height=1.5cm, anchor=north] at (gallery.south) {\phantom{}};
+\node[align=left] at (-3.5, -10.6) {- images: GalleryImage[]\\+ render(): JSX};
+
+\node[class, fill=green!10] at (9, -10) (getpc) {\textbf{getPageContent}};
+\node[class, minimum height=2cm, anchor=north] at (getpc.south) {\phantom{}};
+\node[align=left] at (9, -10.8) {+ getPageContent(slug, file)\\ + getSiteContent()\\ + getCarouselSlides()};
+
+\node[class, fill=green!10] at (9, -7.5) (loadj) {\textbf{loadJson}};
+\node[class, minimum height=1.5cm, anchor=north] at (loadj.south) {\phantom{}};
+\node[align=left] at (9, -8.1) {+ loadJson(filename): T\\- addCacheBusting(data, mtime)};
+
+\node[class, fill=green!10] at (9, -5) (apif) {\textbf{apiFetch}};
+\node[class, minimum height=1.2cm, anchor=north] at (apif.south) {\phantom{}};
+\node[align=left] at (9, -5.5) {+ apiFetch(path): T\\+ getApiBaseUrl(): string};
+
+\draw[arrowdashed] (imgmeta.east) -- (galleryimg.east);
+\node[font=\tiny] at (7.5, -1.8) {\texttt{<<extends>>}};
+\draw[arrow] (hero.east) -- (imgmeta.west);
+\draw[arrow] (caro.north) -- (slide.south);
+\draw[arrow] (chat.east) -- (msg.west);
+\draw[arrow] (gallery.north) -- (galleryimg.south);
+\draw[arrow] (loadj.north) -- (apif.south);
+\draw[arrow] (getpc.west) -- (loadj.east);
+\draw[arrow] (getpc.west) -- (apif.east);
+
+\end{tikzpicture}
+\caption{Diagramme de classes}
+\label{fig:classes}
+\end{figure}
+
+\section{Diagramme de séquence}
+
+\subsection{Navigation et chargement d'une page}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    inst/.style={draw, rectangle, minimum height=0.5cm, minimum width=1.8cm, font=\footnotesize},
+    line/.style={draw, ->, >=stealth, thick, font=\footnotesize},
+    return/.style={draw, ->, >=stealth, thick, dashed, font=\footnotesize},
+    note/.style={font=\small, align=left}
+]
+\node[inst] at (0, 0) (user) {Utilisateur};
+\node[inst] at (3, 0) (nav) {Navigateur};
+\node[inst] at (6, 0) (next) {Next.js Server};
+\node[inst] at (9, 0) (fs) {File System};
+\node[inst] at (12, 0) (api) {API distante};
+
+\draw[dashed] (user.south) -- (user.south |- 0, -8);
+\draw[dashed] (nav.south) -- (nav.south |- 0, -8);
+\draw[dashed] (next.south) -- (next.south |- 0, -8);
+\draw[dashed] (fs.south) -- (fs.south |- 0, -8);
+\draw[dashed] (api.south) -- (api.south |- 0, -8);
+
+\draw[line] (user.260) -- node[auto] {Clic page} (nav.280);
+\draw[line] (nav.260) -- node[auto] {GET requête} (next.280);
+\node[note] at (6, -0.8) {Server Component};
+\draw[line] (next.300) -- node[auto, swap] {Lecture fichier} (fs.280);
+\draw[return] (fs.260) -- node[auto, swap] {Données JSON} (next.280);
+\node[note] at (7.5, -2) {Cache-busting};
+\draw[line] (next.340) -- node[auto, swap] {HTML+CSS+JS} (nav.280);
+\draw[line] (nav.340) -- node[auto, swap] {Affichage} (user.280);
+\end{tikzpicture}
+\caption{Diagramme de séquence — Chargement d'une page}
+\label{fig:seq-page}
+\end{figure}
+
+\subsection{Interaction avec le ChatBot}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    inst/.style={draw, rectangle, minimum height=0.5cm, minimum width=1.8cm, font=\footnotesize},
+    line/.style={draw, ->, >=stealth, thick, font=\footnotesize},
+    return/.style={draw, ->, >=stealth, thick, dashed, font=\footnotesize}
+]
+\node[inst] at (0, 0) (user) {Utilisateur};
+\node[inst] at (3.5, 0) (chat) {ChatBot};
+\node[inst] at (7, 0) (next) {Serveur};
+\node[inst] at (11, 0) (or) {OpenRouter};
+
+\draw[dashed] (user.south) -- (user.south |- 0, -9);
+\draw[dashed] (chat.south) -- (chat.south |- 0, -9);
+\draw[dashed] (next.south) -- (next.south |- 0, -9);
+\draw[dashed] (or.south) -- (or.south |- 0, -9);
+
+\draw[line] (user.260) -- node[auto] {Question} (chat.280);
+\draw[return] (chat.300) -- node[auto, swap] {Réponse FAQ} (user.280);
+
+\draw[line] (chat.260) -- node[auto] {POST /api/chat} (next.280);
+\draw[line] (next.260) -- node[auto] {Appel IA} (or.280);
+\draw[return] (or.260) -- node[auto] {Réponse} (next.280);
+\draw[return] (next.260) -- node[auto] {Réponse} (chat.280);
+\draw[return] (chat.260) -- node[auto] {Réponse} (user.280);
+\end{tikzpicture}
+\caption{Diagramme de séquence — Interaction ChatBot}
+\label{fig:seq-chat}
+\end{figure}
+
+\section{Diagramme d'activité}
+
+\subsection{Processus du ChatBot}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.7cm,
+    startstop/.style={draw, ellipse, minimum width=2.5cm, minimum height=0.6cm, fill=red!20},
+    process/.style={draw, rectangle, minimum width=5cm, minimum height=0.6cm, fill=blue!10, text centered},
+    decision/.style={draw, diamond, minimum width=2cm, minimum height=0.6cm, fill=green!10, text centered, aspect=2},
+    arrow/.style={draw, ->, >=stealth, thick}
+]
+\node[startstop] (start) {Question utilisateur};
+\node[process, below of=start] (normalize) {Normaliser le texte};
+\node[process, below of=normalize] (search) {Rechercher dans FAQ};
+\node[decision, below of=search] (found) {Correspondance ?};
+\node[process, below of=found, xshift=3cm] (ai) {Interroger l'IA};
+\node[decision, below of=ai] (valid) {Réponse valide ?};
+\node[process, below of=valid, xshift=-3cm] (parse) {Parser réponse};
+\node[process, below of=valid, xshift=3cm] (err) {Message d'erreur};
+\node[process, below of=found, xshift=-3cm] (faq) {Réponse FAQ};
+\node[process, below of=err, xshift=-3cm] (add) {Ajouter conversation};
+\node[startstop, below of=add] (end) {Affiché};
+
+\draw[arrow] (start) -- (normalize);
+\draw[arrow] (normalize) -- (search);
+\draw[arrow] (search) -- (found);
+\draw[arrow] (found.east) -- node[auto] {Non} (ai.west);
+\draw[arrow] (found.south) -- node[auto] {Oui} (faq.north);
+\draw[arrow] (ai) -- (valid);
+\draw[arrow] (valid.west) -- node[auto] {Oui} (parse.east);
+\draw[arrow] (valid.east) -- node[auto] {Non} (err.west);
+\draw[arrow] (faq) |- (add);
+\draw[arrow] (parse) |- (add);
+\draw[arrow] (err) |- (add);
+\draw[arrow] (add) -- (end);
+\end{tikzpicture}
+\caption{Diagramme d'activité — Processus du ChatBot}
+\label{fig:activity-chat}
+\end{figure}
+
+\section{Diagramme de composants}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    comp/.style={draw, rectangle, rounded corners, minimum width=3.5cm, minimum height=0.8cm, text centered, font=\footnotesize},
+    layer/.style={draw, rounded corners, dashed, minimum width=13cm},
+    arrow/.style={draw, ->, >=stealth, thick}
+]
+
+\node[layer, fill=blue!5, minimum height=5cm] at (6.5, 0) {};
+\node[above] at (6.5, 2.3) {\textbf{Couche Présentation (Client)}};
+
+\node[comp, fill=blue!20] at (1.5, 1.5) (header) {Header};
+\node[comp, fill=blue!20] at (5, 1.5) (hero) {PageHero};
+\node[comp, fill=blue!20] at (8.5, 1.5) (caro) {ImageCarousel};
+\node[comp, fill=blue!20] at (11.5, 1.5) (gallery) {GalleryGrid};
+\node[comp, fill=blue!20] at (1.5, 0) (cards) {FeatureCards};
+\node[comp, fill=blue!20] at (5, 0) (chat) {ChatBot};
+\node[comp, fill=blue!20] at (8.5, 0) (form) {ContactezNous};
+\node[comp, fill=blue!20] at (5, -1.5) (footer) {Footer};
+
+\node[layer, fill=green!5, minimum height=1.5cm] at (6.5, -3.5) {};
+\node[above] at (6.5, -2.7) {\textbf{Couche Métier (Serveur)}};
+\node[comp, fill=green!20] at (3, -3.5) (content) {getPageContent};
+\node[comp, fill=green!20] at (6.5, -3.5) (loader) {loadJson};
+\node[comp, fill=green!20] at (10, -3.5) (apifetch) {apiFetch};
+
+\node[layer, fill=red!5, minimum height=1.5cm] at (6.5, -5.5) {};
+\node[above] at (6.5, -4.7) {\textbf{Couche Données}};
+\node[comp, fill=red!20] at (3, -5.5) (json) {Fichiers JSON};
+\node[comp, fill=red!20] at (7, -5.5) (router) {OpenRouter};
+\node[comp, fill=red!20] at (11, -5.5) (smtp) {SMTP Gmail};
+
+\draw[arrow] (hero.south) -- (content.north);
+\draw[arrow] (caro.south) -- (content.north);
+\draw[arrow] (gallery.south) -- (content.north);
+\draw[arrow] (chat.south) -- (content.north);
+\draw[arrow] (form.south) -- (content.north);
+\draw[arrow] (content.south) -- (loader.north);
+\draw[arrow] (content.south) -- (apifetch.north);
+\draw[arrow] (loader.south) -- (json.north);
+\draw[arrow] (chat.south) -- (router.north);
+\draw[arrow] (form.south) -- (smtp.north);
+\end{tikzpicture}
+\caption{Diagramme de composants}
+\label{fig:components}
+\end{figure}
+
+\section{Diagramme de déploiement}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node/.style={draw, rectangle, rounded corners, minimum width=4cm, minimum height=0.6cm, font=\footnotesize, text centered},
+    subnode/.style={draw, rectangle, rounded corners, minimum width=3cm, minimum height=0.5cm, font=\footnotesize, text centered, fill=white},
+    system/.style={draw, rectangle, rounded corners, dashed},
+    arrow/.style={draw, ->, >=stealth, thick}
+]
+
+\node[system, minimum width=5cm, minimum height=2.5cm] at (2, 0) (user) {};
+\node[above] at (user.north) {\textbf{Machine Utilisateur}};
+\node[node, fill=blue!20] at (2, 0) (browser) {Navigateur Web};
+
+\node[system, minimum width=7cm, minimum height=8cm] at (8, -2) (vercel) {};
+\node[above] at (vercel.north) {\textbf{Vercel Cloud Platform}};
+
+\node[system, minimum width=6cm, minimum height=1.8cm] at (8, -1) (cdn) {};
+\node[above] at (cdn.north) {\textbf{CDN / Edge Network}};
+
+\node[system, minimum width=6cm, minimum height=3cm] at (8, -3.8) (serverless) {};
+\node[above] at (serverless.north) {\textbf{Serverless Functions}};
+\node[subnode] at (8, -3.8) (pages) {Pages SSR (Next.js)};
+\node[subnode] at (6.5, -5) (chatapi) {API /api/chat};
+\node[subnode] at (9.5, -5) (contactapi) {API /api/contact};
+
+\node[system, minimum width=6cm, minimum height=1.2cm] at (8, -6.8) (static) {};
+\node[above] at (static.north) {\textbf{Static Assets}};
+\node[subnode] at (8, -6.8) (assets) {CSS / JS / Fonts};
+
+\node[system, minimum width=6cm, minimum height=1.2cm] at (8, -8.5) (jsonlayer) {};
+\node[above] at (jsonlayer.north) {\textbf{Content Layer}};
+\node[subnode] at (8, -8.5) (jsonfiles) {Fichiers JSON};
+
+\node[system, minimum width=5cm, minimum height=2.5cm] at (4, -10) (ext) {};
+\node[above] at (ext.north) {\textbf{Services Externes}};
+\node[subnode] at (3.5, -10.5) (orapi) {OpenRouter API};
+\node[subnode] at (3.5, -11.8) (smtpsrv) {SMTP Gmail};
+\node[subnode] at (3.5, -13) (unsplash) {Unsplash};
+
+\draw[arrow, <->] (browser.south) -- (cdn.north);
+\draw[arrow] (cdn.south) -- (pages.north);
+\draw[arrow] (cdn.south) -- (assets.north);
+\draw[arrow] (pages.south) -- (jsonfiles.north);
+\draw[arrow] (pages.south) -- (chatapi.north);
+\draw[arrow] (pages.south) -- (contactapi.north);
+\draw[arrow] (chatapi.south) -- (orapi.north);
+\draw[arrow] (contactapi.south) -- (smtpsrv.north);
+\draw[arrow] (pages.south) -- (unsplash.north);
+\end{tikzpicture}
+\caption{Diagramme de déploiement}
+\label{fig:deployment}
+\end{figure}
+
+\newpage
+
+\section{Maquettes de l'interface}
+
+\subsection{Page d'accueil}
+La page d'accueil présente un carrousel plein écran avec 5 diapositives, 4 cartes d'accès rapide et une section de mise en avant du métier de libraire au Cameroun.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    box/.style={draw, rectangle, rounded corners, minimum width=2cm, minimum height=0.5cm, font=\tiny, text centered},
+    every node/.style={font=\tiny}
+]
+\draw[fill=accentcolor!10, rounded corners] (0, 0) rectangle (16, -1.5);
+\node[white, font=\bfseries] at (8, -0.5) {Header : Logo | Accueil | Métier | Formation | ... | Galerie | Contact};
+
+\draw[fill=gray!20, rounded corners] (0, -1.5) rectangle (16, -5);
+\node[font=\normalsize] at (8, -3) {CARROUSEL (5 slides)};
+\node[] at (1, -3) {<};
+\node[] at (15, -3) {>};
+\node[] at (8, -4.5) {* * * o *};
+
+\draw[fill=gray!10, rounded corners] (0.5, -5.5) rectangle (3.5, -7);
+\node[align=center] at (2, -6.2) {Carte 1};
+\node[] at (2, -6.7) {Métier};
+
+\draw[fill=gray!10, rounded corners] (4.2, -5.5) rectangle (7.2, -7);
+\node[align=center] at (5.7, -6.2) {Carte 2};
+\node[] at (5.7, -6.7) {Formation};
+
+\draw[fill=gray!10, rounded corners] (8, -5.5) rectangle (11, -7);
+\node[align=center] at (9.5, -6.2) {Carte 3};
+\node[] at (9.5, -6.7) {Difficultés};
+
+\draw[fill=gray!10, rounded corners] (11.5, -5.5) rectangle (15.5, -7);
+\node[align=center] at (13.5, -6.2) {Carte 4};
+\node[] at (13.5, -6.7) {Économie};
+
+\draw[fill=accentcolor!5, rounded corners] (0, -7.5) rectangle (16, -9);
+\node[align=center] at (8, -8.2) {Section : Le libraire au Cameroun};
+\node[] at (8, -8.7) {Texte de présentation et statistiques clés};
+
+\draw[fill=orange!10, rounded corners] (0, -9.5) rectangle (16, -10.5);
+\node[align=center] at (8, -10) {Teaser : Plateforme de vente — bientôt disponible};
+
+\draw[fill=gray!30, rounded corners] (0, -11) rectangle (16, -11.5);
+\node[white, font=\bfseries] at (8, -11.25) {Footer};
+\end{tikzpicture}
+\caption{Maquette filaire de la page d'accueil}
+\label{fig:mockup-home}
+\end{figure}
+
+\subsection{Page de contenu thématique}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    box/.style={draw, rectangle, rounded corners, font=\tiny},
+    every node/.style={font=\tiny}
+]
+\draw[fill=accentcolor!10, rounded corners] (0, 0) rectangle (16, -1.5);
+\node[white, font=\bfseries] at (8, -0.5) {Header};
+
+\draw[fill=gray!20, rounded corners] (0, -1.5) rectangle (16, -4.5);
+\node[font=\normalsize] at (8, -2.5) {Hero Image};
+\node[] at (8, -3.8) {\textbf{Titre de la page}};
+\node[] at (8, -4.2) {Introduction courte};
+
+\draw[fill=gray!5, rounded corners] (0.5, -5) rectangle (7.5, -7);
+\node[] at (4, -5.5) {Section 1 : Contenu principal};
+\node[] at (4, -6) {Liste d'éléments / Tableau / Description};
+
+\draw[fill=gray!5, rounded corners] (8.5, -5) rectangle (15.5, -7);
+\node[] at (12, -5.5) {Section 2 : Contenu complémentaire};
+\node[] at (12, -6) {Image d'illustration avec crédit};
+
+\draw[fill=gray!5, rounded corners] (0.5, -7.5) rectangle (15.5, -9.5);
+\node[] at (8, -8) {Section 3 : Données structurées};
+\node[] at (8, -8.5) {Tableau ou cartes avec statistiques};
+
+\draw[fill=gray!30, rounded corners] (0, -10) rectangle (16, -10.5);
+\node[white, font=\bfseries] at (8, -10.25) {Footer};
+\end{tikzpicture}
+\caption{Maquette filaire d'une page de contenu}
+\label{fig:mockup-content}
+\end{figure}
+
+\newpage
+
+% ==========================================
+% CONCLUSION
+% ==========================================
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+
+Le projet \textbf{BookStore Business Core} a permis de concevoir et réaliser une plateforme web complète d'information sur le métier de libraire au Cameroun. À travers 14 pages thématiques, un chatbot intelligent, une galerie d'images et un formulaire de contact, la plateforme couvre l'ensemble des aspects de cette profession essentielle à la chaîne du livre.
+
+\subsection*{Résumé des contributions}
+
+\begin{itemize}
+    \item \textbf{Analyse approfondie} du métier de libraire dans le contexte camerounais, avec des données chiffrées précises (FCFA, TVA, marges, saisonnalité) ;
+    \item \textbf{Modélisation mathématique} des prix, marges, flux financiers et règles de gestion ;
+    \item \textbf{Conception UML} complète : cas d'utilisation, classes, séquences, activités, composants, déploiement ;
+    \item \textbf{Architecture headless} moderne (Next.js 14, TypeScript, Tailwind CSS) déployée sur Vercel ;
+    \item \textbf{Chatbot intelligent} avec FAQ locale enrichie et fallback IA via OpenRouter.
+\end{itemize}
+
+\subsection*{Perspectives}
+
+Plusieurs évolutions sont envisageables :
+\begin{enumerate}
+    \item Ajout d'un backend Spring Boot avec une base de données relationnelle ;
+    \item Interface d'administration avec tableau de bord et gestion de contenu WYSIWYG ;
+    \item Module e-commerce adapté au contexte camerounais (Mobile Money, livraison par moto-taxi) ;
+    \item Application mobile (React Native ou Flutter) ;
+    \item Multilinguisme (anglais, langues locales) ;
+    \item Intégration de données temps réel (marché du livre africain).
+\end{enumerate}
+
+\vspace{1cm}
+
+\begin{flushright}
+Fait à Yaoundé, le \today
+\end{flushright}
+
+\end{document}

@@ -1,0 +1,723 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{multirow}
+
+\geometry{top=2cm,bottom=2cm,left=2.5cm,right=2.5cm}
+\setstretch{1.2}
+
+\definecolor{accentcolor}{HTML}{ff6944}
+\definecolor{lightaccent}{HTML}{fff0ea}
+\definecolor{darkbg}{HTML}{2d2d2d}
+
+\newtcolorbox{infobox}[2][]{
+  colback=lightaccent,
+  colframe=accentcolor,
+  title=#2,
+  fonttitle=\bfseries\color{white},
+  coltitle=white,
+  arc=4pt,
+  #1
+}
+
+\renewcommand{\familydefault}{\sfdefault}
+
+\titleformat{\section}{\Large\bfseries\color{accentcolor}}{}{0em}{}[\vspace{-0.3cm}\rule{\textwidth}{0.5pt}]
+\titleformat{\subsection}{\large\bfseries}{}{0em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\itshape}{}{0em}{}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!5},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  tabsize=2
+}
+
+\begin{document}
+
+% ===== PAGE DE GARDE =====
+\begin{titlepage}
+\begin{center}
+
+\includegraphics[width=3cm]{logo4.png}\\[0.5cm]
+
+\textsc{\Large République du Cameroun}\\[0.2cm]
+\textsc{\large Paix -- Travail -- Patrie}\\[1cm]
+
+\textsc{\Large Université de Yaoundé I}\\[0.3cm]
+\textsc{\large École Nationale Supérieure Polytechnique de Yaoundé}\\[0.2cm]
+Département de Génie Informatique\\[1.5cm]
+
+\rule{\textwidth}{1pt}\\[0.3cm]
+{\Huge \bfseries Cahier des Charges\\[0.5cm]}
+{\Large BookStore Business Core}\\[0.3cm]
+{\large Plateforme d'information sur le métier de libraire au Cameroun}\\[0.3cm]
+\rule{\textwidth}{1pt}\\[1.5cm]
+
+{\large \textbf{Projet de 3e année — Génie Informatique (3GI)}}\\[1cm]
+
+\vfill
+
+\begin{tabular}{ll}
+\textbf{Présenté par :} & \hspace{4cm} \\
+\textbf{Supervisé par :} & \\
+\textbf{Année académique :} & 2025/2026 \\
+\end{tabular}
+
+\end{center}
+\end{titlepage}
+
+% ===== TABLE DES MATIÈRES =====
+\newpage
+\tableofcontents
+\newpage
+
+% ===== INTRODUCTION =====
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+Le présent document constitue le \textbf{cahier des charges} du projet \textbf{BookStore Business Core}, une plateforme web d'information dédiée au métier de libraire au Cameroun. Ce projet est réalisé dans le cadre de la formation en 3\textsuperscript{e} année de Génie Informatique (3GI) à l'École Nationale Supérieure Polytechnique de Yaoundé.
+
+Ce cahier des charges a pour objectifs de :
+\begin{itemize}
+    \item Définir le contexte et les objectifs du projet ;
+    \item Identifier les acteurs intervenant dans le système ;
+    \item Spécifier l'ensemble des fonctionnalités attendues ;
+    \item Fixer les contraintes techniques et non fonctionnelles ;
+    \item Servir de référence tout au long du cycle de développement.
+\end{itemize}
+
+Il s'adresse à l'équipe de développement, aux enseignants encadrants et à toute personne impliquée dans la validation du projet.
+
+\newpage
+
+% =======================================================
+% PARTIE 1 : CONTEXTE ET OBJECTIFS
+% =======================================================
+\section{Contexte et objectifs}
+
+\subsection{Contexte général}
+
+Le métier de libraire constitue un maillon essentiel de la chaîne du livre. Pourtant, il reste méconnu du grand public, particulièrement dans le contexte camerounais et africain. Les libraires camerounais font face à des défis spécifiques :
+
+\begin{itemize}
+    \item \textbf{Coûts d'importation élevés} : 80\% des livres vendus au Cameroun sont importés de France, supportant une TVA de 19,25\% et des frais de transport maritime de 4 à 8 semaines ;
+    \item \textbf{Faible pouvoir d'achat} : avec un SMIG d'environ 42 000 FCFA, l'achat de livres (5 000 à 15 000 FCFA pièce) reste un luxe ;
+    \item \textbf{Saisonnalité extrême} : 40 à 60\% du chiffre d'affaires est réalisé pendant la période scolaire (août-octobre) ;
+    \item \textbf{Concurrence du marché informel} : photocopies illégales, contrefaçon, vente à la sauvette ;
+    \item \textbf{Absence de formation spécifique} : aucun parcours dédié au métier de libraire n'existe dans le système éducatif camerounais.
+\end{itemize}
+
+C'est dans ce contexte que le projet \textbf{BookStore Business Core} a été initié. Il vise à créer une plateforme web complète qui documente, analyse et modélise l'ensemble des aspects du métier de libraire au Cameroun.
+
+\subsection{Objectifs du projet}
+
+\subsubsection{Objectif général}
+
+Concevoir et développer une plateforme web d'information exhaustive sur le métier de libraire au Cameroun, couvrant l'intégralité des dimensions de cette profession : formation, quotidien, difficultés, économie, outils, réseau et protocoles métier.
+
+\subsubsection{Objectifs spécifiques}
+
+\begin{enumerate}
+    \item \textbf{Documenter} le métier de libraire sous tous ses aspects (définition, formation, quotidien, difficultés, économie, outils, espaces d'exercice) ;
+    \item \textbf{Modéliser} la chaîne du livre camerounaise et ses flux financiers avec des données précises en FCFA ;
+    \item \textbf{Informatiser} les règles métier sous forme de protocoles formels ;
+    \item \textbf{Transposer} les concepts de réseaux informatiques au domaine métier (émetteur/récepteur, protocoles, messages) ;
+    \item \textbf{Offrir} une expérience interactive via un chatbot intelligent (FAQ locale + IA) ;
+    \item \textbf{Assurer} l'accessibilité et le responsive design sur tous les supports (mobile, tablette, desktop) ;
+    \item \textbf{Faciliter} la maintenance du contenu via une architecture headless (données externalisées en JSON).
+\end{enumerate}
+
+\subsection{Périmètre du système}
+
+Le système couvre les domaines suivants :
+
+\begin{longtable}{@{}p{4cm}p{9cm}@{}}
+\toprule
+\textbf{Domaine} & \textbf{Description} \\
+\midrule
+Information métier & Pages thématiques sur le libraire, formation, quotidien, difficultés, économie, outils \\
+Catalogue produits & Types de livres, services, fournitures scolaires \\
+Circuit d'achat & Chaîne du livre, flux financiers, moyens de paiement \\
+Réseau & Modélisation réseau-métier, mapping conceptuel \\
+Protocoles & Règles métier formalisées \\
+Chatbot & FAQ sur le métier + IA générative \\
+Contact & Formulaire de contact avec envoi d'email \\
+\bottomrule
+\end{longtable}
+
+\textbf{Hors périmètre :}
+\begin{itemize}
+    \item Transactions e-commerce (vente directe) ;
+    \item Gestion de stock temps réel ;
+    \item Comptes utilisateurs et authentification ;
+    \item Base de données relationnelle ;
+    \item Application mobile native.
+\end{itemize}
+
+\newpage
+
+% =======================================================
+% PARTIE 2 : ACTEURS DU SYSTÈME
+% =======================================================
+\section{Acteurs du système}
+
+\subsection{Identification des acteurs}
+
+\begin{longtable}{@{}p{3.5cm}p{4cm}p{5.5cm}@{}}
+\toprule
+\textbf{Acteur} & \textbf{Type} & \textbf{Description} \\
+\midrule
+Visiteur & Acteur primaire & Utilisateur consultant les pages d'information \\
+Administrateur & Acteur primaire & Gère le contenu via les fichiers JSON \\
+Chatbot IA & Système externe & API OpenRouter (Gemma 4) pour les réponses IA \\
+Service SMTP & Système externe & Serveur Gmail pour l'envoi des emails \\
+\bottomrule
+\end{longtable}
+
+\subsection{Description détaillée}
+
+\subsubsection{Visiteur}
+Le visiteur est l'utilisateur principal de la plateforme. Il accède aux 14 pages thématiques, parcourt la galerie, interagit avec le chatbot et peut envoyer un message via le formulaire de contact. Il n'a pas besoin de s'authentifier.
+
+\textbf{Besoins du visiteur :}
+\begin{itemize}
+    \item Découvrir le métier de libraire dans le contexte camerounais ;
+    \item Accéder à une information structurée et fiable sur tous les aspects de la profession ;
+    \item Poser des questions spécifiques via le chatbot ;
+    \item Visualiser des images et schémas illustratifs ;
+    \item Contacter l'équipe du projet pour des questions ou suggestions.
+\end{itemize}
+
+\subsubsection{Administrateur}
+L'administrateur est responsable de la mise à jour du contenu. Il modifie les fichiers JSON dans le dossier \texttt{public/content-fr/} pour mettre à jour les textes, les images, les statistiques, etc. Le déploiement est automatique via Vercel après chaque push sur GitHub.
+
+\textbf{Besoins de l'administrateur :}
+\begin{itemize}
+    \item Modifier facilement le contenu sans toucher au code source ;
+    \item Ajouter, supprimer ou réorganiser des sections de contenu ;
+    \item Mettre à jour des images et des données chiffrées ;
+    \item Déployer les modifications automatiquement.
+\end{itemize}
+
+\newpage
+
+% =======================================================
+% PARTIE 3 : SPÉCIFICATIONS FONCTIONNELLES
+% =======================================================
+\section{Spécifications fonctionnelles}
+
+\subsection{Module de navigation}
+
+\begin{longtable}{@{}p{1.2cm}p{4cm}p{8cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Fonction} & \textbf{Description} \\
+\midrule
+F-NAV-01 & Menu principal & Barre de navigation responsive avec liens vers les 14 pages \\
+F-NAV-02 & Hamburger mobile & Menu replié en icône hamburger sur les écrans < 768px \\
+F-NAV-03 & Indicateur actif & Mise en évidence visuelle de la page active dans le menu \\
+F-NAV-04 & Pied de page & Footer avec copyright, crédits images et liens utiles \\
+\bottomrule
+\end{longtable}
+
+\subsection{Module d'accueil (carrousel)}
+
+\begin{longtable}{@{}p{1.2cm}p{4cm}p{8cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Fonction} & \textbf{Description} \\
+\midrule
+F-ACC-01 & Diaporama & Carrousel plein écran de 5 slides avec transition en fondu \\
+F-ACC-02 & Lecture auto & Défilement automatique toutes les 5,5 secondes \\
+F-ACC-03 & Contrôles & Flèches de navigation latérales et points indicateurs \\
+F-ACC-04 & Pause & Pause du défilement au survol (mouse enter) \\
+F-ACC-05 & Compteur & Affichage du slide courant sur le total \\
+F-ACC-06 & Cards rapides & 4 cartes d'accès rapide aux pages principales \\
+F-ACC-07 & Section focus & Mise en avant « Le libraire au Cameroun » \\
+F-ACC-08 & Teaser & Bandeau annonçant la future plateforme e-commerce \\
+\bottomrule
+\end{longtable}
+
+\subsection{Module page d'information}
+
+Chacune des 14 pages thématiques suit un template commun :
+
+\begin{longtable}{@{}p{1.2cm}p{4cm}p{8cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Fonction} & \textbf{Description} \\
+\midrule
+F-PAG-01 & Hero section & Grande image d'en-tête avec titre et introduction \\
+F-PAG-02 & Contenu structuré & Sections organisées (listes, cartes, tableaux, schémas) \\
+F-PAG-03 & Images illustratives & Images Unsplash avec crédits \\
+F-PAG-04 & Données chiffrées & Statistiques, prix en FCFA, pourcentages \\
+F-PAG-05 & Citations & Témoignages et sources \\
+F-PAG-06 & Vidéo & Intégration YouTube (page quotidien) \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Pages thématiques}
+
+\begin{enumerate}
+    \item \textbf{Accueil} (\texttt{/}) — Présentation générale, carrousel, accès rapide
+    \item \textbf{Le métier} (\texttt{/metier}) — Définition, 4 types de libraires, 5 conditions de travail
+    \item \textbf{Quotidien} (\texttt{/quotidien}) — Emploi du temps, 4 réalités, témoignage, vidéo
+    \item \textbf{Difficultés} (\texttt{/difficultes}) — 6 défis avec impact, 7 solutions proposées
+    \item \textbf{Formation} (\texttt{/formation}) — 7 parcours de formation, 8 compétences requises
+    \item \textbf{Espaces} (\texttt{/espaces}) — 7 types d'espaces d'exercice avec exemples camerounais
+    \item \textbf{Produits} (\texttt{/produits}) — 11 types de livres/produits, 9 services offerts
+    \item \textbf{Achats} (\texttt{/achats}) — Circuit en 5 étapes, flux financiers (10 000 FCFA), 5 moyens de paiement
+    \item \textbf{Économie} (\texttt{/economie}) — 6 leviers économiques, répartition des revenus (5 catégories)
+    \item \textbf{Outils} (\texttt{/outils}) — 7 outils professionnels avec descriptions
+    \item \textbf{Réseau} (\texttt{/reseau}) — Table de mapping réseau-métier (8 concepts), 6 acteurs, scénario
+    \item \textbf{Protocoles} (\texttt{/protocoles}) — 7 règles métier formalisées
+    \item \textbf{Galerie} (\texttt{/galerie}) — 9 images en masonry avec légendes, lieux et crédits
+    \item \textbf{Contact} (\texttt{/contact}) — Formulaire de contact (nom, email, message)
+\end{enumerate}
+
+\subsection{Module ChatBot}
+
+\begin{longtable}{@{}p{1.2cm}p{4cm}p{8cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Fonction} & \textbf{Description} \\
+\midrule
+F-CB-01 & Bouton flottant & Icône de chat fixée en bas à droite \\
+F-CB-02 & Fenêtre de chat & Interface de discussion avec historique des messages \\
+F-CB-03 & FAQ locale & 40+ questions-réponses prédéfinies sur le métier de libraire \\
+F-CB-04 & Fallback IA & Passage à l'IA (OpenRouter Gemma 4) si FAQ insuffisante \\
+F-CB-05 & Questions rapides & Boutons de questions suggérées en début de conversation \\
+F-CB-06 & Marquage temps & Horodatage des messages \\
+F-CB-07 & États & Affichage « ChatBot tape... » pendant le traitement \\
+F-CB-08 & Gestion d'erreurs & Message explicite si l'API IA est indisponible \\
+\bottomrule
+\end{longtable}
+
+\textbf{Exemples de questions FAQ :}
+\begin{itemize}
+    \item Quel est le salaire d'un libraire au Cameroun ?
+    \item Quelles formations pour devenir libraire ?
+    \item Comment ouvrir une librairie au Cameroun ?
+    \item Quel est l'impact de la TVA sur les livres ?
+    \item Comment importer des livres au Cameroun ?
+    \item Quels sont les auteurs camerounais à connaître ?
+    \item Quelle est la marge d'un libraire ?
+\end{itemize}
+
+\subsection{Module formulaire de contact}
+
+\begin{longtable}{@{}p{1.2cm}p{4cm}p{8cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Fonction} & \textbf{Description} \\
+\midrule
+F-CT-01 & Formulaire & Champs : nom, email, message \\
+F-CT-02 & Validation & Validation côté client (email valide, champs non vides) \\
+F-CT-03 & Envoi SMTP & Envoi via Nodemailer avec Gmail SMTP \\
+F-CT-04 & Confirmation & Message de succès ou d'erreur après soumission \\
+F-CT-05 & Mode démo & Mode démonstration si SMTP non configuré \\
+\bottomrule
+\end{longtable}
+
+\subsection{Module galerie}
+
+\begin{longtable}{@{}p{1.2cm}p{4cm}p{8cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Fonction} & \textbf{Description} \\
+\midrule
+F-GAL-01 & Grille masonry & Affichage en grille à hauteurs variables \\
+F-GAL-02 & 9 images & Photos avec légendes, lieux et crédits \\
+F-GAL-03 & Responsive & Réorganisation des colonnes selon la largeur d'écran \\
+\bottomrule
+\end{longtable}
+
+\subsection{Module cache-busting}
+
+\begin{longtable}{@{}p{1.2cm}p{4cm}p{8cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Fonction} & \textbf{Description} \\
+\midrule
+F-CB-01 & Cache-busting & Injection automatique de \texttt{\_cb=mtimeMs} dans les URLs images \\
+F-CB-02 & Headers HTTP & \texttt{Cache-Control: no-store} en développement \\
+F-CB-03 & Images optimisées & Option \texttt{unoptimized: true} pour les assets Next.js \\
+\bottomrule
+\end{longtable}
+
+\newpage
+
+% =======================================================
+% PARTIE 4 : SPÉCIFICATIONS NON FONCTIONNELLES
+% =======================================================
+\section{Spécifications non fonctionnelles}
+
+\subsection{Performance}
+
+\begin{longtable}{@{}p{1.2cm}p{4cm}p{8cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Exigence} & \textbf{Description} \\
+\midrule
+NF-PERF-01 & Temps de chargement & Pages initiales < 3 secondes sur connexion haut débit \\
+NF-PERF-02 & Temps réponse API & API Chat et Contact < 5 secondes \\
+NF-PERF-03 & Taille des pages & Poids total < 2 Mo par page (images incluses) \\
+NF-PERF-04 & ISR & Regénération statique incrémentale (60 secondes) \\
+\bottomrule
+\end{longtable}
+
+\subsection{Disponibilité et fiabilité}
+
+\begin{longtable}{@{}p{1.2cm}p{4cm}p{8cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Exigence} & \textbf{Description} \\
+\midrule
+NF-DISP-01 & Disponibilité & 99,9\% de uptime (plateforme Vercel) \\
+NF-DISP-02 & Robustesse & Fonctionnement dégradé si API externe indisponible \\
+NF-DISP-03 & Mode dégradé & Chatbot répond avec FAQ locale si IA injoignable \\
+\bottomrule
+\end{longtable}
+
+\subsection{Sécurité}
+
+\begin{longtable}{@{}p{1.2cm}p{4cm}p{8cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Exigence} & \textbf{Description} \\
+\midrule
+NF-SEC-01 & HTTPS & Chiffrement TLS obligatoire (fourni par Vercel) \\
+NF-SEC-02 & Variables d'environnement & Clés API et identifiants SMTP en variables d'environnement \\
+NF-SEC-03 & Protection des données & Aucun stockage persistant des messages de contact \\
+NF-SEC-04 & Injection & Validation et échappement des entrées utilisateur \\
+\bottomrule
+\end{longtable}
+
+\subsection{Compatibilité et responsive}
+
+\begin{longtable}{@{}p{1.2cm}p{4cm}p{8cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Exigence} & \textbf{Description} \\
+\midrule
+NF-COMP-01 & Navigateurs & Chrome, Firefox, Safari, Edge (dernières 2 versions) \\
+NF-COMP-02 & Mobile & Smartphones (320px+) et tablettes \\
+NF-COMP-03 & Desktop & Écrans jusqu'à 2560px de large \\
+NF-COMP-04 & Impression & Mise en page adaptée à l'impression (print styles) \\
+\bottomrule
+\end{longtable}
+
+\subsection{Maintenabilité}
+
+\begin{longtable}{@{}p{1.2cm}p{4cm}p{8cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Exigence} & \textbf{Description} \\
+\midrule
+NF-MAINT-01 & Code typé & TypeScript strict sur l'ensemble du code \\
+NF-MAINT-02 & Architecture headless & Contenu séparé de la présentation (fichiers JSON) \\
+NF-MAINT-03 & Documentation & Commentaires dans le code et README du projet \\
+NF-MAINT-04 & Modularité & Composants React réutilisables et isolés \\
+\bottomrule
+\end{longtable}
+
+\subsection{Accessibilité}
+
+\begin{longtable}{@{}p{1.2cm}p{4cm}p{8cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Exigence} & \textbf{Description} \\
+\midrule
+NF-ACC-01 & Navigation clavier & Toutes les fonctionnalités accessibles au clavier \\
+NF-ACC-02 & Contrastes & Ratio de contraste minimum 4,5:1 \\
+NF-ACC-03 & Labels & Attributs \texttt{aria-label} et \texttt{alt} sur les éléments \\
+NF-ACC-04 & Redimensionnement & Contenu lisible jusqu'à 200\% de zoom \\
+\bottomrule
+\end{longtable}
+
+\subsection{Technologies imposées}
+
+\begin{longtable}{@{}p{4cm}p{4cm}p{5cm}@{}}
+\toprule
+\textbf{Technologie} & \textbf{Version} & \textbf{Justification} \\
+\midrule
+Next.js & 14+ & SSR, ISR, Server Components, App Router \\
+React & 18+ & Server/Client Components \\
+TypeScript & 5+ & Typage statique, maintenance \\
+Tailwind CSS & 3+ & Utility-first, responsive, rapide \\
+Nodemailer & 6+ & Envoi d'emails SMTP \\
+OpenRouter API & -- & Accès IA (Gemma 4) \\
+Vercel & -- & Déploiement optimisé Next.js \\
+Git & -- & Contrôle de version \\
+GitHub & -- & Hébergement du code source \\
+\bottomrule
+\end{longtable}
+
+\newpage
+
+% =======================================================
+% PARTIE 5 : CONTRAINTES TECHNIQUES
+% =======================================================
+\section{Contraintes techniques}
+
+\subsection{Architecture technique}
+
+La plateforme doit respecter une architecture \textbf{headless} en quatre couches :
+
+\begin{enumerate}
+    \item \textbf{Couche Présentation (Client)} : Composants React (Server et Client Components)
+    \item \textbf{Couche Métier (Serveur)} : Logique de chargement et traitement des données
+    \item \textbf{Couche API (Serveur)} : Points d'accès (\texttt{/api/chat}, \texttt{/api/contact})
+    \item \textbf{Couche Données} : Fichiers JSON et services externes
+\end{enumerate}
+
+\subsection{Contraintes de déploiement}
+
+\begin{itemize}
+    \item Plateforme : Vercel (gratuit — plan Hobby)
+    \item Domaine : personnalisable (sous-domaine \texttt{.vercel.app} ou domaine propre)
+    \item CI/CD : Déploiement automatique sur push GitHub (branche main/master)
+    \item Serverless : API Routes déployées en fonctions serverless
+    \item Cache : CDN intégré Vercel + ISR pour les pages statiques
+\end{itemize}
+
+\subsection{Contraintes de données}
+
+\begin{itemize}
+    \item \textbf{Contenu} : 15 fichiers JSON structurés dans \texttt{public/content-fr/}
+    \item \textbf{Images} : URLs externes (Unsplash) ou hébergées sur le CDN Vercel
+    \item \textbf{Aucune base de données} : pas de BD relationnelle ni NoSQL
+    \item \textbf{Aucune authentification} : pas de comptes utilisateurs
+\end{itemize}
+
+\subsection{Contraintes de développement}
+
+\begin{itemize}
+    \item Éditeur : VS Code (ou tout IDE supportant TypeScript)
+    \item Gestion de versions : Git + GitHub
+    \item Tests manuels : pas de framework de test automatisé imposé
+    \item Contrôle qualité : \texttt{tsc --noEmit} pour la vérification TypeScript
+\end{itemize}
+
+\subsection{Contraintes de contenu}
+
+Le contenu doit :
+\begin{itemize}
+    \item Être rédigé en français ;
+    \item Être adapté au contexte camerounais (FCFA, TVA 19,25\%, Orange Money, MTN Mobile Money) ;
+    \item Citer des exemples locaux (librairies de Yaoundé/Douala, auteurs camerounais, événements FILYA) ;
+    \item Être vérifiable et sourcé ;
+    \item Utiliser des images sous licence libre (Unsplash) avec crédits.
+\end{itemize}
+
+\newpage
+
+% =======================================================
+% PARTIE 6 : CONTRAINTES ORGANISATIONNELLES ET LÉGALES
+% =======================================================
+\section{Contraintes organisationnelles et légales}
+
+\subsection{Calendrier prévisionnel}
+
+\begin{longtable}{@{}p{3cm}p{4cm}p{6cm}@{}}
+\toprule
+\textbf{Phase} & \textbf{Période} & \textbf{Livrables} \\
+\midrule
+Analyse et conception & Semaines 1--2 & Cahier des charges, diagrammes UML \\
+Développement frontend & Semaines 3--5 & Pages, composants, intégration Tailwind \\
+Chatbot et API & Semaines 6--7 & Intégration FAQ + OpenRouter, API Contact \\
+Déploiement et tests & Semaine 8 & Mise en ligne Vercel, tests, corrections \\
+Rédaction du rapport & Semaines 9--10 & Rapport final \\
+Soutenance & Semaine 11 & Présentation et démonstration \\
+\bottomrule
+\end{longtable}
+
+\subsection{Livrables attendus}
+
+\begin{enumerate}
+    \item \textbf{Cahier des charges} (présent document)
+    \item \textbf{Code source} complet (dépôt GitHub privé/public)
+    \item \textbf{Plateforme web} déployée sur Vercel
+    \item \textbf{Rapport de projet} détaillant l'analyse, la conception et l'implémentation
+    \item \textbf{Présentation orale} pour la soutenance
+\end{enumerate}
+
+\subsection{Contraintes légales}
+
+\begin{itemize}
+    \item \textbf{Licence} : Code source sous licence MIT (ou autre à définir)
+    \item \textbf{Images} : Utilisation d'images Unsplash sous licence Unsplash (gratuite, attribution requise)
+    \item \textbf{Données} : Les données présentées sont à but éducatif et informatif
+    \item \textbf{API} : Utilisation de l'API OpenRouter conforme à leurs conditions d'utilisation
+    \item \textbf{Propriété intellectuelle} : Le projet appartient à l'équipe de développement et à l'ENSPY dans le cadre académique
+\end{itemize}
+
+\subsection{Risques identifiés}
+
+\begin{longtable}{@{}p{3cm}p{4cm}p{6cm}@{}}
+\toprule
+\textbf{Risque} & \textbf{Probabilité} & \textbf{Mitigation} \\
+\midrule
+Indisponibilité API OpenRouter & Moyenne & Mode dégradé avec FAQ locale uniquement \\
+Images externes inaccessibles & Faible & URLs de secours, cache CDN \\
+Changement de version Next.js & Faible & Package lock, CI/CD, documentation \\
+Coupure réseau du développeur & Faible & Git local, travail hors ligne possible \\
+Limites du plan Vercel Hobby & Moyenne & Optimisation du build, bande passante \\
+\bottomrule
+\end{longtable}
+
+\newpage
+
+% =======================================================
+% PARTIE 7 : DIAGRAMMES DE CAS D'UTILISATION
+% =======================================================
+\section{Diagrammes de cas d'utilisation}
+
+\subsection{Diagramme général}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    actor/.style={draw, cylinder, shape border rotate=90, minimum width=0.8cm, minimum height=1.2cm},
+    usecase/.style={draw, ellipse, minimum width=2.5cm, minimum height=0.6cm, fill=accentcolor!20},
+    boundary/.style={draw, rounded corners, dashed, minimum width=10cm, minimum height=6cm},
+    every node/.style={font=\small}
+]
+
+\draw[fill=accentcolor!10] (0, -3) rectangle (13, 4);
+
+\node[below] at (6.5, 4) {\textbf{Plateforme BookStore Business Core}};
+
+% Acteurs
+\node[actor] at (-1, 2) (visiteur) {};
+\node at (-1, 0.7) {\textbf{Visiteur}};
+
+\node[actor] at (-1, -1.5) (admin) {};
+\node at (-1, -2.8) {\textbf{Administrateur}};
+
+% Cas d'utilisation Visiteur
+\node[usecase] at (3, 3.2) (uc1) {Consulter les pages};
+\node[usecase] at (6, 3.2) (uc2) {Naviguer le menu};
+\node[usecase] at (3, 1.8) (uc3) {Interagir avec le ChatBot};
+\node[usecase] at (6, 1.8) (uc4) {Envoyer un message};
+\node[usecase] at (3, 0.4) (uc5) {Visualiser le carrousel};
+\node[usecase] at (6, 0.4) (uc6) {Explorer la galerie};
+\node[usecase] at (4.5, -1) (uc7) {Rechercher dans la FAQ};
+
+% Cas d'utilisation Admin
+\node[usecase] at (9, 3.2) (uc8) {Modifier les fichiers JSON};
+\node[usecase] at (9, 1.8) (uc9) {Mettre à jour les images};
+\node[usecase] at (9, 0.4) (uc10) {Déployer sur Vercel};
+
+% Relations
+\draw[->] (visiteur.east) -- (uc1.west);
+\draw[->] (visiteur.east) -- (uc2.west);
+\draw[->] (visiteur.east) -- (uc3.west);
+\draw[->] (visiteur.east) -- (uc4.west);
+\draw[->] (visiteur.east) -- (uc5.west);
+\draw[->] (visiteur.east) -- (uc6.west);
+
+\draw[->] (admin.east) -- (uc8.west);
+\draw[->] (admin.east) -- (uc9.west);
+\draw[->] (admin.east) -- (uc10.west);
+
+%\draw[->, dashed] (uc7.east) -- (uc4.west);
+\draw[->] (uc7.east) -- (uc8.west);
+
+\end{tikzpicture}
+}
+\caption{Diagramme de cas d'utilisation général}
+\label{fig:usecase}
+\end{figure}
+
+\subsection{Description des cas d'utilisation}
+
+\begin{longtable}{@{}p{2cm}p{3cm}p{8cm}@{}}
+\toprule
+\textbf{UC} & \textbf{Acteur} & \textbf{Description} \\
+\midrule
+UC01 & Visiteur & Consulter une des 14 pages d'information thématiques \\
+UC02 & Visiteur & Utiliser le menu de navigation pour changer de page \\
+UC03 & Visiteur & Poser une question au chatbot et recevoir une réponse \\
+UC04 & Visiteur & Remplir et soumettre le formulaire de contact \\
+UC05 & Visiteur & Visualiser le diaporama automatique de l'accueil \\
+UC06 & Visiteur & Parcourir la galerie d'images en grille masonry \\
+UC07 & Visiteur/Admin & Rechercher dans la FAQ locale ou via l'IA \\
+UC08 & Administrateur & Modifier le contenu dans les fichiers JSON \\
+UC09 & Administrateur & Ajouter/changer les images du site \\
+UC10 & Administrateur & Déployer les modifications sur Vercel via GitHub \\
+\bottomrule
+\end{longtable}
+
+\newpage
+
+% =======================================================
+% PARTIE 8 : GLOSSAIRE
+% =======================================================
+\section{Glossaire}
+
+\begin{longtable}{@{}p{3.5cm}p{10cm}@{}}
+\toprule
+\textbf{Terme} & \textbf{Définition} \\
+\midrule
+API & Interface de programmation permettant à deux applications de communiquer \\
+App Router & Système de routage de Next.js 14 basé sur l'arborescence des fichiers \\
+Cache-busting & Technique forçant le rechargement des ressources mises en cache \\
+CDN & Réseau de distribution de contenu pour accélérer les chargements \\
+Client Component & Composant React exécuté côté navigateur \\
+CMS & Système de gestion de contenu \\
+CRUD & Création, Lecture, Mise à jour, Suppression \\
+Dilicom & Réseau de distribution inter-libraires français \\
+FCFA & Franc CFA, monnaie utilisée au Cameroun \\
+FILYA & Foire Internationale du Livre de Yaoundé \\
+Headless & Architecture séparant le backend du frontend \\
+ISR & Regénération statique incrémentale (Incremental Static Regeneration) \\
+JSON & Format de données textuelles structurées \\
+Masonry & Grille à hauteurs variables pour l'affichage d'images \\
+Mobile Money & Service de paiement et transfert via téléphone mobile \\
+Nodemailer & Bibliothèque Node.js pour l'envoi d'emails \\
+OpenRouter & API unifiée d'accès à des modèles d'IA \\
+Server Component & Composant React rendu côté serveur \\
+Serverless & Exécution de code à la demande sans gestion de serveur \\
+SMIG & Salaire Minimum Interprofessionnel Garanti \\
+SMTP & Protocole de transfert de courrier électronique \\
+SSR & Rendu côté serveur (Server-Side Rendering) \\
+Tailwind CSS & Framework CSS utilitaire \\
+TVA & Taxe sur la Valeur Ajoutée \\
+UML & Langage de modélisation unifié (Unified Modeling Language) \\
+Unsplash & Plateforme d'images libres de droits \\
+\bottomrule
+\end{longtable}
+
+\newpage
+
+% =======================================================
+% CONCLUSION
+% =======================================================
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+
+Le présent cahier des charges a permis de formaliser l'ensemble des besoins et contraintes du projet \textbf{BookStore Business Core}. Il constitue le document de référence pour toutes les phases du projet :
+
+\begin{itemize}
+    \item \textbf{Analyse} : contexte, objectifs, acteurs et périmètre clairement définis ;
+    \item \textbf{Spécification} : 14 pages thématiques, 7 modules fonctionnels, 5 API endpoints ;
+    \item \textbf{Contraintes} : performance, sécurité, accessibilité, technologies imposées ;
+    \item \textbf{Organisation} : livrables, calendrier, risques identifiés.
+\end{itemize}
+
+Ce document servira de fil conducteur pour l'équipe de développement et permettra de valider la conformité du livrable final avec les attentes exprimées. Toute évolution du périmètre devra faire l'objet d'un avenant à ce cahier des charges.
+
+\vspace{1cm}
+\begin{flushright}
+Fait à Yaoundé, le \today
+\end{flushright}
+
+\end{document}

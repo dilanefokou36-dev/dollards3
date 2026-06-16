@@ -1,6 +1,6 @@
 {
   "title": "Modélisation réseau",
-  "intro": "Le projet 3GI transpose les concepts réseau (émetteur, récepteur, protocole, message) au métier de libraire. Chaque transaction commerciale est un échange structuré.",
+  "intro": "ces concepts réseau (émetteur, récepteur, protocole, message) au métier de libraire. Chaque transaction commerciale est un échange structuré.",
   "heroImage": {
     "src": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80",
     "alt": "Serveurs et équipement réseau",

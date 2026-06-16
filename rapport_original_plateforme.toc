@@ -1,0 +1,38 @@
+\babel@toc {french}{}\relax 
+\contentsline {chapter}{INTRODUCTION}{3}{chapter*.2}%
+\contentsline {chapter}{PARTIE 1 : CAHIER DE CHARGE}{4}{chapter*.3}%
+\contentsline {section}{1.1 Contexte et objectifs}{4}{section*.4}%
+\contentsline {section}{1.2 Acteurs du système}{6}{section*.6}%
+\contentsline {paragraph}{UC01 -- Consulter l'accueil}{7}{section*.9}%
+\contentsline {paragraph}{UC02 -- Consulter une page thématique}{8}{section*.10}%
+\contentsline {paragraph}{UC03 -- Naviguer dans le menu}{8}{section*.11}%
+\contentsline {paragraph}{UC04 -- Consulter la FAQ}{9}{section*.12}%
+\contentsline {paragraph}{UC05 -- Poser une question au ChatBot}{9}{section*.13}%
+\contentsline {paragraph}{UC06 -- Envoyer un message}{9}{section*.14}%
+\contentsline {paragraph}{UC07 -- Visualiser le carrousel}{10}{section*.15}%
+\contentsline {paragraph}{UC08 -- Explorer la galerie}{10}{section*.16}%
+\contentsline {paragraph}{UC09 -- Gérer le contenu informatif}{11}{section*.17}%
+\contentsline {paragraph}{UC10 -- Consulter les messages reçus}{11}{section*.18}%
+\contentsline {paragraph}{UC11 -- Superviser le ChatBot}{12}{section*.19}%
+\contentsline {paragraph}{UC12 -- Répondre aux questions}{12}{section*.20}%
+\contentsline {section}{1.3 Spécifications fonctionnelles}{13}{section*.21}%
+\contentsline {section}{1.4 Spécifications non fonctionnelles}{15}{section*.22}%
+\contentsline {section}{1.5 Contraintes techniques}{17}{section*.23}%
+\contentsline {section}{1.6 Glossaire}{18}{section*.24}%
+\contentsline {chapter}{PARTIE 2 : MODÈLE MATHÉMATIQUE}{20}{chapter*.25}%
+\contentsline {section}{2.1 Ensembles et notations}{20}{section*.26}%
+\contentsline {section}{2.2 Modélisation des prix et marges}{21}{section*.27}%
+\contentsline {section}{2.3 Modélisation des flux financiers}{23}{section*.28}%
+\contentsline {section}{2.4 Modélisation réseau (graphe des acteurs)}{24}{section*.29}%
+\contentsline {section}{2.5 Règles de gestion formalisées}{26}{section*.30}%
+\contentsline {section}{2.6 Statistiques et métriques}{27}{section*.31}%
+\contentsline {chapter}{PARTIE 3 : CONCEPTION}{30}{chapter*.32}%
+\contentsline {section}{3.1 Architecture globale}{30}{section*.33}%
+\contentsline {section}{3.2 Diagramme de cas d\'utilisation}{31}{section*.34}%
+\contentsline {section}{3.3 Diagramme de classes}{33}{section*.35}%
+\contentsline {section}{3.4 Diagramme de séquence}{34}{section*.36}%
+\contentsline {section}{3.5 Diagramme d\'activité}{36}{section*.37}%
+\contentsline {section}{3.6 Diagramme de composants}{37}{section*.38}%
+\contentsline {section}{3.7 Diagramme de déploiement}{38}{section*.39}%
+\contentsline {section}{3.8 Maquettes de l\'interface}{39}{section*.40}%
+\contentsline {chapter}{CONCLUSION}{53}{chapter*.49}%

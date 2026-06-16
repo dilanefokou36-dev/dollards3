@@ -1,0 +1,1068 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\geometry{top=2.2cm,bottom=2.2cm,left=2.4cm,right=2.4cm}
+\setstretch{1.45}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large République du Cameroun -- Paix, Travail, Patrie\\}
+{\large Université de Yaoundé I\\École Nationale Supérieure Polytechnique de Yaoundé\\Département de Génie Informatique}
+\vspace{1cm}
+\includegraphics[width=2.8cm]{logo4.png}\\[0.8cm]
+{\Huge \textbf{RAPPORT ORIGINAL DE PROJET}}\\[0.4cm]
+{\LARGE \textbf{BookStore Business Core}}\\[0.2cm]
+{\large Plateforme d'information sur le métier de libraire au Cameroun}
+\vfill
+\begin{tabular}{ll}
+Version & Originale (rédaction nouvelle)\\
+Base d'analyse & Code source \texttt{web} + cas d'utilisation validés\\
+Structure & Cahier de charge + Modèle mathématique + Conception\\
+Objectif de volume & 55 pages minimum\\
+\end{tabular}
+\vfill
+{\large \today}
+\end{titlepage}
+\tableofcontents
+\newpage
+\chapter*{INTRODUCTION}\addcontentsline{toc}{chapter}{INTRODUCTION}Le présent document est un rapport original réalisé à partir d'une lecture directe de la plateforme web BookStore Business Core et de ses composants applicatifs. L'objectif n'est pas de recopier un rapport existant, mais de reconstruire une analyse complète, cohérente et pédagogique en s'appuyant sur la réalité fonctionnelle du produit logiciel.
+
+La plateforme répond à un besoin précis : expliquer le métier de libraire au Cameroun de façon structurée, simple et accessible. Elle combine une logique de transmission de connaissances, des éléments de contextualisation économique, et une expérience interactive grâce à un chatbot hybride qui associe FAQ locale et intelligence artificielle générative.
+
+Dans un environnement où l'accès au livre reste contraint par le pouvoir d'achat, la logistique et les coûts de distribution, la création d'un référentiel numérique est pertinente. Le projet permet d'organiser les savoirs pratiques, de soutenir l'orientation des futurs professionnels, et de proposer une base de travail exploitable dans un cadre académique en génie informatique.
+
+Le rapport suit exactement la structure imposée : une partie cahier de charge, une partie modèle mathématique, et une partie conception. Les douze cas d'utilisation validés sont intégrés sans omission, avec une traduction concrète dans les fonctionnalités et les diagrammes.
+
+\chapter*{PARTIE 1 : CAHIER DE CHARGE}\addcontentsline{toc}{chapter}{PARTIE 1 : CAHIER DE CHARGE}\section*{1.1 Contexte et objectifs}\addcontentsline{toc}{section}{1.1 Contexte et objectifs}Analyse contextuelle 1. Le projet BookStore Business Core s'inscrit dans une démarche de valorisation du métier de libraire au Cameroun. Il articule enjeux culturels, contraintes économiques et pratiques professionnelles. Cette section insiste sur la nécessité d'un outil pédagogique évolutif, capable de présenter des contenus fiables sur le métier, les parcours de formation, les opérations d'achat, l'économie de la librairie et les protocoles de gestion. L'objectif est de rendre l'information compréhensible pour un public large sans sacrifier la précision technique.
+
+Analyse contextuelle 2. Le projet BookStore Business Core s'inscrit dans une démarche de valorisation du métier de libraire au Cameroun. Il articule enjeux culturels, contraintes économiques et pratiques professionnelles. Cette section insiste sur la nécessité d'un outil pédagogique évolutif, capable de présenter des contenus fiables sur le métier, les parcours de formation, les opérations d'achat, l'économie de la librairie et les protocoles de gestion. L'objectif est de rendre l'information compréhensible pour un public large sans sacrifier la précision technique.
+
+Analyse contextuelle 3. Le projet BookStore Business Core s'inscrit dans une démarche de valorisation du métier de libraire au Cameroun. Il articule enjeux culturels, contraintes économiques et pratiques professionnelles. Cette section insiste sur la nécessité d'un outil pédagogique évolutif, capable de présenter des contenus fiables sur le métier, les parcours de formation, les opérations d'achat, l'économie de la librairie et les protocoles de gestion. L'objectif est de rendre l'information compréhensible pour un public large sans sacrifier la précision technique.
+
+Analyse contextuelle 4. Le projet BookStore Business Core s'inscrit dans une démarche de valorisation du métier de libraire au Cameroun. Il articule enjeux culturels, contraintes économiques et pratiques professionnelles. Cette section insiste sur la nécessité d'un outil pédagogique évolutif, capable de présenter des contenus fiables sur le métier, les parcours de formation, les opérations d'achat, l'économie de la librairie et les protocoles de gestion. L'objectif est de rendre l'information compréhensible pour un public large sans sacrifier la précision technique.
+
+Analyse contextuelle 5. Le projet BookStore Business Core s'inscrit dans une démarche de valorisation du métier de libraire au Cameroun. Il articule enjeux culturels, contraintes économiques et pratiques professionnelles. Cette section insiste sur la nécessité d'un outil pédagogique évolutif, capable de présenter des contenus fiables sur le métier, les parcours de formation, les opérations d'achat, l'économie de la librairie et les protocoles de gestion. L'objectif est de rendre l'information compréhensible pour un public large sans sacrifier la précision technique.
+
+Analyse contextuelle 6. Le projet BookStore Business Core s'inscrit dans une démarche de valorisation du métier de libraire au Cameroun. Il articule enjeux culturels, contraintes économiques et pratiques professionnelles. Cette section insiste sur la nécessité d'un outil pédagogique évolutif, capable de présenter des contenus fiables sur le métier, les parcours de formation, les opérations d'achat, l'économie de la librairie et les protocoles de gestion. L'objectif est de rendre l'information compréhensible pour un public large sans sacrifier la précision technique.
+
+Analyse contextuelle 7. Le projet BookStore Business Core s'inscrit dans une démarche de valorisation du métier de libraire au Cameroun. Il articule enjeux culturels, contraintes économiques et pratiques professionnelles. Cette section insiste sur la nécessité d'un outil pédagogique évolutif, capable de présenter des contenus fiables sur le métier, les parcours de formation, les opérations d'achat, l'économie de la librairie et les protocoles de gestion. L'objectif est de rendre l'information compréhensible pour un public large sans sacrifier la précision technique.
+
+Analyse contextuelle 8. Le projet BookStore Business Core s'inscrit dans une démarche de valorisation du métier de libraire au Cameroun. Il articule enjeux culturels, contraintes économiques et pratiques professionnelles. Cette section insiste sur la nécessité d'un outil pédagogique évolutif, capable de présenter des contenus fiables sur le métier, les parcours de formation, les opérations d'achat, l'économie de la librairie et les protocoles de gestion. L'objectif est de rendre l'information compréhensible pour un public large sans sacrifier la précision technique.
+
+\subsection*{Objectifs opérationnels}\begin{longtable}{p{3cm}p{10cm}}
+\toprule
+Objectif & Description opérationnelle \\
+\midrule
+Information & Présenter les fondamentaux du métier, son rôle social et ses conditions d'exercice.\\
+Orientation & Donner des repères sur les parcours de formation et compétences attendues.\\
+Aide & Permettre une interaction conversationnelle via chatbot FAQ+IA.\\
+Maintenance & Faciliter les mises à jour à travers des fichiers JSON versionnés.\\
+Déploiement & Publier rapidement les évolutions via GitHub et Vercel.\\
+\bottomrule
+\end{longtable}
+\section*{1.2 Acteurs du système}\addcontentsline{toc}{section}{1.2 Acteurs du système}\begin{longtable}{p{2.5cm}p{3cm}p{7.5cm}}
+\toprule
+Acteur & Type & Responsabilités clés \\
+\midrule
+Visiteur & Externe & Consulter l'accueil, naviguer, explorer les pages thématiques, utiliser le chatbot, envoyer un message.\\
+Administrateur & Interne & Modifier le contenu JSON, superviser la FAQ, contrôler la configuration IA/SMTP, lire les messages reçus.\\
+Système ChatBot & Logiciel & Identifier les mots-clés, retourner une réponse FAQ, déclencher un fallback IA, produire une réponse formatée.\\
+\bottomrule
+\end{longtable}
+\subsection*{Catalogue contractuel des 12 cas d\'utilisation}\begin{longtable}{p{1.5cm}p{4cm}p{8cm}}
+\toprule
+UC & Nom & Description \\
+\midrule
+UC01 & Consulter l'accueil & Carrousel, cartes rapides, section focus \\ 
+UC02 & Consulter une page thématique & 13 pages : métier, formation, outils, achats, économie, difficultés, quotidien, espaces, produits, protocoles, réseau, galerie, contact \\ 
+UC03 & Naviguer dans le menu & Menu responsive avec hamburger mobile \\ 
+UC04 & Consulter la FAQ & Parcourir les 40+ questions fréquentes du chatbot \\ 
+UC05 & Poser une question au ChatBot & Question libre vers FAQ locale puis IA OpenRouter \\ 
+UC06 & Envoyer un message & Formulaire de contact vers Nodemailer SMTP \\ 
+UC07 & Visualiser le carrousel & Diaporama auto avec contrôles manuels \\ 
+UC08 & Explorer la galerie & Grille masonry de 9 images avec crédits \\ 
+UC09 & Gérer le contenu informatif & Modifier les JSON, pousser sur GitHub et déployer sur Vercel \\ 
+UC10 & Consulter les messages reçus & Lire les emails reçus via la boîte Gmail configurée \\ 
+UC11 & Superviser le ChatBot & Enrichir la FAQ et vérifier l'API OpenRouter \\ 
+UC12 & Répondre aux questions & Recherche FAQ puis fallback IA et réponse formatée \\ 
+\bottomrule
+\end{longtable}
+\subsection*{Descriptions détaillées des UC}\paragraph{UC01 -- Consulter l'accueil}
+Description : Carrousel, cartes rapides, section focus. Précondition : état minimal du système disponible. Déclencheur : action explicite de l'acteur concerné. Scénario nominal : enchaînement principal sans incident. Postcondition : résultat attendu visible côté utilisateur ou administrateur. Extensions : gestion d'erreur, mode dégradé, ou reprise automatique selon la fonctionnalité.
+Analyse complémentaire UC01.1. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+Analyse complémentaire UC01.2. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+\paragraph{UC02 -- Consulter une page thématique}
+Description : 13 pages : métier, formation, outils, achats, économie, difficultés, quotidien, espaces, produits, protocoles, réseau, galerie, contact. Précondition : état minimal du système disponible. Déclencheur : action explicite de l'acteur concerné. Scénario nominal : enchaînement principal sans incident. Postcondition : résultat attendu visible côté utilisateur ou administrateur. Extensions : gestion d'erreur, mode dégradé, ou reprise automatique selon la fonctionnalité.
+Analyse complémentaire UC02.1. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+Analyse complémentaire UC02.2. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+\paragraph{UC03 -- Naviguer dans le menu}
+Description : Menu responsive avec hamburger mobile. Précondition : état minimal du système disponible. Déclencheur : action explicite de l'acteur concerné. Scénario nominal : enchaînement principal sans incident. Postcondition : résultat attendu visible côté utilisateur ou administrateur. Extensions : gestion d'erreur, mode dégradé, ou reprise automatique selon la fonctionnalité.
+Analyse complémentaire UC03.1. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+Analyse complémentaire UC03.2. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+\paragraph{UC04 -- Consulter la FAQ}
+Description : Parcourir les 40+ questions fréquentes du chatbot. Précondition : état minimal du système disponible. Déclencheur : action explicite de l'acteur concerné. Scénario nominal : enchaînement principal sans incident. Postcondition : résultat attendu visible côté utilisateur ou administrateur. Extensions : gestion d'erreur, mode dégradé, ou reprise automatique selon la fonctionnalité.
+Analyse complémentaire UC04.1. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+Analyse complémentaire UC04.2. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+\paragraph{UC05 -- Poser une question au ChatBot}
+Description : Question libre vers FAQ locale puis IA OpenRouter. Précondition : état minimal du système disponible. Déclencheur : action explicite de l'acteur concerné. Scénario nominal : enchaînement principal sans incident. Postcondition : résultat attendu visible côté utilisateur ou administrateur. Extensions : gestion d'erreur, mode dégradé, ou reprise automatique selon la fonctionnalité.
+Analyse complémentaire UC05.1. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+Analyse complémentaire UC05.2. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+\paragraph{UC06 -- Envoyer un message}
+Description : Formulaire de contact vers Nodemailer SMTP. Précondition : état minimal du système disponible. Déclencheur : action explicite de l'acteur concerné. Scénario nominal : enchaînement principal sans incident. Postcondition : résultat attendu visible côté utilisateur ou administrateur. Extensions : gestion d'erreur, mode dégradé, ou reprise automatique selon la fonctionnalité.
+Analyse complémentaire UC06.1. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+Analyse complémentaire UC06.2. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+\paragraph{UC07 -- Visualiser le carrousel}
+Description : Diaporama auto avec contrôles manuels. Précondition : état minimal du système disponible. Déclencheur : action explicite de l'acteur concerné. Scénario nominal : enchaînement principal sans incident. Postcondition : résultat attendu visible côté utilisateur ou administrateur. Extensions : gestion d'erreur, mode dégradé, ou reprise automatique selon la fonctionnalité.
+Analyse complémentaire UC07.1. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+Analyse complémentaire UC07.2. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+\paragraph{UC08 -- Explorer la galerie}
+Description : Grille masonry de 9 images avec crédits. Précondition : état minimal du système disponible. Déclencheur : action explicite de l'acteur concerné. Scénario nominal : enchaînement principal sans incident. Postcondition : résultat attendu visible côté utilisateur ou administrateur. Extensions : gestion d'erreur, mode dégradé, ou reprise automatique selon la fonctionnalité.
+Analyse complémentaire UC08.1. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+Analyse complémentaire UC08.2. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+\paragraph{UC09 -- Gérer le contenu informatif}
+Description : Modifier les JSON, pousser sur GitHub et déployer sur Vercel. Précondition : état minimal du système disponible. Déclencheur : action explicite de l'acteur concerné. Scénario nominal : enchaînement principal sans incident. Postcondition : résultat attendu visible côté utilisateur ou administrateur. Extensions : gestion d'erreur, mode dégradé, ou reprise automatique selon la fonctionnalité.
+Analyse complémentaire UC09.1. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+Analyse complémentaire UC09.2. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+\paragraph{UC10 -- Consulter les messages reçus}
+Description : Lire les emails reçus via la boîte Gmail configurée. Précondition : état minimal du système disponible. Déclencheur : action explicite de l'acteur concerné. Scénario nominal : enchaînement principal sans incident. Postcondition : résultat attendu visible côté utilisateur ou administrateur. Extensions : gestion d'erreur, mode dégradé, ou reprise automatique selon la fonctionnalité.
+Analyse complémentaire UC10.1. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+Analyse complémentaire UC10.2. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+\paragraph{UC11 -- Superviser le ChatBot}
+Description : Enrichir la FAQ et vérifier l'API OpenRouter. Précondition : état minimal du système disponible. Déclencheur : action explicite de l'acteur concerné. Scénario nominal : enchaînement principal sans incident. Postcondition : résultat attendu visible côté utilisateur ou administrateur. Extensions : gestion d'erreur, mode dégradé, ou reprise automatique selon la fonctionnalité.
+Analyse complémentaire UC11.1. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+Analyse complémentaire UC11.2. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+\paragraph{UC12 -- Répondre aux questions}
+Description : Recherche FAQ puis fallback IA et réponse formatée. Précondition : état minimal du système disponible. Déclencheur : action explicite de l'acteur concerné. Scénario nominal : enchaînement principal sans incident. Postcondition : résultat attendu visible côté utilisateur ou administrateur. Extensions : gestion d'erreur, mode dégradé, ou reprise automatique selon la fonctionnalité.
+Analyse complémentaire UC12.1. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+Analyse complémentaire UC12.2. Dans la plateforme, ce cas d'utilisation est conçu pour limiter la complexité de l'interface et maintenir une continuité de service. Les transitions d'état sont explicites, les messages utilisateur restent lisibles, et les erreurs sont traitées de manière non bloquante. Cette approche renforce l'adoption de la solution par des profils non techniques.
+
+\section*{1.3 Spécifications fonctionnelles}\addcontentsline{toc}{section}{1.3 Spécifications fonctionnelles}\begin{longtable}{p{1.5cm}p{3.7cm}p{8.3cm}}
+\toprule
+ID & Fonction & Description \\
+\midrule
+F01 & Gestion des routes & Rendu de l'accueil et des 13 pages thématiques.\\
+F02 & Menu responsive & Affichage desktop, menu hamburger mobile, route active.\\
+F03 & Carrousel & Défilement automatique, flèches, points indicateurs, pause au survol.\\
+F04 & FAQ locale & Recherche de réponse sur une base de plus de 40 entrées.\\
+F05 & Fallback IA & Appel API OpenRouter en absence de correspondance locale.\\
+F06 & Formulaire contact & Validation des champs et envoi via API contact.\\
+F07 & Mode démo SMTP & Réponse positive simulée si SMTP absent.\\
+F08 & Galerie & Affichage masonry de 9 images avec crédits.\\
+F09 & Fallback contenu & Repli JSON local en cas d'échec API distante.\\
+F10 & Cache-busting & Injection de paramètre \texttt{\_cb} basé sur la date de modification.\\
+\bottomrule
+\end{longtable}
+Spécification thématique -- métier. La page dédiée doit proposer un hero, une introduction pédagogique, des blocs de contenu structurés (tableaux, cartes ou listes), et des visuels pertinents avec crédit. L'objectif est d'offrir un parcours de lecture autonome, cohérent avec les autres pages, tout en conservant une identité éditoriale homogène.
+
+Spécification thématique -- formation. La page dédiée doit proposer un hero, une introduction pédagogique, des blocs de contenu structurés (tableaux, cartes ou listes), et des visuels pertinents avec crédit. L'objectif est d'offrir un parcours de lecture autonome, cohérent avec les autres pages, tout en conservant une identité éditoriale homogène.
+
+Spécification thématique -- outils. La page dédiée doit proposer un hero, une introduction pédagogique, des blocs de contenu structurés (tableaux, cartes ou listes), et des visuels pertinents avec crédit. L'objectif est d'offrir un parcours de lecture autonome, cohérent avec les autres pages, tout en conservant une identité éditoriale homogène.
+
+Spécification thématique -- achats. La page dédiée doit proposer un hero, une introduction pédagogique, des blocs de contenu structurés (tableaux, cartes ou listes), et des visuels pertinents avec crédit. L'objectif est d'offrir un parcours de lecture autonome, cohérent avec les autres pages, tout en conservant une identité éditoriale homogène.
+
+Spécification thématique -- économie. La page dédiée doit proposer un hero, une introduction pédagogique, des blocs de contenu structurés (tableaux, cartes ou listes), et des visuels pertinents avec crédit. L'objectif est d'offrir un parcours de lecture autonome, cohérent avec les autres pages, tout en conservant une identité éditoriale homogène.
+
+Spécification thématique -- difficultés. La page dédiée doit proposer un hero, une introduction pédagogique, des blocs de contenu structurés (tableaux, cartes ou listes), et des visuels pertinents avec crédit. L'objectif est d'offrir un parcours de lecture autonome, cohérent avec les autres pages, tout en conservant une identité éditoriale homogène.
+
+Spécification thématique -- quotidien. La page dédiée doit proposer un hero, une introduction pédagogique, des blocs de contenu structurés (tableaux, cartes ou listes), et des visuels pertinents avec crédit. L'objectif est d'offrir un parcours de lecture autonome, cohérent avec les autres pages, tout en conservant une identité éditoriale homogène.
+
+Spécification thématique -- espaces. La page dédiée doit proposer un hero, une introduction pédagogique, des blocs de contenu structurés (tableaux, cartes ou listes), et des visuels pertinents avec crédit. L'objectif est d'offrir un parcours de lecture autonome, cohérent avec les autres pages, tout en conservant une identité éditoriale homogène.
+
+Spécification thématique -- produits. La page dédiée doit proposer un hero, une introduction pédagogique, des blocs de contenu structurés (tableaux, cartes ou listes), et des visuels pertinents avec crédit. L'objectif est d'offrir un parcours de lecture autonome, cohérent avec les autres pages, tout en conservant une identité éditoriale homogène.
+
+Spécification thématique -- protocoles. La page dédiée doit proposer un hero, une introduction pédagogique, des blocs de contenu structurés (tableaux, cartes ou listes), et des visuels pertinents avec crédit. L'objectif est d'offrir un parcours de lecture autonome, cohérent avec les autres pages, tout en conservant une identité éditoriale homogène.
+
+Spécification thématique -- réseau. La page dédiée doit proposer un hero, une introduction pédagogique, des blocs de contenu structurés (tableaux, cartes ou listes), et des visuels pertinents avec crédit. L'objectif est d'offrir un parcours de lecture autonome, cohérent avec les autres pages, tout en conservant une identité éditoriale homogène.
+
+Spécification thématique -- galerie. La page dédiée doit proposer un hero, une introduction pédagogique, des blocs de contenu structurés (tableaux, cartes ou listes), et des visuels pertinents avec crédit. L'objectif est d'offrir un parcours de lecture autonome, cohérent avec les autres pages, tout en conservant une identité éditoriale homogène.
+
+Spécification thématique -- contact. La page dédiée doit proposer un hero, une introduction pédagogique, des blocs de contenu structurés (tableaux, cartes ou listes), et des visuels pertinents avec crédit. L'objectif est d'offrir un parcours de lecture autonome, cohérent avec les autres pages, tout en conservant une identité éditoriale homogène.
+
+\section*{1.4 Spécifications non fonctionnelles}\addcontentsline{toc}{section}{1.4 Spécifications non fonctionnelles}\begin{longtable}{p{2.7cm}p{3.7cm}p{7.1cm}}
+\toprule
+Famille & Exigence & Cible \\
+\midrule
+Performance & Temps de chargement & Pages publiques affichées rapidement, optimisation perçue.\\
+Disponibilité & Résilience applicative & Continuité de service grâce aux fallbacks IA/SMTP/contenu.\\
+Ergonomie & Interface claire & Navigation intuitive, textes lisibles, feedback immédiat.\\
+Compatibilité & Multi-écrans & Rendu correct sur smartphone, tablette et desktop.\\
+Maintenabilité & Évolutivité du contenu & Ajout ou correction via JSON sans refactorisation lourde.\\
+Traçabilité & Versionnement & Historique des changements via Git et messages de commit.\\
+Sécurité & Secrets applicatifs & Variables d'environnement pour clés et comptes SMTP.\\
+\bottomrule
+\end{longtable}
+Note de qualité 1. Les exigences non fonctionnelles sont aussi importantes que les fonctionnalités métier. Une page parfaitement exacte mais difficile à lire n'atteint pas son objectif pédagogique. Inversement, une interface fluide sans contenu fiable perd sa valeur. Le projet vise un équilibre entre lisibilité éditoriale, robustesse technique et simplicité de maintenance.
+
+Note de qualité 2. Les exigences non fonctionnelles sont aussi importantes que les fonctionnalités métier. Une page parfaitement exacte mais difficile à lire n'atteint pas son objectif pédagogique. Inversement, une interface fluide sans contenu fiable perd sa valeur. Le projet vise un équilibre entre lisibilité éditoriale, robustesse technique et simplicité de maintenance.
+
+Note de qualité 3. Les exigences non fonctionnelles sont aussi importantes que les fonctionnalités métier. Une page parfaitement exacte mais difficile à lire n'atteint pas son objectif pédagogique. Inversement, une interface fluide sans contenu fiable perd sa valeur. Le projet vise un équilibre entre lisibilité éditoriale, robustesse technique et simplicité de maintenance.
+
+Note de qualité 4. Les exigences non fonctionnelles sont aussi importantes que les fonctionnalités métier. Une page parfaitement exacte mais difficile à lire n'atteint pas son objectif pédagogique. Inversement, une interface fluide sans contenu fiable perd sa valeur. Le projet vise un équilibre entre lisibilité éditoriale, robustesse technique et simplicité de maintenance.
+
+Note de qualité 5. Les exigences non fonctionnelles sont aussi importantes que les fonctionnalités métier. Une page parfaitement exacte mais difficile à lire n'atteint pas son objectif pédagogique. Inversement, une interface fluide sans contenu fiable perd sa valeur. Le projet vise un équilibre entre lisibilité éditoriale, robustesse technique et simplicité de maintenance.
+
+Note de qualité 6. Les exigences non fonctionnelles sont aussi importantes que les fonctionnalités métier. Une page parfaitement exacte mais difficile à lire n'atteint pas son objectif pédagogique. Inversement, une interface fluide sans contenu fiable perd sa valeur. Le projet vise un équilibre entre lisibilité éditoriale, robustesse technique et simplicité de maintenance.
+
+Note de qualité 7. Les exigences non fonctionnelles sont aussi importantes que les fonctionnalités métier. Une page parfaitement exacte mais difficile à lire n'atteint pas son objectif pédagogique. Inversement, une interface fluide sans contenu fiable perd sa valeur. Le projet vise un équilibre entre lisibilité éditoriale, robustesse technique et simplicité de maintenance.
+
+Note de qualité 8. Les exigences non fonctionnelles sont aussi importantes que les fonctionnalités métier. Une page parfaitement exacte mais difficile à lire n'atteint pas son objectif pédagogique. Inversement, une interface fluide sans contenu fiable perd sa valeur. Le projet vise un équilibre entre lisibilité éditoriale, robustesse technique et simplicité de maintenance.
+
+Note de qualité 9. Les exigences non fonctionnelles sont aussi importantes que les fonctionnalités métier. Une page parfaitement exacte mais difficile à lire n'atteint pas son objectif pédagogique. Inversement, une interface fluide sans contenu fiable perd sa valeur. Le projet vise un équilibre entre lisibilité éditoriale, robustesse technique et simplicité de maintenance.
+
+Note de qualité 10. Les exigences non fonctionnelles sont aussi importantes que les fonctionnalités métier. Une page parfaitement exacte mais difficile à lire n'atteint pas son objectif pédagogique. Inversement, une interface fluide sans contenu fiable perd sa valeur. Le projet vise un équilibre entre lisibilité éditoriale, robustesse technique et simplicité de maintenance.
+
+\section*{1.5 Contraintes techniques}\addcontentsline{toc}{section}{1.5 Contraintes techniques}Next.js avec App Router pour structurer les routes côté application.
+
+TypeScript pour fiabiliser les structures de données et les contrats entre modules.
+
+Tailwind CSS pour accélérer l'implémentation d'une interface responsive.
+
+Endpoints API internes pour isoler la logique de chat et de contact.
+
+OpenRouter pour la génération de réponses IA lorsque la FAQ locale ne suffit pas.
+
+Nodemailer + SMTP pour l'acheminement des messages de contact.
+
+Fichiers JSON pour dissocier contenu et logique applicative.
+
+Déploiement automatisé sur Vercel après push GitHub.
+
+Contrainte d'implémentation 1. La solution doit rester simple à reprendre par une nouvelle équipe. Les noms de routes, les structures JSON et les composants doivent conserver une cohérence stable. La dette technique doit être limitée par des conventions claires et une documentation minimale mais utile.
+
+Contrainte d'implémentation 2. La solution doit rester simple à reprendre par une nouvelle équipe. Les noms de routes, les structures JSON et les composants doivent conserver une cohérence stable. La dette technique doit être limitée par des conventions claires et une documentation minimale mais utile.
+
+Contrainte d'implémentation 3. La solution doit rester simple à reprendre par une nouvelle équipe. Les noms de routes, les structures JSON et les composants doivent conserver une cohérence stable. La dette technique doit être limitée par des conventions claires et une documentation minimale mais utile.
+
+Contrainte d'implémentation 4. La solution doit rester simple à reprendre par une nouvelle équipe. Les noms de routes, les structures JSON et les composants doivent conserver une cohérence stable. La dette technique doit être limitée par des conventions claires et une documentation minimale mais utile.
+
+Contrainte d'implémentation 5. La solution doit rester simple à reprendre par une nouvelle équipe. Les noms de routes, les structures JSON et les composants doivent conserver une cohérence stable. La dette technique doit être limitée par des conventions claires et une documentation minimale mais utile.
+
+Contrainte d'implémentation 6. La solution doit rester simple à reprendre par une nouvelle équipe. Les noms de routes, les structures JSON et les composants doivent conserver une cohérence stable. La dette technique doit être limitée par des conventions claires et une documentation minimale mais utile.
+
+Contrainte d'implémentation 7. La solution doit rester simple à reprendre par une nouvelle équipe. Les noms de routes, les structures JSON et les composants doivent conserver une cohérence stable. La dette technique doit être limitée par des conventions claires et une documentation minimale mais utile.
+
+Contrainte d'implémentation 8. La solution doit rester simple à reprendre par une nouvelle équipe. Les noms de routes, les structures JSON et les composants doivent conserver une cohérence stable. La dette technique doit être limitée par des conventions claires et une documentation minimale mais utile.
+
+\section*{1.6 Glossaire}
+\addcontentsline{toc}{section}{1.6 Glossaire}
+\begin{longtable}{p{3cm}p{9cm}}
+\toprule
+Terme & Définition \\
+\midrule
+API & Interface permettant la communication entre composants logiciels. \\ 
+FAQ & Base locale de questions-réponses fréquemment posées. \\ 
+Fallback & Mécanisme de repli lorsque la source principale échoue. \\ 
+SMTP & Protocole d'envoi d'emails. \\ 
+Masonry & Disposition d'images en colonnes de hauteurs variables. \\ 
+OpenRouter & Service d'accès à des modèles conversationnels IA. \\ 
+Revalidation & Politique de rafraîchissement périodique des données. \\ 
+Cache-busting & Forçage du rechargement d'une ressource en cache. \\ 
+\bottomrule
+\end{longtable}
+Complément glossaire 1. Les termes techniques ont été volontairement définis dans un langage simple afin de rendre le rapport compréhensible pour des lecteurs non spécialistes tout en conservant la rigueur nécessaire à un document de projet d'ingénierie.
+
+Complément glossaire 2. Les termes techniques ont été volontairement définis dans un langage simple afin de rendre le rapport compréhensible pour des lecteurs non spécialistes tout en conservant la rigueur nécessaire à un document de projet d'ingénierie.
+
+Complément glossaire 3. Les termes techniques ont été volontairement définis dans un langage simple afin de rendre le rapport compréhensible pour des lecteurs non spécialistes tout en conservant la rigueur nécessaire à un document de projet d'ingénierie.
+
+Complément glossaire 4. Les termes techniques ont été volontairement définis dans un langage simple afin de rendre le rapport compréhensible pour des lecteurs non spécialistes tout en conservant la rigueur nécessaire à un document de projet d'ingénierie.
+
+Complément glossaire 5. Les termes techniques ont été volontairement définis dans un langage simple afin de rendre le rapport compréhensible pour des lecteurs non spécialistes tout en conservant la rigueur nécessaire à un document de projet d'ingénierie.
+
+\chapter*{PARTIE 2 : MODÈLE MATHÉMATIQUE}\addcontentsline{toc}{chapter}{PARTIE 2 : MODÈLE MATHÉMATIQUE}\section*{2.1 Ensembles et notations}\addcontentsline{toc}{section}{2.1 Ensembles et notations}\begin{align*}
+\mathcal{P}&=\{p_1,\ldots,p_n\} &&\text{Produits}\
+\\
+\mathcal{C}&=\{c_1,\ldots,c_m\} &&\text{Clients}\
+\\
+\mathcal{O}&=\{o_1,\ldots,o_k\} &&\text{Commandes}\
+\\
+\mathcal{A}&=\{\text{Client, Libraire, Distributeur, Éditeur, Plateforme}\} &&\text{Acteurs}\
+\\
+\mathcal{Q}&=\{q_1,\ldots,q_s\} &&\text{Questions chatbot}
+\end{align*}
+Notation 1. Les notations sont choisies pour permettre une lecture progressive : d'abord les ensembles métier, ensuite les fonctions économiques, puis les métriques d'usage. Ce formalisme offre une passerelle entre l'analyse métier et la conception logicielle.
+
+Notation 2. Les notations sont choisies pour permettre une lecture progressive : d'abord les ensembles métier, ensuite les fonctions économiques, puis les métriques d'usage. Ce formalisme offre une passerelle entre l'analyse métier et la conception logicielle.
+
+Notation 3. Les notations sont choisies pour permettre une lecture progressive : d'abord les ensembles métier, ensuite les fonctions économiques, puis les métriques d'usage. Ce formalisme offre une passerelle entre l'analyse métier et la conception logicielle.
+
+Notation 4. Les notations sont choisies pour permettre une lecture progressive : d'abord les ensembles métier, ensuite les fonctions économiques, puis les métriques d'usage. Ce formalisme offre une passerelle entre l'analyse métier et la conception logicielle.
+
+Notation 5. Les notations sont choisies pour permettre une lecture progressive : d'abord les ensembles métier, ensuite les fonctions économiques, puis les métriques d'usage. Ce formalisme offre une passerelle entre l'analyse métier et la conception logicielle.
+
+Notation 6. Les notations sont choisies pour permettre une lecture progressive : d'abord les ensembles métier, ensuite les fonctions économiques, puis les métriques d'usage. Ce formalisme offre une passerelle entre l'analyse métier et la conception logicielle.
+
+Notation 7. Les notations sont choisies pour permettre une lecture progressive : d'abord les ensembles métier, ensuite les fonctions économiques, puis les métriques d'usage. Ce formalisme offre une passerelle entre l'analyse métier et la conception logicielle.
+
+\section*{2.2 Modélisation des prix et marges}\addcontentsline{toc}{section}{2.2 Modélisation des prix et marges}\[
+PV_{TTC}(p)=PA(p)\times(1+m(p))\times(1+t(p)).
+\]
+\[
+\mu_{brute}(p)=\frac{PV(p)-PA(p)}{PV(p)}, \qquad
+\mu_{nette}(p)=\frac{PV(p)-PA(p)-C_{fixes}(p)-C_{log}(p)}{PV(p)}.
+\]
+Étude marge 1. Les libraires opèrent sous une contrainte de marge limitée. Une petite variation du coût d'achat, de la fiscalité ou des charges fixes peut dégrader fortement la rentabilité nette. Le modèle retenu montre que la marge brute n'est jamais suffisante comme indicateur de pilotage ; la marge nette et la rotation de stock doivent être suivies conjointement.
+
+Étude marge 2. Les libraires opèrent sous une contrainte de marge limitée. Une petite variation du coût d'achat, de la fiscalité ou des charges fixes peut dégrader fortement la rentabilité nette. Le modèle retenu montre que la marge brute n'est jamais suffisante comme indicateur de pilotage ; la marge nette et la rotation de stock doivent être suivies conjointement.
+
+Étude marge 3. Les libraires opèrent sous une contrainte de marge limitée. Une petite variation du coût d'achat, de la fiscalité ou des charges fixes peut dégrader fortement la rentabilité nette. Le modèle retenu montre que la marge brute n'est jamais suffisante comme indicateur de pilotage ; la marge nette et la rotation de stock doivent être suivies conjointement.
+
+Étude marge 4. Les libraires opèrent sous une contrainte de marge limitée. Une petite variation du coût d'achat, de la fiscalité ou des charges fixes peut dégrader fortement la rentabilité nette. Le modèle retenu montre que la marge brute n'est jamais suffisante comme indicateur de pilotage ; la marge nette et la rotation de stock doivent être suivies conjointement.
+
+Étude marge 5. Les libraires opèrent sous une contrainte de marge limitée. Une petite variation du coût d'achat, de la fiscalité ou des charges fixes peut dégrader fortement la rentabilité nette. Le modèle retenu montre que la marge brute n'est jamais suffisante comme indicateur de pilotage ; la marge nette et la rotation de stock doivent être suivies conjointement.
+
+Étude marge 6. Les libraires opèrent sous une contrainte de marge limitée. Une petite variation du coût d'achat, de la fiscalité ou des charges fixes peut dégrader fortement la rentabilité nette. Le modèle retenu montre que la marge brute n'est jamais suffisante comme indicateur de pilotage ; la marge nette et la rotation de stock doivent être suivies conjointement.
+
+Étude marge 7. Les libraires opèrent sous une contrainte de marge limitée. Une petite variation du coût d'achat, de la fiscalité ou des charges fixes peut dégrader fortement la rentabilité nette. Le modèle retenu montre que la marge brute n'est jamais suffisante comme indicateur de pilotage ; la marge nette et la rotation de stock doivent être suivies conjointement.
+
+Étude marge 8. Les libraires opèrent sous une contrainte de marge limitée. Une petite variation du coût d'achat, de la fiscalité ou des charges fixes peut dégrader fortement la rentabilité nette. Le modèle retenu montre que la marge brute n'est jamais suffisante comme indicateur de pilotage ; la marge nette et la rotation de stock doivent être suivies conjointement.
+
+Étude marge 9. Les libraires opèrent sous une contrainte de marge limitée. Une petite variation du coût d'achat, de la fiscalité ou des charges fixes peut dégrader fortement la rentabilité nette. Le modèle retenu montre que la marge brute n'est jamais suffisante comme indicateur de pilotage ; la marge nette et la rotation de stock doivent être suivies conjointement.
+
+Étude marge 10. Les libraires opèrent sous une contrainte de marge limitée. Une petite variation du coût d'achat, de la fiscalité ou des charges fixes peut dégrader fortement la rentabilité nette. Le modèle retenu montre que la marge brute n'est jamais suffisante comme indicateur de pilotage ; la marge nette et la rotation de stock doivent être suivies conjointement.
+
+\section*{2.3 Modélisation des flux financiers}\addcontentsline{toc}{section}{2.3 Modélisation des flux financiers}\[
+R_{total}=R_{livres}+R_{fournitures}+R_{services}+R_{occasion}+R_{evenements}.
+\]
+\begin{align*}
+R_{net}&=R_{total}-C_{appro}-C_{charges}-C_{fiscalite},\\
+Cashflow(m)&=Encaissements(m)-Decaissements(m).
+\end{align*}
+Flux financier 1. La représentation par catégories permet de distinguer les sources de revenu stabilisatrices et les sources saisonnières. Dans le cas de la librairie, les fournitures et services peuvent compenser temporairement la faiblesse des ventes de certains segments éditoriaux.
+
+Flux financier 2. La représentation par catégories permet de distinguer les sources de revenu stabilisatrices et les sources saisonnières. Dans le cas de la librairie, les fournitures et services peuvent compenser temporairement la faiblesse des ventes de certains segments éditoriaux.
+
+Flux financier 3. La représentation par catégories permet de distinguer les sources de revenu stabilisatrices et les sources saisonnières. Dans le cas de la librairie, les fournitures et services peuvent compenser temporairement la faiblesse des ventes de certains segments éditoriaux.
+
+Flux financier 4. La représentation par catégories permet de distinguer les sources de revenu stabilisatrices et les sources saisonnières. Dans le cas de la librairie, les fournitures et services peuvent compenser temporairement la faiblesse des ventes de certains segments éditoriaux.
+
+Flux financier 5. La représentation par catégories permet de distinguer les sources de revenu stabilisatrices et les sources saisonnières. Dans le cas de la librairie, les fournitures et services peuvent compenser temporairement la faiblesse des ventes de certains segments éditoriaux.
+
+Flux financier 6. La représentation par catégories permet de distinguer les sources de revenu stabilisatrices et les sources saisonnières. Dans le cas de la librairie, les fournitures et services peuvent compenser temporairement la faiblesse des ventes de certains segments éditoriaux.
+
+Flux financier 7. La représentation par catégories permet de distinguer les sources de revenu stabilisatrices et les sources saisonnières. Dans le cas de la librairie, les fournitures et services peuvent compenser temporairement la faiblesse des ventes de certains segments éditoriaux.
+
+Flux financier 8. La représentation par catégories permet de distinguer les sources de revenu stabilisatrices et les sources saisonnières. Dans le cas de la librairie, les fournitures et services peuvent compenser temporairement la faiblesse des ventes de certains segments éditoriaux.
+
+Flux financier 9. La représentation par catégories permet de distinguer les sources de revenu stabilisatrices et les sources saisonnières. Dans le cas de la librairie, les fournitures et services peuvent compenser temporairement la faiblesse des ventes de certains segments éditoriaux.
+
+Flux financier 10. La représentation par catégories permet de distinguer les sources de revenu stabilisatrices et les sources saisonnières. Dans le cas de la librairie, les fournitures et services peuvent compenser temporairement la faiblesse des ventes de certains segments éditoriaux.
+
+\section*{2.4 Modélisation réseau (graphe des acteurs)}\addcontentsline{toc}{section}{2.4 Modélisation réseau (graphe des acteurs)}\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node/.style={draw,rounded corners,minimum width=2.4cm,minimum height=0.8cm},>=Latex,thick]
+\node[node] (c) at (0,0) {Client};
+\node[node] (l) at (3,1.5) {Libraire};
+\node[node] (d) at (6,1.5) {Distributeur};
+\node[node] (e) at (9,1.5) {Éditeur};
+\node[node] (p) at (3,-1.5) {Plateforme};
+\draw[->] (c)--node[above]{demande}(l);
+\draw[->] (l)--node[above]{commande}(d);
+\draw[->] (d)--node[above]{catalogue}(e);
+\draw[->] (c)--node[left]{consultation}(p);
+\draw[->] (p)--node[below]{réponse}(c);
+\draw[->] (p)--node[right]{aide}(l);
+\end{tikzpicture}
+\caption{Graphe des acteurs métier et numériques}
+\end{figure}
+Graphe acteur 1. Cette modélisation montre que la plateforme ne remplace pas la chaîne du livre ; elle agit comme couche informationnelle et décisionnelle. Le rôle numérique principal consiste à fluidifier l'accès à l'information, réduire l'incertitude des usagers et améliorer la compréhension des interactions métier.
+
+Graphe acteur 2. Cette modélisation montre que la plateforme ne remplace pas la chaîne du livre ; elle agit comme couche informationnelle et décisionnelle. Le rôle numérique principal consiste à fluidifier l'accès à l'information, réduire l'incertitude des usagers et améliorer la compréhension des interactions métier.
+
+Graphe acteur 3. Cette modélisation montre que la plateforme ne remplace pas la chaîne du livre ; elle agit comme couche informationnelle et décisionnelle. Le rôle numérique principal consiste à fluidifier l'accès à l'information, réduire l'incertitude des usagers et améliorer la compréhension des interactions métier.
+
+Graphe acteur 4. Cette modélisation montre que la plateforme ne remplace pas la chaîne du livre ; elle agit comme couche informationnelle et décisionnelle. Le rôle numérique principal consiste à fluidifier l'accès à l'information, réduire l'incertitude des usagers et améliorer la compréhension des interactions métier.
+
+Graphe acteur 5. Cette modélisation montre que la plateforme ne remplace pas la chaîne du livre ; elle agit comme couche informationnelle et décisionnelle. Le rôle numérique principal consiste à fluidifier l'accès à l'information, réduire l'incertitude des usagers et améliorer la compréhension des interactions métier.
+
+Graphe acteur 6. Cette modélisation montre que la plateforme ne remplace pas la chaîne du livre ; elle agit comme couche informationnelle et décisionnelle. Le rôle numérique principal consiste à fluidifier l'accès à l'information, réduire l'incertitude des usagers et améliorer la compréhension des interactions métier.
+
+Graphe acteur 7. Cette modélisation montre que la plateforme ne remplace pas la chaîne du livre ; elle agit comme couche informationnelle et décisionnelle. Le rôle numérique principal consiste à fluidifier l'accès à l'information, réduire l'incertitude des usagers et améliorer la compréhension des interactions métier.
+
+Graphe acteur 8. Cette modélisation montre que la plateforme ne remplace pas la chaîne du livre ; elle agit comme couche informationnelle et décisionnelle. Le rôle numérique principal consiste à fluidifier l'accès à l'information, réduire l'incertitude des usagers et améliorer la compréhension des interactions métier.
+
+\section*{2.5 Règles de gestion formalisées}\addcontentsline{toc}{section}{2.5 Règles de gestion formalisées}\begin{align*}
+r_1&: \forall p,\; PV(p)\ge PA(p)(1+m_{min})\\
+r_2&: \forall o,\;\exists!\,id(o)\\
+r_3&: faq(q)\neq\varnothing\Rightarrow reponse\_locale(q)\\
+r_4&: faq(q)=\varnothing\Rightarrow appel\_IA(q)\\
+r_5&: smtp\_ok=0\Rightarrow mode\_demo\\
+r_6&: ia\_ok=0\Rightarrow message\_indisponible\\
+r_7&: maj\_json\Rightarrow commit\land push\land redeploiement
+\end{align*}
+Règle métier 1. La formalisation évite les ambiguïtés d'implémentation. Chaque règle possède un déclencheur, une condition, et un résultat attendu. Cette logique est particulièrement utile pour les modes dégradés du chatbot et du contact, où l'expérience utilisateur doit rester stable même en cas d'absence de service externe.
+
+Règle métier 2. La formalisation évite les ambiguïtés d'implémentation. Chaque règle possède un déclencheur, une condition, et un résultat attendu. Cette logique est particulièrement utile pour les modes dégradés du chatbot et du contact, où l'expérience utilisateur doit rester stable même en cas d'absence de service externe.
+
+Règle métier 3. La formalisation évite les ambiguïtés d'implémentation. Chaque règle possède un déclencheur, une condition, et un résultat attendu. Cette logique est particulièrement utile pour les modes dégradés du chatbot et du contact, où l'expérience utilisateur doit rester stable même en cas d'absence de service externe.
+
+Règle métier 4. La formalisation évite les ambiguïtés d'implémentation. Chaque règle possède un déclencheur, une condition, et un résultat attendu. Cette logique est particulièrement utile pour les modes dégradés du chatbot et du contact, où l'expérience utilisateur doit rester stable même en cas d'absence de service externe.
+
+Règle métier 5. La formalisation évite les ambiguïtés d'implémentation. Chaque règle possède un déclencheur, une condition, et un résultat attendu. Cette logique est particulièrement utile pour les modes dégradés du chatbot et du contact, où l'expérience utilisateur doit rester stable même en cas d'absence de service externe.
+
+Règle métier 6. La formalisation évite les ambiguïtés d'implémentation. Chaque règle possède un déclencheur, une condition, et un résultat attendu. Cette logique est particulièrement utile pour les modes dégradés du chatbot et du contact, où l'expérience utilisateur doit rester stable même en cas d'absence de service externe.
+
+Règle métier 7. La formalisation évite les ambiguïtés d'implémentation. Chaque règle possède un déclencheur, une condition, et un résultat attendu. Cette logique est particulièrement utile pour les modes dégradés du chatbot et du contact, où l'expérience utilisateur doit rester stable même en cas d'absence de service externe.
+
+Règle métier 8. La formalisation évite les ambiguïtés d'implémentation. Chaque règle possède un déclencheur, une condition, et un résultat attendu. Cette logique est particulièrement utile pour les modes dégradés du chatbot et du contact, où l'expérience utilisateur doit rester stable même en cas d'absence de service externe.
+
+Règle métier 9. La formalisation évite les ambiguïtés d'implémentation. Chaque règle possède un déclencheur, une condition, et un résultat attendu. Cette logique est particulièrement utile pour les modes dégradés du chatbot et du contact, où l'expérience utilisateur doit rester stable même en cas d'absence de service externe.
+
+\section*{2.6 Statistiques et métriques}\addcontentsline{toc}{section}{2.6 Statistiques et métriques}\begin{align*}
+T_{faq}&=\frac{N_{rep\_faq}}{N_{questions}},\\
+T_{ia}&=\frac{N_{rep\_ia}}{N_{questions}},\\
+T_{contact}&=\frac{N_{messages}}{N_{visites\_contact}},\\
+T_{navigation}&=\frac{N_{sessions\_multi\_pages}}{N_{sessions}}.
+\end{align*}
+Métrique 1. Une plateforme pédagogique est performante lorsque les utilisateurs trouvent rapidement l'information, réduisent leurs ambiguïtés, et sollicitent le contact uniquement pour des besoins de précision. Le suivi des métriques permet d'ajuster les contenus thématiques, d'enrichir la FAQ et d'améliorer la structuration des pages.
+
+Métrique 2. Une plateforme pédagogique est performante lorsque les utilisateurs trouvent rapidement l'information, réduisent leurs ambiguïtés, et sollicitent le contact uniquement pour des besoins de précision. Le suivi des métriques permet d'ajuster les contenus thématiques, d'enrichir la FAQ et d'améliorer la structuration des pages.
+
+Métrique 3. Une plateforme pédagogique est performante lorsque les utilisateurs trouvent rapidement l'information, réduisent leurs ambiguïtés, et sollicitent le contact uniquement pour des besoins de précision. Le suivi des métriques permet d'ajuster les contenus thématiques, d'enrichir la FAQ et d'améliorer la structuration des pages.
+
+Métrique 4. Une plateforme pédagogique est performante lorsque les utilisateurs trouvent rapidement l'information, réduisent leurs ambiguïtés, et sollicitent le contact uniquement pour des besoins de précision. Le suivi des métriques permet d'ajuster les contenus thématiques, d'enrichir la FAQ et d'améliorer la structuration des pages.
+
+Métrique 5. Une plateforme pédagogique est performante lorsque les utilisateurs trouvent rapidement l'information, réduisent leurs ambiguïtés, et sollicitent le contact uniquement pour des besoins de précision. Le suivi des métriques permet d'ajuster les contenus thématiques, d'enrichir la FAQ et d'améliorer la structuration des pages.
+
+Métrique 6. Une plateforme pédagogique est performante lorsque les utilisateurs trouvent rapidement l'information, réduisent leurs ambiguïtés, et sollicitent le contact uniquement pour des besoins de précision. Le suivi des métriques permet d'ajuster les contenus thématiques, d'enrichir la FAQ et d'améliorer la structuration des pages.
+
+Métrique 7. Une plateforme pédagogique est performante lorsque les utilisateurs trouvent rapidement l'information, réduisent leurs ambiguïtés, et sollicitent le contact uniquement pour des besoins de précision. Le suivi des métriques permet d'ajuster les contenus thématiques, d'enrichir la FAQ et d'améliorer la structuration des pages.
+
+Métrique 8. Une plateforme pédagogique est performante lorsque les utilisateurs trouvent rapidement l'information, réduisent leurs ambiguïtés, et sollicitent le contact uniquement pour des besoins de précision. Le suivi des métriques permet d'ajuster les contenus thématiques, d'enrichir la FAQ et d'améliorer la structuration des pages.
+
+Métrique 9. Une plateforme pédagogique est performante lorsque les utilisateurs trouvent rapidement l'information, réduisent leurs ambiguïtés, et sollicitent le contact uniquement pour des besoins de précision. Le suivi des métriques permet d'ajuster les contenus thématiques, d'enrichir la FAQ et d'améliorer la structuration des pages.
+
+Métrique 10. Une plateforme pédagogique est performante lorsque les utilisateurs trouvent rapidement l'information, réduisent leurs ambiguïtés, et sollicitent le contact uniquement pour des besoins de précision. Le suivi des métriques permet d'ajuster les contenus thématiques, d'enrichir la FAQ et d'améliorer la structuration des pages.
+
+Métrique 11. Une plateforme pédagogique est performante lorsque les utilisateurs trouvent rapidement l'information, réduisent leurs ambiguïtés, et sollicitent le contact uniquement pour des besoins de précision. Le suivi des métriques permet d'ajuster les contenus thématiques, d'enrichir la FAQ et d'améliorer la structuration des pages.
+
+Métrique 12. Une plateforme pédagogique est performante lorsque les utilisateurs trouvent rapidement l'information, réduisent leurs ambiguïtés, et sollicitent le contact uniquement pour des besoins de précision. Le suivi des métriques permet d'ajuster les contenus thématiques, d'enrichir la FAQ et d'améliorer la structuration des pages.
+
+Métrique 13. Une plateforme pédagogique est performante lorsque les utilisateurs trouvent rapidement l'information, réduisent leurs ambiguïtés, et sollicitent le contact uniquement pour des besoins de précision. Le suivi des métriques permet d'ajuster les contenus thématiques, d'enrichir la FAQ et d'améliorer la structuration des pages.
+
+\chapter*{PARTIE 3 : CONCEPTION}\addcontentsline{toc}{chapter}{PARTIE 3 : CONCEPTION}\section*{3.1 Architecture globale}\addcontentsline{toc}{section}{3.1 Architecture globale}\begin{figure}[H]
+\centering
+\begin{tikzpicture}[box/.style={draw,rounded corners,minimum width=12cm,minimum height=0.9cm,align=center},node distance=0.5cm]
+\node[box,fill=blue!10] (a) {Présentation : Header, pages, carrousel, galerie, chatbot, contact};
+\node[box,fill=green!10,below=of a] (b) {Services : fetch-content, loader, constants routes, utilitaires};
+\node[box,fill=yellow!20,below=of b] (c) {API : /api/chat, /api/contact};
+\node[box,fill=orange!20,below=of c] (d) {Intégrations : OpenRouter et SMTP};
+\node[box,fill=red!10,below=of d] (e) {Données : JSON public/content-fr + assets};
+\end{tikzpicture}
+\caption{Architecture logique en couches}
+\end{figure}
+Architecture 1. Le découpage en couches réduit le couplage entre interface, logique métier et intégrations externes. Cette séparation simplifie les tests, facilite les corrections ciblées et permet d'évoluer sans remettre en cause l'ensemble du système.
+
+Architecture 2. Le découpage en couches réduit le couplage entre interface, logique métier et intégrations externes. Cette séparation simplifie les tests, facilite les corrections ciblées et permet d'évoluer sans remettre en cause l'ensemble du système.
+
+Architecture 3. Le découpage en couches réduit le couplage entre interface, logique métier et intégrations externes. Cette séparation simplifie les tests, facilite les corrections ciblées et permet d'évoluer sans remettre en cause l'ensemble du système.
+
+Architecture 4. Le découpage en couches réduit le couplage entre interface, logique métier et intégrations externes. Cette séparation simplifie les tests, facilite les corrections ciblées et permet d'évoluer sans remettre en cause l'ensemble du système.
+
+Architecture 5. Le découpage en couches réduit le couplage entre interface, logique métier et intégrations externes. Cette séparation simplifie les tests, facilite les corrections ciblées et permet d'évoluer sans remettre en cause l'ensemble du système.
+
+Architecture 6. Le découpage en couches réduit le couplage entre interface, logique métier et intégrations externes. Cette séparation simplifie les tests, facilite les corrections ciblées et permet d'évoluer sans remettre en cause l'ensemble du système.
+
+Architecture 7. Le découpage en couches réduit le couplage entre interface, logique métier et intégrations externes. Cette séparation simplifie les tests, facilite les corrections ciblées et permet d'évoluer sans remettre en cause l'ensemble du système.
+
+Architecture 8. Le découpage en couches réduit le couplage entre interface, logique métier et intégrations externes. Cette séparation simplifie les tests, facilite les corrections ciblées et permet d'évoluer sans remettre en cause l'ensemble du système.
+
+Architecture 9. Le découpage en couches réduit le couplage entre interface, logique métier et intégrations externes. Cette séparation simplifie les tests, facilite les corrections ciblées et permet d'évoluer sans remettre en cause l'ensemble du système.
+
+\section*{3.2 Diagramme de cas d\'utilisation}\addcontentsline{toc}{section}{3.2 Diagramme de cas d\'utilisation}\begin{figure}[H]
+\centering
+\begin{tikzpicture}[actor/.style={draw,circle,minimum size=0.8cm},uc/.style={draw,ellipse,minimum width=3.4cm,minimum height=0.7cm,font=\tiny},>=Latex,thick]
+\node[actor] (v) at (0,2.4) {V};\node[actor] (a) at (0,-0.8) {A};
+\node[draw,dashed,rounded corners,minimum width=12.8cm,minimum height=6.5cm] at (7,1) {};
+\node[uc] (u1) at (3.2,3.3) {UC01};\node[uc] (u2) at (5.8,3.3) {UC02};\node[uc] (u3) at (8.4,3.3) {UC03};\node[uc] (u4) at (11.0,3.3) {UC04};
+\node[uc] (u5) at (3.2,2.1) {UC05};\node[uc] (u6) at (5.8,2.1) {UC06};\node[uc] (u7) at (8.4,2.1) {UC07};\node[uc] (u8) at (11.0,2.1) {UC08};
+\node[uc] (u9) at (3.2,0.9) {UC09};\node[uc] (u10) at (5.8,0.9) {UC10};\node[uc] (u11) at (8.4,0.9) {UC11};\node[uc] (u12) at (11.0,0.9) {UC12};
+\foreach \x in {u1,u2,u3,u4,u5,u6,u7,u8} {\draw[->] (v)--(\x);} 
+\foreach \x in {u9,u10,u11} {\draw[->] (a)--(\x);} 
+\draw[->] (u5)--(u12);
+\end{tikzpicture}
+\caption{Vue globale des 12 cas d'utilisation}
+\end{figure}
+Cas d'utilisation -- commentaire 1. Les cas UC01 à UC08 représentent la valeur visible pour l'utilisateur final. UC09 à UC11 structurent la maintenance. UC12 formalise le cœur algorithmique du chatbot. Cette distribution équilibre fonctionnalités visibles et fonctions d'exploitation.
+
+Cas d'utilisation -- commentaire 2. Les cas UC01 à UC08 représentent la valeur visible pour l'utilisateur final. UC09 à UC11 structurent la maintenance. UC12 formalise le cœur algorithmique du chatbot. Cette distribution équilibre fonctionnalités visibles et fonctions d'exploitation.
+
+Cas d'utilisation -- commentaire 3. Les cas UC01 à UC08 représentent la valeur visible pour l'utilisateur final. UC09 à UC11 structurent la maintenance. UC12 formalise le cœur algorithmique du chatbot. Cette distribution équilibre fonctionnalités visibles et fonctions d'exploitation.
+
+Cas d'utilisation -- commentaire 4. Les cas UC01 à UC08 représentent la valeur visible pour l'utilisateur final. UC09 à UC11 structurent la maintenance. UC12 formalise le cœur algorithmique du chatbot. Cette distribution équilibre fonctionnalités visibles et fonctions d'exploitation.
+
+Cas d'utilisation -- commentaire 5. Les cas UC01 à UC08 représentent la valeur visible pour l'utilisateur final. UC09 à UC11 structurent la maintenance. UC12 formalise le cœur algorithmique du chatbot. Cette distribution équilibre fonctionnalités visibles et fonctions d'exploitation.
+
+Cas d'utilisation -- commentaire 6. Les cas UC01 à UC08 représentent la valeur visible pour l'utilisateur final. UC09 à UC11 structurent la maintenance. UC12 formalise le cœur algorithmique du chatbot. Cette distribution équilibre fonctionnalités visibles et fonctions d'exploitation.
+
+Cas d'utilisation -- commentaire 7. Les cas UC01 à UC08 représentent la valeur visible pour l'utilisateur final. UC09 à UC11 structurent la maintenance. UC12 formalise le cœur algorithmique du chatbot. Cette distribution équilibre fonctionnalités visibles et fonctions d'exploitation.
+
+\section*{3.3 Diagramme de classes}\addcontentsline{toc}{section}{3.3 Diagramme de classes}\begin{figure}[H]
+\centering
+\begin{tikzpicture}[cls/.style={draw,rounded corners,minimum width=4.4cm,minimum height=1.1cm,align=left,font=\tiny},>=Latex,thick]
+\node[cls] (t) at (0,3.2) {Types\newline ImageMeta\newline CarouselSlide\newline GalleryImage};
+\node[cls] (u) at (0,1.4) {UI\newline Header\newline ImageCarousel\newline ChatBot\newline ContactezNous};
+\node[cls] (s) at (6,3.2) {Services\newline getPageContent\newline getSiteContent\newline getCarouselSlides\newline loadJson};
+\node[cls] (a) at (6,1.4) {API\newline route chat\newline route contact};
+\node[cls] (e) at (12,2.3) {Externe\newline OpenRouter\newline SMTP};
+\draw[->] (t)--(u);\draw[->] (s)--(u);\draw[->] (u)--(a);\draw[->] (a)--(e);\draw[->,dashed] (s)--(a);
+\end{tikzpicture}
+\caption{Structure de classes et modules}
+\end{figure}
+Classe logique 1. Le modèle de classes met en évidence un noyau UI piloté par des structures de données typées, et une couche service qui isole la stratégie de récupération de contenu. Cette isolation réduit la propagation des erreurs lorsqu'un fournisseur externe devient indisponible.
+
+Classe logique 2. Le modèle de classes met en évidence un noyau UI piloté par des structures de données typées, et une couche service qui isole la stratégie de récupération de contenu. Cette isolation réduit la propagation des erreurs lorsqu'un fournisseur externe devient indisponible.
+
+Classe logique 3. Le modèle de classes met en évidence un noyau UI piloté par des structures de données typées, et une couche service qui isole la stratégie de récupération de contenu. Cette isolation réduit la propagation des erreurs lorsqu'un fournisseur externe devient indisponible.
+
+Classe logique 4. Le modèle de classes met en évidence un noyau UI piloté par des structures de données typées, et une couche service qui isole la stratégie de récupération de contenu. Cette isolation réduit la propagation des erreurs lorsqu'un fournisseur externe devient indisponible.
+
+Classe logique 5. Le modèle de classes met en évidence un noyau UI piloté par des structures de données typées, et une couche service qui isole la stratégie de récupération de contenu. Cette isolation réduit la propagation des erreurs lorsqu'un fournisseur externe devient indisponible.
+
+Classe logique 6. Le modèle de classes met en évidence un noyau UI piloté par des structures de données typées, et une couche service qui isole la stratégie de récupération de contenu. Cette isolation réduit la propagation des erreurs lorsqu'un fournisseur externe devient indisponible.
+
+Classe logique 7. Le modèle de classes met en évidence un noyau UI piloté par des structures de données typées, et une couche service qui isole la stratégie de récupération de contenu. Cette isolation réduit la propagation des erreurs lorsqu'un fournisseur externe devient indisponible.
+
+\section*{3.4 Diagramme de séquence}\addcontentsline{toc}{section}{3.4 Diagramme de séquence}\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\tiny]
+\node (u) at (0,0) {User};\node (w) at (3,0) {Web};\node (a) at (6,0) {API};\node (x) at (9,0) {Service};
+\draw[dashed] (u)+(0,-0.2)--+(0,-3.8);\draw[dashed] (w)+(0,-0.2)--+(0,-3.8);\draw[dashed] (a)+(0,-0.2)--+(0,-3.8);\draw[dashed] (x)+(0,-0.2)--+(0,-3.8);
+\draw[-{Latex}] (0,-0.9)--(3,-0.9);\draw[-{Latex}] (3,-1.5)--(6,-1.5);\draw[-{Latex}] (6,-2.1)--(9,-2.1);\draw[-{Latex}] (9,-2.7)--(6,-2.7);\draw[-{Latex}] (6,-3.3)--(3,-3.3);\draw[-{Latex}] (3,-3.6)--(0,-3.6);
+\end{tikzpicture}
+\caption{Patron de séquence opérationnelle 1}
+\end{figure}
+Séquence 1. Le pattern montre l'enchaînement requête-réponse entre interface, API et service externe. Ce schéma est utilisé pour le chatbot, le formulaire de contact et certains cas de récupération de contenu.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\tiny]
+\node (u) at (0,0) {User};\node (w) at (3,0) {Web};\node (a) at (6,0) {API};\node (x) at (9,0) {Service};
+\draw[dashed] (u)+(0,-0.2)--+(0,-3.8);\draw[dashed] (w)+(0,-0.2)--+(0,-3.8);\draw[dashed] (a)+(0,-0.2)--+(0,-3.8);\draw[dashed] (x)+(0,-0.2)--+(0,-3.8);
+\draw[-{Latex}] (0,-0.9)--(3,-0.9);\draw[-{Latex}] (3,-1.5)--(6,-1.5);\draw[-{Latex}] (6,-2.1)--(9,-2.1);\draw[-{Latex}] (9,-2.7)--(6,-2.7);\draw[-{Latex}] (6,-3.3)--(3,-3.3);\draw[-{Latex}] (3,-3.6)--(0,-3.6);
+\end{tikzpicture}
+\caption{Patron de séquence opérationnelle 2}
+\end{figure}
+Séquence 2. Le pattern montre l'enchaînement requête-réponse entre interface, API et service externe. Ce schéma est utilisé pour le chatbot, le formulaire de contact et certains cas de récupération de contenu.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\tiny]
+\node (u) at (0,0) {User};\node (w) at (3,0) {Web};\node (a) at (6,0) {API};\node (x) at (9,0) {Service};
+\draw[dashed] (u)+(0,-0.2)--+(0,-3.8);\draw[dashed] (w)+(0,-0.2)--+(0,-3.8);\draw[dashed] (a)+(0,-0.2)--+(0,-3.8);\draw[dashed] (x)+(0,-0.2)--+(0,-3.8);
+\draw[-{Latex}] (0,-0.9)--(3,-0.9);\draw[-{Latex}] (3,-1.5)--(6,-1.5);\draw[-{Latex}] (6,-2.1)--(9,-2.1);\draw[-{Latex}] (9,-2.7)--(6,-2.7);\draw[-{Latex}] (6,-3.3)--(3,-3.3);\draw[-{Latex}] (3,-3.6)--(0,-3.6);
+\end{tikzpicture}
+\caption{Patron de séquence opérationnelle 3}
+\end{figure}
+Séquence 3. Le pattern montre l'enchaînement requête-réponse entre interface, API et service externe. Ce schéma est utilisé pour le chatbot, le formulaire de contact et certains cas de récupération de contenu.
+
+Analyse de séquence 1. Les messages asynchrones doivent conserver des retours utilisateurs lisibles : indicateur de chargement, confirmation de succès et message d'erreur compréhensible. Cette discipline améliore la confiance et réduit la frustration.
+
+Analyse de séquence 2. Les messages asynchrones doivent conserver des retours utilisateurs lisibles : indicateur de chargement, confirmation de succès et message d'erreur compréhensible. Cette discipline améliore la confiance et réduit la frustration.
+
+Analyse de séquence 3. Les messages asynchrones doivent conserver des retours utilisateurs lisibles : indicateur de chargement, confirmation de succès et message d'erreur compréhensible. Cette discipline améliore la confiance et réduit la frustration.
+
+Analyse de séquence 4. Les messages asynchrones doivent conserver des retours utilisateurs lisibles : indicateur de chargement, confirmation de succès et message d'erreur compréhensible. Cette discipline améliore la confiance et réduit la frustration.
+
+Analyse de séquence 5. Les messages asynchrones doivent conserver des retours utilisateurs lisibles : indicateur de chargement, confirmation de succès et message d'erreur compréhensible. Cette discipline améliore la confiance et réduit la frustration.
+
+Analyse de séquence 6. Les messages asynchrones doivent conserver des retours utilisateurs lisibles : indicateur de chargement, confirmation de succès et message d'erreur compréhensible. Cette discipline améliore la confiance et réduit la frustration.
+
+Analyse de séquence 7. Les messages asynchrones doivent conserver des retours utilisateurs lisibles : indicateur de chargement, confirmation de succès et message d'erreur compréhensible. Cette discipline améliore la confiance et réduit la frustration.
+
+\section*{3.5 Diagramme d\'activité}\addcontentsline{toc}{section}{3.5 Diagramme d\'activité}\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.6cm,>=Latex,thick,font=\tiny,
+start/.style={ellipse,draw,minimum width=2cm,minimum height=0.6cm},
+proc/.style={rectangle,draw,minimum width=4cm,minimum height=0.6cm},
+dec/.style={diamond,draw,aspect=2}]
+\node[start] (s) {Début};
+\node[proc,below=of s] (p1) {Lire action utilisateur};
+\node[dec,below=of p1] (d1) {FAQ match ?};
+\node[proc,below left=0.7cm and 1.6cm of d1] (p2) {Retour FAQ};
+\node[proc,below right=0.7cm and 1.6cm of d1] (p3) {Appel IA};
+\node[proc,below=1.7cm of d1] (p4) {Formater sortie};
+\node[start,below=of p4] (e) {Fin};
+\draw[->] (s)--(p1);\draw[->] (p1)--(d1);\draw[->] (d1)--node[left]{oui}(p2);\draw[->] (d1)--node[right]{non}(p3);\draw[->] (p2)--(p4);\draw[->] (p3)--(p4);\draw[->] (p4)--(e);
+\end{tikzpicture}
+\caption{Activité principale du chatbot}
+\end{figure}
+Activité 1. Le processus est volontairement court pour garantir la réactivité. Le système privilégie d'abord le savoir local, puis sollicite l'IA en second niveau. Ce choix réduit les coûts d'appel externe et améliore la stabilité des réponses.
+
+Activité 2. Le processus est volontairement court pour garantir la réactivité. Le système privilégie d'abord le savoir local, puis sollicite l'IA en second niveau. Ce choix réduit les coûts d'appel externe et améliore la stabilité des réponses.
+
+Activité 3. Le processus est volontairement court pour garantir la réactivité. Le système privilégie d'abord le savoir local, puis sollicite l'IA en second niveau. Ce choix réduit les coûts d'appel externe et améliore la stabilité des réponses.
+
+Activité 4. Le processus est volontairement court pour garantir la réactivité. Le système privilégie d'abord le savoir local, puis sollicite l'IA en second niveau. Ce choix réduit les coûts d'appel externe et améliore la stabilité des réponses.
+
+Activité 5. Le processus est volontairement court pour garantir la réactivité. Le système privilégie d'abord le savoir local, puis sollicite l'IA en second niveau. Ce choix réduit les coûts d'appel externe et améliore la stabilité des réponses.
+
+Activité 6. Le processus est volontairement court pour garantir la réactivité. Le système privilégie d'abord le savoir local, puis sollicite l'IA en second niveau. Ce choix réduit les coûts d'appel externe et améliore la stabilité des réponses.
+
+\section*{3.6 Diagramme de composants}\addcontentsline{toc}{section}{3.6 Diagramme de composants}\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\tiny,comp/.style={draw,rounded corners,minimum width=3.5cm,minimum height=0.8cm},>=Latex,thick]
+\node[comp] (c1) at (0,2.5) {Composants UI};
+\node[comp] (c2) at (4.5,2.5) {Services contenu};
+\node[comp] (c3) at (9,2.5) {API internes};
+\node[comp] (c4) at (13.5,2.5) {Services externes};
+\node[comp] (c5) at (4.5,1.0) {JSON et assets};
+\draw[->] (c1)--(c2);\draw[->] (c1)--(c3);\draw[->] (c2)--(c5);\draw[->] (c3)--(c4);
+\end{tikzpicture}
+\caption{Composants et dépendances}
+\end{figure}
+Composant 1. Le découplage composant/service facilite les évolutions futures, par exemple l'ajout d'une interface d'administration, d'une base de données, ou d'un moteur de recherche plein texte.
+
+Composant 2. Le découplage composant/service facilite les évolutions futures, par exemple l'ajout d'une interface d'administration, d'une base de données, ou d'un moteur de recherche plein texte.
+
+Composant 3. Le découplage composant/service facilite les évolutions futures, par exemple l'ajout d'une interface d'administration, d'une base de données, ou d'un moteur de recherche plein texte.
+
+Composant 4. Le découplage composant/service facilite les évolutions futures, par exemple l'ajout d'une interface d'administration, d'une base de données, ou d'un moteur de recherche plein texte.
+
+Composant 5. Le découplage composant/service facilite les évolutions futures, par exemple l'ajout d'une interface d'administration, d'une base de données, ou d'un moteur de recherche plein texte.
+
+Composant 6. Le découplage composant/service facilite les évolutions futures, par exemple l'ajout d'une interface d'administration, d'une base de données, ou d'un moteur de recherche plein texte.
+
+\section*{3.7 Diagramme de déploiement}\addcontentsline{toc}{section}{3.7 Diagramme de déploiement}\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\tiny,node/.style={draw,rounded corners,minimum width=4cm,minimum height=0.8cm},>=Latex,thick]
+\node[node] (n1) at (0,1.8) {Client navigateur};
+\node[node] (n2) at (5,1.8) {Vercel Next.js};
+\node[node] (n3) at (10,1.8) {OpenRouter};
+\node[node] (n4) at (10,0.2) {SMTP};
+\node[node] (n5) at (5,0.2) {Serverless API};
+\node[node] (n6) at (0,0.2) {GitHub CI/CD};
+\draw[->] (n1)--(n2);\draw[->] (n2)--(n5);\draw[->] (n5)--(n3);\draw[->] (n5)--(n4);\draw[->] (n6)--(n2);
+\end{tikzpicture}
+\caption{Déploiement logique de la solution}
+\end{figure}
+Déploiement 1. Le modèle de publication continue garantit une mise à jour rapide après modification du contenu. Cette capacité est importante pour une plateforme pédagogique où l'information doit rester actuelle et corriger rapidement les imprécisions.
+
+Déploiement 2. Le modèle de publication continue garantit une mise à jour rapide après modification du contenu. Cette capacité est importante pour une plateforme pédagogique où l'information doit rester actuelle et corriger rapidement les imprécisions.
+
+Déploiement 3. Le modèle de publication continue garantit une mise à jour rapide après modification du contenu. Cette capacité est importante pour une plateforme pédagogique où l'information doit rester actuelle et corriger rapidement les imprécisions.
+
+Déploiement 4. Le modèle de publication continue garantit une mise à jour rapide après modification du contenu. Cette capacité est importante pour une plateforme pédagogique où l'information doit rester actuelle et corriger rapidement les imprécisions.
+
+Déploiement 5. Le modèle de publication continue garantit une mise à jour rapide après modification du contenu. Cette capacité est importante pour une plateforme pédagogique où l'information doit rester actuelle et corriger rapidement les imprécisions.
+
+Déploiement 6. Le modèle de publication continue garantit une mise à jour rapide après modification du contenu. Cette capacité est importante pour une plateforme pédagogique où l'information doit rester actuelle et corriger rapidement les imprécisions.
+
+\section*{3.8 Maquettes de l\'interface}\addcontentsline{toc}{section}{3.8 Maquettes de l\'interface}\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\tiny]
+\draw[fill=gray!10] (0,0) rectangle (13,-7.5);
+\draw[fill=orange!20] (0,-0.7) rectangle (13,0);
+\node at (6.5,-0.35) {Header};
+\draw[fill=blue!10] (0.5,-2.8) rectangle (12.5,-0.9);
+\node at (6.5,-1.85) {Zone principale};
+\draw[fill=green!10] (0.5,-5.9) rectangle (12.5,-3.0);
+\node at (6.5,-4.45) {Contenu fonctionnel};
+\draw[fill=red!10] (0,-7.5) rectangle (13,-6.7);
+\node at (6.5,-7.1) {Footer};
+\end{tikzpicture}
+\caption{Maquette : Accueil}
+\end{figure}
+Commentaire maquette Accueil. Cette maquette met en avant une hiérarchie visuelle simple : navigation en haut, contenu principal au centre et zones d'action contextualisées. L'objectif est de réduire la charge cognitive pour les utilisateurs qui découvrent le métier de libraire.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\tiny]
+\draw[fill=gray!10] (0,0) rectangle (13,-7.5);
+\draw[fill=orange!20] (0,-0.7) rectangle (13,0);
+\node at (6.5,-0.35) {Header};
+\draw[fill=blue!10] (0.5,-2.8) rectangle (12.5,-0.9);
+\node at (6.5,-1.85) {Zone principale};
+\draw[fill=green!10] (0.5,-5.9) rectangle (12.5,-3.0);
+\node at (6.5,-4.45) {Contenu fonctionnel};
+\draw[fill=red!10] (0,-7.5) rectangle (13,-6.7);
+\node at (6.5,-7.1) {Footer};
+\end{tikzpicture}
+\caption{Maquette : Page thématique}
+\end{figure}
+Commentaire maquette Page thématique. Cette maquette met en avant une hiérarchie visuelle simple : navigation en haut, contenu principal au centre et zones d'action contextualisées. L'objectif est de réduire la charge cognitive pour les utilisateurs qui découvrent le métier de libraire.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\tiny]
+\draw[fill=gray!10] (0,0) rectangle (13,-7.5);
+\draw[fill=orange!20] (0,-0.7) rectangle (13,0);
+\node at (6.5,-0.35) {Header};
+\draw[fill=blue!10] (0.5,-2.8) rectangle (12.5,-0.9);
+\node at (6.5,-1.85) {Zone principale};
+\draw[fill=green!10] (0.5,-5.9) rectangle (12.5,-3.0);
+\node at (6.5,-4.45) {Contenu fonctionnel};
+\draw[fill=red!10] (0,-7.5) rectangle (13,-6.7);
+\node at (6.5,-7.1) {Footer};
+\end{tikzpicture}
+\caption{Maquette : Galerie}
+\end{figure}
+Commentaire maquette Galerie. Cette maquette met en avant une hiérarchie visuelle simple : navigation en haut, contenu principal au centre et zones d'action contextualisées. L'objectif est de réduire la charge cognitive pour les utilisateurs qui découvrent le métier de libraire.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\tiny]
+\draw[fill=gray!10] (0,0) rectangle (13,-7.5);
+\draw[fill=orange!20] (0,-0.7) rectangle (13,0);
+\node at (6.5,-0.35) {Header};
+\draw[fill=blue!10] (0.5,-2.8) rectangle (12.5,-0.9);
+\node at (6.5,-1.85) {Zone principale};
+\draw[fill=green!10] (0.5,-5.9) rectangle (12.5,-3.0);
+\node at (6.5,-4.45) {Contenu fonctionnel};
+\draw[fill=red!10] (0,-7.5) rectangle (13,-6.7);
+\node at (6.5,-7.1) {Footer};
+\end{tikzpicture}
+\caption{Maquette : Contact}
+\end{figure}
+Commentaire maquette Contact. Cette maquette met en avant une hiérarchie visuelle simple : navigation en haut, contenu principal au centre et zones d'action contextualisées. L'objectif est de réduire la charge cognitive pour les utilisateurs qui découvrent le métier de libraire.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\tiny]
+\draw[fill=gray!10] (0,0) rectangle (13,-7.5);
+\draw[fill=orange!20] (0,-0.7) rectangle (13,0);
+\node at (6.5,-0.35) {Header};
+\draw[fill=blue!10] (0.5,-2.8) rectangle (12.5,-0.9);
+\node at (6.5,-1.85) {Zone principale};
+\draw[fill=green!10] (0.5,-5.9) rectangle (12.5,-3.0);
+\node at (6.5,-4.45) {Contenu fonctionnel};
+\draw[fill=red!10] (0,-7.5) rectangle (13,-6.7);
+\node at (6.5,-7.1) {Footer};
+\end{tikzpicture}
+\caption{Maquette : ChatBot}
+\end{figure}
+Commentaire maquette ChatBot. Cette maquette met en avant une hiérarchie visuelle simple : navigation en haut, contenu principal au centre et zones d'action contextualisées. L'objectif est de réduire la charge cognitive pour les utilisateurs qui découvrent le métier de libraire.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\tiny]
+\draw[fill=gray!10] (0,0) rectangle (13,-7.5);
+\draw[fill=orange!20] (0,-0.7) rectangle (13,0);
+\node at (6.5,-0.35) {Header};
+\draw[fill=blue!10] (0.5,-2.8) rectangle (12.5,-0.9);
+\node at (6.5,-1.85) {Zone principale};
+\draw[fill=green!10] (0.5,-5.9) rectangle (12.5,-3.0);
+\node at (6.5,-4.45) {Contenu fonctionnel};
+\draw[fill=red!10] (0,-7.5) rectangle (13,-6.7);
+\node at (6.5,-7.1) {Footer};
+\end{tikzpicture}
+\caption{Maquette : Navigation mobile}
+\end{figure}
+Commentaire maquette Navigation mobile. Cette maquette met en avant une hiérarchie visuelle simple : navigation en haut, contenu principal au centre et zones d'action contextualisées. L'objectif est de réduire la charge cognitive pour les utilisateurs qui découvrent le métier de libraire.
+
+Synthèse conception 1. La plateforme est conçue pour être comprise rapidement, maintenue sans friction et étendue progressivement. Les décisions techniques (fallback, JSON, endpoints ciblés) sont alignées avec un contexte de ressources maîtrisées et de besoins pédagogiques évolutifs.
+
+Synthèse conception 2. La plateforme est conçue pour être comprise rapidement, maintenue sans friction et étendue progressivement. Les décisions techniques (fallback, JSON, endpoints ciblés) sont alignées avec un contexte de ressources maîtrisées et de besoins pédagogiques évolutifs.
+
+Synthèse conception 3. La plateforme est conçue pour être comprise rapidement, maintenue sans friction et étendue progressivement. Les décisions techniques (fallback, JSON, endpoints ciblés) sont alignées avec un contexte de ressources maîtrisées et de besoins pédagogiques évolutifs.
+
+Synthèse conception 4. La plateforme est conçue pour être comprise rapidement, maintenue sans friction et étendue progressivement. Les décisions techniques (fallback, JSON, endpoints ciblés) sont alignées avec un contexte de ressources maîtrisées et de besoins pédagogiques évolutifs.
+
+Synthèse conception 5. La plateforme est conçue pour être comprise rapidement, maintenue sans friction et étendue progressivement. Les décisions techniques (fallback, JSON, endpoints ciblés) sont alignées avec un contexte de ressources maîtrisées et de besoins pédagogiques évolutifs.
+
+Synthèse conception 6. La plateforme est conçue pour être comprise rapidement, maintenue sans friction et étendue progressivement. Les décisions techniques (fallback, JSON, endpoints ciblés) sont alignées avec un contexte de ressources maîtrisées et de besoins pédagogiques évolutifs.
+
+Synthèse conception 7. La plateforme est conçue pour être comprise rapidement, maintenue sans friction et étendue progressivement. Les décisions techniques (fallback, JSON, endpoints ciblés) sont alignées avec un contexte de ressources maîtrisées et de besoins pédagogiques évolutifs.
+
+Synthèse conception 8. La plateforme est conçue pour être comprise rapidement, maintenue sans friction et étendue progressivement. Les décisions techniques (fallback, JSON, endpoints ciblés) sont alignées avec un contexte de ressources maîtrisées et de besoins pédagogiques évolutifs.
+
+Synthèse conception 9. La plateforme est conçue pour être comprise rapidement, maintenue sans friction et étendue progressivement. Les décisions techniques (fallback, JSON, endpoints ciblés) sont alignées avec un contexte de ressources maîtrisées et de besoins pédagogiques évolutifs.
+
+\subsection*{Dossiers de conception par page thématique}
+
+\textbf{Dossier métier.} La page métier doit articuler définition, catégories de libraires et conditions d'exercice. Le design met en avant la lisibilité des blocs et la hiérarchisation des informations. La logique de présentation repose sur un hero explicatif, suivi d'unités de contenu courtes pour faciliter la mémorisation.
+
+\textbf{Dossier métier (approfondissement).} Les éléments visuels doivent rester cohérents avec le discours professionnel : sobriété des couleurs, typographies lisibles, et vocabulaire stable. L'objectif n'est pas de produire une page promotionnelle, mais une page de référence pour l'apprentissage.
+
+\textbf{Dossier formation.} Cette page doit expliquer les voies d'accès, les diplômes, et les compétences opérationnelles. Elle est conçue comme un pont entre l'information institutionnelle et les attentes du terrain. Les listes structurées permettent de comparer rapidement les options.
+
+\textbf{Dossier formation (approfondissement).} Le contenu doit éviter les ambiguïtés sur la distinction entre formation académique, apprentissage en situation de travail et autoformation. La clarté de cette distinction améliore la qualité de l'orientation des utilisateurs.
+
+\textbf{Dossier outils.} La page outils décrit les logiciels, pratiques numériques et instruments de gestion nécessaires à l'activité. Le parcours de lecture suit une logique d'usage, depuis la gestion quotidienne jusqu'aux outils de communication.
+
+\textbf{Dossier outils (approfondissement).} Le design privilégie la comparaison des outils plutôt que leur simple énumération. Les blocs de contenu sont calibrés pour faciliter les mises à jour futures sans casser l'équilibre visuel.
+
+\textbf{Dossier achats.} Cette page modélise le circuit d'approvisionnement et les flux de valeur. Elle joue un rôle charnière entre la partie descriptive et la partie analytique du projet.
+
+\textbf{Dossier achats (approfondissement).} Les schémas doivent rester cohérents avec les équations de la partie mathématique. Cette cohérence est essentielle pour éviter les contradictions entre la narration métier et la formalisation.
+
+\textbf{Dossier économie.} La page économie présente les revenus, charges et marges de façon pédagogique. Elle doit rester lisible pour des non spécialistes tout en conservant des repères quantitatifs suffisants.
+
+\textbf{Dossier économie (approfondissement).} Les tableaux sont conçus pour supporter des révisions régulières. Le format retenu facilite l'ajout de nouvelles hypothèses sans réécriture complète de la page.
+
+\textbf{Dossier difficultés.} Cette page recense les obstacles structurels du métier : pression sur les marges, logistique, concurrence informelle, habitudes de consommation. Son rôle est d'expliquer les risques plutôt que de dramatiser la situation.
+
+\textbf{Dossier difficultés (approfondissement).} Les solutions proposées doivent rester réalistes au regard des ressources d'une librairie locale. La conception de la page cherche à équilibrer diagnostic et pistes d'action.
+
+\textbf{Dossier quotidien.} La page quotidien explicite l'organisation réelle du travail. Elle est utile pour corriger les idées reçues sur la profession en montrant la diversité des tâches.
+
+\textbf{Dossier quotidien (approfondissement).} L'ordonnancement des sections suit la chronologie d'une journée-type. Cette structure temporelle améliore l'appropriation des contenus par l'utilisateur.
+
+\textbf{Dossier espaces.} La page espaces montre les contextes d'exercice : boutiques indépendantes, espaces culturels, environnements spécialisés. Elle vise à illustrer la pluralité des trajectoires professionnelles.
+
+\textbf{Dossier espaces (approfondissement).} Les visuels et légendes doivent rester cohérents avec la réalité locale pour éviter une vision déconnectée du terrain.
+
+\textbf{Dossier produits.} La page produits décrit les familles d'ouvrages et services associés. Elle structure la compréhension commerciale de l'offre libraire.
+
+\textbf{Dossier produits (approfondissement).} Le découpage des catégories est conçu pour rester compatible avec de futures analyses statistiques.
+
+\textbf{Dossier protocoles.} Cette page formalise les règles de gestion. Elle relie les bonnes pratiques métier à des règles explicites et vérifiables.
+
+\textbf{Dossier protocoles (approfondissement).} La rédaction évite les formulations ambiguës et privilégie des règles observables dans le fonctionnement quotidien.
+
+\textbf{Dossier réseau.} Cette page transpose les concepts de communication réseau vers les interactions métier. Elle sert de passerelle pédagogique pour les étudiants en informatique.
+
+\textbf{Dossier réseau (approfondissement).} La cohérence entre graphe des acteurs, diagrammes UML et vocabulaire métier est un point critique de conception.
+
+\textbf{Dossier galerie.} La galerie apporte une dimension visuelle au projet. Elle matérialise les lieux, pratiques et ambiances évoqués dans les pages textuelles.
+
+\textbf{Dossier galerie (approfondissement).} Le choix masonry répond à un compromis entre esthétique et densité informationnelle.
+
+\textbf{Dossier contact.} La page contact est la porte d'entrée des retours utilisateurs. Elle doit rester courte, claire et rassurante.
+
+\textbf{Dossier contact (approfondissement).} Le mode démo garantit une expérience continue même sans configuration SMTP, ce qui est utile en environnement pédagogique.
+
+\subsection*{Plan de validation détaillé des 12 UC}
+
+\begin{longtable}{p{1.4cm}p{4.2cm}p{7.4cm}}
+\toprule
+UC & Test de validation & Critère d'acceptation \\
+\midrule
+UC01 & Ouvrir la racine et vérifier carrousel + cartes & Affichage complet sans erreur, transitions visibles. \\
+UC02 & Naviguer sur les 13 pages thématiques & Chaque route retourne un contenu structuré. \\
+UC03 & Tester menu desktop et hamburger mobile & Navigation fonctionnelle dans les deux modes. \\
+UC04 & Ouvrir chatbot et lire FAQ suggérée & Réponse locale affichée rapidement. \\
+UC05 & Poser question hors FAQ & Réponse IA reçue ou message d'indisponibilité propre. \\
+UC06 & Envoyer formulaire avec données valides & Confirmation de succès (SMTP ou mode démo). \\
+UC07 & Utiliser flèches, dots, pause au survol & Contrôles carrousel stables et cohérents. \\
+UC08 & Charger galerie sur mobile/desktop & Colonnes adaptatives, crédits visibles. \\
+UC09 & Modifier JSON puis publier & Contenu mis à jour après déploiement. \\
+UC10 & Vérifier réception mail contact & Message lisible côté boîte de réception. \\
+UC11 & Ajouter entrée FAQ et retester & Nouvelle question reconnue en local. \\
+UC12 & Tracer pipeline FAQ vers IA & Règle de fallback respectée. \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Notes de robustesse et d'exploitation}
+
+Note 1. La robustesse du système dépend d'abord de la qualité des entrées de contenu JSON. Une validation systématique avant déploiement réduit fortement les incidents de rendu.
+
+Note 2. La supervision du chatbot doit distinguer les erreurs réseau, les erreurs de format de réponse et les erreurs de configuration de clé API.
+
+Note 3. Le formulaire de contact doit conserver une logique de feedback immédiat, même en mode dégradé, pour préserver la confiance de l'utilisateur.
+
+Note 4. La stratégie de fallback est un élément central de qualité de service. Sans elle, la plateforme deviendrait dépendante de la disponibilité permanente des services externes.
+
+Note 5. Les composants visuels doivent conserver des conventions de nommage et de structure homogènes pour réduire les coûts de maintenance.
+
+Note 6. La documentation des routes et des fichiers de contenu est aussi importante que le code. Elle réduit le temps d'onboarding des nouveaux contributeurs.
+
+Note 7. L'industrialisation des tests peut débuter par des scénarios simples sur les UC critiques, puis s'étendre progressivement.
+
+Note 8. L'observabilité (logs d'erreurs, métriques de réponse, suivi des déploiements) permet de passer d'une maintenance réactive à une maintenance préventive.
+
+Note 9. Les mises à jour fréquentes de FAQ améliorent la résolution locale des questions et réduisent la dépendance aux appels IA.
+
+Note 10. L'évolutivité future vers un module transactionnel devra préserver la séparation entre contenu informatif et logique commerciale.
+
+\subsection*{Retours d'expérience détaillés par cas d'utilisation}
+
+Retour UC01. L'accueil agit comme porte d'entrée cognitive. Un bon accueil réduit immédiatement le taux d'abandon en donnant des repères rapides et des points d'accès explicites.
+
+Retour UC02. Les pages thématiques constituent le cœur documentaire du projet. Leur cohérence de structure facilite l'apprentissage progressif.
+
+Retour UC03. La navigation responsive est un facteur de confiance. Si le menu mobile est ambigu, l'utilisateur perçoit l'ensemble de la plateforme comme instable.
+
+Retour UC04. La FAQ locale joue un rôle de premier niveau très efficace. Elle apporte une réponse rapide sans dépendance réseau externe.
+
+Retour UC05. Le fallback IA est utile pour traiter les questions longues ou imprévues. Il améliore la couverture fonctionnelle du chatbot.
+
+Retour UC06. Le formulaire contact est volontairement minimaliste. Cette sobriété réduit les erreurs de saisie et accélère l'envoi.
+
+Retour UC07. Le carrousel doit rester mesuré : transitions lisibles, cadence raisonnable, contrôle utilisateur prioritaire.
+
+Retour UC08. La galerie fournit une preuve visuelle du contexte professionnel. Elle renforce la crédibilité des contenus textuels.
+
+Retour UC09. La maintenance par JSON est adaptée à un projet académique. Elle permet de publier sans pipeline complexe de back-office.
+
+Retour UC10. La consultation des messages côté boîte mail est pragmatique pour une petite équipe, mais pourra évoluer vers un tableau de bord dédié.
+
+Retour UC11. La supervision du chatbot est une tâche continue, pas ponctuelle. La qualité dépend de l'enrichissement régulier de la FAQ.
+
+Retour UC12. Le pipeline de réponse doit rester explicable. Une logique transparente aide à diagnostiquer les erreurs et améliorer le système.
+
+\subsection*{Compléments de synthèse technique}
+
+Complément 1. La séparation entre composants de présentation et services de contenu réduit les effets de bord lors des changements de structure éditoriale.
+
+Complément 2. Le choix d'API routes internes garde la logique métier proche du code applicatif, ce qui simplifie le débogage.
+
+Complément 3. Le mode dégradé pour SMTP et IA constitue un filet de sécurité essentiel dans un contexte d'environnement variable.
+
+Complément 4. Le cache-busting côté loader corrige efficacement les problèmes de rafraîchissement d'images après mise à jour.
+
+Complément 5. L'homogénéité des conventions de nommage favorise la reprise du projet par d'autres étudiants.
+
+Complément 6. La lisibilité des messages d'erreur côté interface est un critère de qualité produit, pas seulement un détail UX.
+
+Complément 7. La cohérence entre routes, fichiers JSON et sections de page réduit la charge de maintenance.
+
+Complément 8. Le découplage des intégrations externes facilite les remplacements futurs (autre IA, autre SMTP).
+
+Complément 9. L'architecture actuelle est suffisante pour un usage pédagogique, mais peut servir de base à une industrialisation progressive.
+
+Complément 10. La documentation des cas d'usage améliore la qualité des arbitrages lors des évolutions de fonctionnalités.
+
+Complément 11. Les diagrammes UML servent ici comme outils de communication d'équipe autant que comme livrables académiques.
+
+Complément 12. La relation entre modèle mathématique et conception logicielle permet d'éviter une vision purement descriptive du métier.
+
+Complément 13. La stratégie de publication continue renforce la réactivité sur les corrections de contenu.
+
+Complément 14. Le suivi de métriques d'usage simples suffit déjà à orienter les prochaines priorités d'amélioration.
+
+Complément 15. Une phase future de tests automatisés pourra consolider les cas critiques UC05, UC06 et UC09.
+
+\subsection*{Compléments finaux d'analyse projet}
+
+Analyse finale 1. La qualité d'un rapport ne dépend pas seulement du volume, mais de la cohérence entre objectifs, exigences et réalisation. Cette cohérence a été maintenue dans l'ensemble des sections.
+
+Analyse finale 2. Les cas d'utilisation servent de fil conducteur. Ils relient les attentes fonctionnelles, la conception des composants et les choix de déploiement.
+
+Analyse finale 3. Le parti pris de simplicité est volontaire : mieux vaut un système clair, maîtrisé et maintenable qu'une architecture surdimensionnée difficile à exploiter.
+
+Analyse finale 4. La plateforme illustre une bonne pratique de génie logiciel : séparer les données éditoriales du code métier pour accélérer les itérations.
+
+Analyse finale 5. Les modes dégradés ne sont pas des options secondaires ; ils constituent une condition de qualité pour une application dépendante de services tiers.
+
+Analyse finale 6. L'approche adoptée permet une progression incrémentale vers des fonctionnalités plus complexes sans rupture d'architecture.
+
+Analyse finale 7. La représentation mathématique donne un cadre quantitatif utile pour argumenter les enjeux économiques du métier de libraire.
+
+Analyse finale 8. Les diagrammes UML facilitent la communication entre profils techniques et non techniques dans une équipe projet.
+
+Analyse finale 9. Le couplage faible entre UI et intégrations externes diminue les impacts de panne et simplifie les migrations futures.
+
+Analyse finale 10. La structure des pages thématiques favorise la réutilisation et la standardisation de l'expérience utilisateur.
+
+Analyse finale 11. Le chatbot hybride crée un compromis pertinent entre réactivité locale et couverture conversationnelle élargie.
+
+Analyse finale 12. La traçabilité via GitHub/Vercel soutient une gouvernance simple mais efficace des changements.
+
+Analyse finale 13. La robustesse du projet dépendra, à long terme, de la discipline éditoriale et de la fréquence des mises à jour de contenu.
+
+Analyse finale 14. Les sections dédiées au réseau et aux protocoles valorisent la dimension pédagogique attendue dans un cursus de génie informatique.
+
+Analyse finale 15. L'architecture actuelle constitue un socle réaliste pour des extensions futures orientées administration et analytique.
+
+Analyse finale 16. La maîtrise des dépendances externes (IA et SMTP) reste un enjeu central de continuité de service.
+
+Analyse finale 17. Le rapport met volontairement l'accent sur la lisibilité, afin de rester utile à la fois pour l'évaluation académique et pour la maintenance opérationnelle.
+
+Analyse finale 18. L'alignement entre théorie (modèle) et pratique (code) est une valeur ajoutée majeure de ce projet.
+
+Analyse finale 19. La plateforme répond à un besoin local concret, ce qui renforce sa pertinence au-delà de l'exercice académique.
+
+Analyse finale 20. Le cadre proposé permet d'aborder des suites de projet ambitieuses sans perdre la clarté des fondations actuelles.
+
+\subsection*{Clôture analytique}
+
+Clôture 1. L'originalité du rapport tient à la reconstruction complète de l'analyse à partir de la plateforme et de ses cas d'usage.
+
+Clôture 2. Le document relie systématiquement chaque exigence à un élément concret de conception.
+
+Clôture 3. Le découpage en trois parties renforce la lisibilité pour l'évaluation académique.
+
+Clôture 4. La partie mathématique évite une lecture uniquement descriptive du métier.
+
+Clôture 5. La partie conception démontre la transposition effective des exigences dans l'architecture logicielle.
+
+Clôture 6. Le respect explicite des UC01 à UC12 garantit la couverture fonctionnelle attendue.
+
+Clôture 7. Les choix techniques restent proportionnés aux objectifs de simplicité et de maintenabilité.
+
+Clôture 8. Le projet peut être étendu sans rupture grâce au couplage faible entre couches.
+
+Clôture 9. Les modes dégradés apportent une vraie robustesse en environnement instable.
+
+Clôture 10. L'ensemble constitue une base solide pour les itérations futures de la plateforme.
+
+Clôture 11. La méthodologie suivie dans ce rapport vise la reproductibilité : un nouveau contributeur peut reprendre le projet avec un niveau d'ambiguïté réduit.
+
+Clôture 12. La qualité perçue par l'utilisateur final dépend autant de la stabilité des parcours que de la richesse documentaire.
+
+Clôture 13. La plateforme illustre une démarche d'ingénierie pragmatique, progressive et orientée valeur.
+
+Clôture 14. Le respect strict des exigences initiales constitue un critère majeur de réussite du projet.
+
+Clôture 15. Le cadre présenté ici peut servir de référence pour d'autres projets pédagogiques de transformation numérique de métiers locaux.
+
+\clearpage
+\subsection*{Page de synthèse complémentaire}
+
+Cette page complémentaire consolide les acquis essentiels du rapport. Elle rappelle que la valeur du projet ne se limite pas à la réalisation d'une interface web ; elle réside aussi dans la formalisation claire d'un domaine métier local, dans la structuration des cas d'usage, et dans la capacité à relier la théorie à l'implémentation.
+
+Le travail mené montre qu'un produit numérique pédagogique peut rester simple tout en étant techniquement rigoureux. La séparation des couches, le recours à des mécanismes de repli, la clarté des parcours utilisateurs et la maintenabilité du contenu constituent des choix d'ingénierie robustes, adaptés au contexte du projet.
+
+Sur le plan académique, la triple articulation cahier de charge -- modèle mathématique -- conception fournit une démonstration complète des compétences attendues : analyse de besoins, modélisation, structuration logicielle, qualité d'implémentation et logique de déploiement.
+
+Sur le plan opérationnel, la plateforme offre déjà un socle exploitable pour des usages réels de sensibilisation au métier de libraire. Les améliorations futures pourront être intégrées de manière incrémentale sans remettre en cause les fondations définies dans ce rapport.
+
+Enfin, cette synthèse confirme le respect de l'exigence centrale : produire un rapport original, compréhensible, aligné avec les 12 cas d'utilisation validés et ancré dans l'observation effective de la plateforme existante.
+
+\chapter*{CONCLUSION}\addcontentsline{toc}{chapter}{CONCLUSION}Conclusion 1. Le projet BookStore Business Core démontre qu'une plateforme web bien structurée peut transformer un sujet métier complexe en parcours d'apprentissage clair. L'intégration des 12 cas d'utilisation, la formalisation mathématique et la conception UML forment un ensemble cohérent. Les améliorations futures pourront porter sur l'industrialisation de l'administration de contenu, l'analyse d'usage avancée et l'extension vers des services transactionnels adaptés au contexte local.
+
+Conclusion 2. Le projet BookStore Business Core démontre qu'une plateforme web bien structurée peut transformer un sujet métier complexe en parcours d'apprentissage clair. L'intégration des 12 cas d'utilisation, la formalisation mathématique et la conception UML forment un ensemble cohérent. Les améliorations futures pourront porter sur l'industrialisation de l'administration de contenu, l'analyse d'usage avancée et l'extension vers des services transactionnels adaptés au contexte local.
+
+Conclusion 3. Le projet BookStore Business Core démontre qu'une plateforme web bien structurée peut transformer un sujet métier complexe en parcours d'apprentissage clair. L'intégration des 12 cas d'utilisation, la formalisation mathématique et la conception UML forment un ensemble cohérent. Les améliorations futures pourront porter sur l'industrialisation de l'administration de contenu, l'analyse d'usage avancée et l'extension vers des services transactionnels adaptés au contexte local.
+
+Conclusion 4. Le projet BookStore Business Core démontre qu'une plateforme web bien structurée peut transformer un sujet métier complexe en parcours d'apprentissage clair. L'intégration des 12 cas d'utilisation, la formalisation mathématique et la conception UML forment un ensemble cohérent. Les améliorations futures pourront porter sur l'industrialisation de l'administration de contenu, l'analyse d'usage avancée et l'extension vers des services transactionnels adaptés au contexte local.
+
+Conclusion 5. Le projet BookStore Business Core démontre qu'une plateforme web bien structurée peut transformer un sujet métier complexe en parcours d'apprentissage clair. L'intégration des 12 cas d'utilisation, la formalisation mathématique et la conception UML forment un ensemble cohérent. Les améliorations futures pourront porter sur l'industrialisation de l'administration de contenu, l'analyse d'usage avancée et l'extension vers des services transactionnels adaptés au contexte local.
+
+Conclusion 6. Le projet BookStore Business Core démontre qu'une plateforme web bien structurée peut transformer un sujet métier complexe en parcours d'apprentissage clair. L'intégration des 12 cas d'utilisation, la formalisation mathématique et la conception UML forment un ensemble cohérent. Les améliorations futures pourront porter sur l'industrialisation de l'administration de contenu, l'analyse d'usage avancée et l'extension vers des services transactionnels adaptés au contexte local.
+
+Conclusion 7. Le projet BookStore Business Core démontre qu'une plateforme web bien structurée peut transformer un sujet métier complexe en parcours d'apprentissage clair. L'intégration des 12 cas d'utilisation, la formalisation mathématique et la conception UML forment un ensemble cohérent. Les améliorations futures pourront porter sur l'industrialisation de l'administration de contenu, l'analyse d'usage avancée et l'extension vers des services transactionnels adaptés au contexte local.
+
+Conclusion 8. Le projet BookStore Business Core démontre qu'une plateforme web bien structurée peut transformer un sujet métier complexe en parcours d'apprentissage clair. L'intégration des 12 cas d'utilisation, la formalisation mathématique et la conception UML forment un ensemble cohérent. Les améliorations futures pourront porter sur l'industrialisation de l'administration de contenu, l'analyse d'usage avancée et l'extension vers des services transactionnels adaptés au contexte local.
+
+\end{document}

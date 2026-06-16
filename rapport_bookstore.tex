@@ -1,0 +1,2239 @@
+\documentclass[12pt,a4paper]{article}
+
+% ===== PACKAGES =====
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{textcomp}
+
+% TikZ libraries for diagrams
+\usetikzlibrary{shapes.geometric, arrows, positioning, fit, backgrounds, calc}
+\usetikzlibrary{decorations.pathmorphing, decorations.markings}
+\usetikzlibrary{shadows, shapes.multipart}
+
+% ---- Mermaid-style color definitions for TikZ ----
+\definecolor{umlbg}{HTML}{f8f9fa}
+\definecolor{umlborder}{HTML}{dee2e6}
+\definecolor{umltext}{HTML}{212529}
+\definecolor{actorcolor}{HTML}{e9ecef}
+\definecolor{usecasecolor}{HTML}{d4edda}
+\definecolor{systemboundary}{HTML}{cce5ff}
+\definecolor{classcolor}{HTML}{fff3cd}
+\definecolor{interfacecolor}{HTML}{d1ecf1}
+\definecolor{arrowcolor}{HTML}{495057}
+\definecolor{accentcolor}{HTML}{ff6944}
+
+% ---- Custom listings styles ----
+\lstdefinelanguage{PseudoCode}{
+  keywords={Si, Alors, Sinon, TantQue, Pour, Faire, Retourner, Afficher, Vrai, Faux, Ajouter, Supprimer, Enregistrement, DÉbut, Fin, Algorithme, Faire, bool, int, const, std, string, BoolÉen},
+  sensitive=false,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]"
+}
+
+\lstset{
+  inputencoding=utf8,
+  language=PseudoCode,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{green!60!black}\itshape,
+  stringstyle=\color{orange},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  stepnumber=1,
+  numbersep=5pt,
+  showstringspaces=false,
+  tabsize=2,
+  breaklines=true,
+  breakatwhitespace=true,
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {ù}{{\`u}}1 {É}{{\'E}}1 {È}{{\`E}}1 {À}{{\`A}}1 {ç}{{\c{c}}}1 {œ}{{\oe}}1,
+  frame=single,
+  backgroundcolor=\color{gray!10}
+}
+
+\lstdefinestyle{typescript}{
+  language={},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  stringstyle=\color{orange},
+  commentstyle=\color{green!60!black}\itshape,
+  morekeywords={import, export, from, const, let, var, function, return, if, else, async, await, interface, type, typeof, extends, implements, default, null, undefined, true, false},
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {ù}{{\`u}}1 {É}{{\'E}}1 {ç}{{\c{c}}}1 {œ}{{\oe}}1 {string}{{\textcolor{blue}{string}}}1,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  stepnumber=1,
+  numbersep=5pt,
+  showstringspaces=false,
+  tabsize=2,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!5}
+}
+
+\lstdefinestyle{jsonstyle}{
+  language={},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  stringstyle=\color{orange},
+  commentstyle=\color{green!60!black}\itshape,
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {à}{{\`a}}1 {ç}{{\c{c}}}1 {œ}{{\oe}}1,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  stepnumber=1,
+  numbersep=5pt,
+  showstringspaces=false,
+  tabsize=2,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!5}
+}
+
+\usepackage{sectsty}
+\geometry{margin=1.8cm}
+\onehalfspacing
+
+% --- Style du thème encadré ---
+\tcbset{
+    themestyle/.style={
+        colback=orange!90,
+        colframe=black,
+        arc=2mm,
+        boxrule=1pt,
+        center title,
+        left=2mm, right=3mm, top=2mm, bottom=2mm
+    }
+}
+
+\definecolor{myorange}{RGB}{255,105,68}
+\definecolor{mybordeaux}{RGB}{107,44,62}
+\definecolor{myforest}{RGB}{45,74,62}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=myorange,
+    urlcolor=blue,
+    citecolor=mybordeaux
+}
+
+\titleformat{\section}{\Large\bfseries\color{myorange}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\color{mybordeaux}}{}{0em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{myforest}}{}{0em}{}
+
+% ===== DOCUMENT =====
+\begin{document}
+
+% ====== PAGE DE TITRE ======
+\begin{titlepage}
+    \centering
+    \begin{tabular}{@{}m{0.4\textwidth}m{0.2\textwidth} m{0.4\textwidth}@{}}
+        \begin{minipage}{0.4\textwidth}
+            \raggedright
+            {\large \textbf{République du Cameroun}}\\[0.2cm]
+            {\small \textbf{Paix – Travail – Patrie}}\\[1cm]
+            {\large \textbf{Université de Yaoundé I}}\\[0.4cm]
+            {\large \textbf{École Nationale Supérieure Polytechnique de Yaoundé}}\\
+            Département de Génie Informatique
+        \end{minipage}
+        &
+        \centering
+        \includegraphics[width=0.25\textwidth]{logo4.png}
+        &
+        \begin{minipage}{0.4\textwidth}
+            \raggedleft
+            {\large \textbf{Republic of Cameroon}}\\[0.2cm]
+            {\small \textbf{Peace – Work – Fatherland}}\\[1cm]
+            {\large \textbf{University of Yaoundé I}}\\[0.4cm]
+            {\large \textbf{National Advanced School of Engineering of Yaoundé}}\\
+            Computer Engineering Department
+        \end{minipage}
+    \end{tabular}
+
+    \vspace{2cm}
+
+    \begin{center}
+        {\Huge \textbf{Rapport du Projet}}\\[1cm]
+    \end{center}
+
+    \begin{tcolorbox}[themestyle, title={\Large \textbf{Thème du projet}}]
+        \begin{center}
+            \Large \textbf{BOOKSTORE BUSINESS CORE}
+        \end{center}
+    \end{tcolorbox}
+
+    {\large\textbf{Plateforme d'information sur le métier de libraire au Cameroun}}
+
+    \vspace{1.5cm}
+    \centering
+    {\large Rapport rédigé par :}\\[0.1cm]
+    \Large \textbf{FOKOU SONKOUA DILANE}\\[0.3cm]
+    \large Matricule : \Large{23P394}\\[1.5cm]
+
+    \large Sous la supervision de :\\[0.2cm]
+    \Large \textbf{Prof Dr Ing Thomas Djotio Ndié}
+
+    \vfill
+    \large Année académique : 2025 – 2026
+\end{titlepage}
+
+% ====== DÉDICACE ======
+\newpage
+~\vfill
+\begin{center}
+    \textit{À mes parents, pour leur soutien indéfectible.}\\[0.5cm]
+    \textit{À mon encadrant, pour sa guidance précieuse.}
+\end{center}
+\vfill~
+
+% ====== REMERCIEMENTS ======
+\newpage
+\section*{Remerciements}
+\addcontentsline{toc}{section}{Remerciements}
+
+Je tiens à exprimer ma profonde gratitude à toutes les personnes qui ont contribué à la réalisation de ce projet.
+
+Je remercie tout d'abord le \textbf{Professeur Dr Ing Thomas Djotio Ndié} pour son encadrement de qualité, ses conseils avisés et sa disponibilité tout au long de ce travail.
+
+Je remercie également l'ensemble du corps enseignant du Département de Génie Informatique de l'École Nationale Supérieure Polytechnique de Yaoundé pour la formation de qualité dispensée tout au long de mon parcours.
+
+Enfin, j'adresse mes sincères remerciements à ma famille et à mes camarades pour leur soutien moral et leurs encouragements constants.
+
+% ====== RÉSUMÉ ======
+\newpage
+\section*{Résumé}
+\addcontentsline{toc}{section}{Résumé}
+
+Ce rapport présente la conception et la réalisation de \textbf{BookStore Business Core}, une plateforme web d'information dédiée au métier de libraire au Cameroun. Développée avec Next.js 14, TypeScript et Tailwind CSS, la plateforme couvre l'ensemble des aspects de la profession : formation, quotidien, difficultés, économie, outils, espaces d'exercice, modélisation réseau et protocoles métier. L'architecture repose sur un système de gestion de contenu headless avec fichiers JSON couplé à un mécanisme de fallback robuste. Une intelligence artificielle conversationnelle (OpenRouter/Gemma 4) enrichit l'expérience utilisateur via un chatbot intégré. Le projet illustre l'application des concepts de systèmes d'exploitation — gestion de processus concurrents, synchronisation et allocation de ressources — transposés au domaine du développement web moderne.
+
+\vspace{0.5cm}
+\textbf{Mots-clés :} Next.js, Librairie, Cameroun, Web, Chatbot IA, TypeScript, Headless CMS, Systèmes d'exploitation, Concurrence
+
+\vspace{1cm}
+\begin{center}
+\textbf{Abstract}
+\end{center}
+
+This report presents the design and implementation of \textbf{BookStore Business Core}, an informational web platform dedicated to the bookselling profession in Cameroon. Built with Next.js 14, TypeScript and Tailwind CSS, the platform covers all aspects of the profession: training, daily life, challenges, economics, tools, workspaces, network modeling and business protocols. The architecture relies on a headless content management system using JSON files coupled with a robust fallback mechanism. Conversational artificial intelligence (OpenRouter/Gemma 4 enriches the user experience through an integrated chatbot. The project illustrates the application of operating system concepts — concurrent process management, synchronization and resource allocation — transposed to the field of modern web development.
+
+\vspace{0.5cm}
+\textbf{Keywords:} Next.js, Bookstore, Cameroon, Web, AI Chatbot, TypeScript, Headless CMS, Operating Systems, Concurrency
+
+% ====== TABLE DES MATIÈRES ======
+\newpage
+\tableofcontents
+\newpage
+
+% ====== LISTE DES FIGURES ======
+\listoffigures
+\newpage
+
+% ====== LISTE DES TABLEAUX ======
+\listoftables
+\newpage
+
+% ====== LISTE DES SIGLES ======
+\section*{Liste des sigles et abréviations}
+\addcontentsline{toc}{section}{Liste des sigles et abréviations}
+
+\begin{longtable}{@{}p{3cm}p{10cm}@{}}
+    \toprule
+    \textbf{Sigle} & \textbf{Signification} \\
+    \midrule
+    API & Application Programming Interface \\
+    CLI & Command Line Interface \\
+    CMS & Content Management System \\
+    CRUD & Create, Read, Update, Delete \\
+    CSS & Cascading Style Sheets \\
+    FSM & Finite State Machine \\
+    HTML & HyperText Markup Language \\
+    HTTP & HyperText Transfer Protocol \\
+    HTTPS & HyperText Transfer Protocol Secure \\
+    IA & Intelligence Artificielle \\
+    ISR & Incremental Static Regeneration \\
+    JSON & JavaScript Object Notation \\
+    MUTEX & Mutual Exclusion \\
+    POSIX & Portable Operating System Interface \\
+    PWA & Progressive Web Application \\
+    SMTP & Simple Mail Transfer Protocol \\
+    SQL & Structured Query Language \\
+    SSR & Server-Side Rendering \\
+    SSG & Static Site Generation \\
+    TVA & Taxe sur la Valeur Ajoutée \\
+    UML & Unified Modeling Language \\
+    \bottomrule
+\end{longtable}
+
+\newpage
+
+% ====== INTRODUCTION GÉNÉRALE ======
+\section*{Introduction générale}
+\addcontentsline{toc}{section}{Introduction générale}
+
+Dans un monde où l'information numérique devient le principal vecteur de connaissance, le métier de libraire — pilier essentiel de la chaîne du livre — reste méconnu du grand public, particulièrement dans le contexte camerounais et africain. Pourtant, la librairie fait face à des défis uniques : coûts d'importation élevés, TVA de 19,25\% sur les livres importés, faible bancarisation, saisonnalité scolaire marquée, et concurrence du marché informel.
+
+C'est dans ce contexte que s'inscrit le projet \textbf{BookStore Business Core}, une plateforme web d'information exhaustive sur le métier de libraire au Cameroun. Ce projet, développé dans le cadre de la formation en Génie Informatique (3GI) à l'École Nationale Supérieure Polytechnique de Yaoundé, vise à documenter, analyser et modéliser l'ensemble des aspects de cette profession.
+
+Le présent rapport s'articule autour de quatre grandes parties. La première partie pose le cadre conceptuel et l'état de l'art, présentant le domaine d'étude et les technologies utilisées. La deuxième partie détaille la conception et la modélisation du système à travers des diagrammes UML. La troisième partie décrit l'implémentation et les choix techniques. Enfin, la quatrième partie discute des résultats obtenus et propose des perspectives d'amélioration.
+
+% =======================================================
+% PARTIE 1 : CADRE CONCEPTUEL ET ÉTAT DE L'ART
+% =======================================================
+\part{Cahier de charge}
+
+\section{Présentation du domaine}
+
+\subsection{Le métier de libraire}
+
+\subsubsection{Définition et historique}
+
+Le libraire est un professionnel du commerce du livre, chargé de la sélection, de l'achat, de la vente et de la promotion d'ouvrages auprès du public. Au-delà de la simple transaction commerciale, le libraire exerce un rôle de \textbf{médiateur culturel}, de \textbf{conseiller littéraire} et d'\textbf{animateur du tissu culturel local}.
+
+Historiquement, la librairie remonte à l'Antiquité avec les premiers ateliers de copie. La profession s'est structurée en France au XVIe siècle avec l'apparition des premiers catalogues imprimés, puis s'est modernisée au XXe siècle avec l'arrivée des grandes surfaces et de la vente en ligne.
+
+\subsubsection{La librairie au Cameroun}
+
+Le paysage de la librairie camerounaise présente des caractéristiques distinctives :
+
+\begin{itemize}
+    \item \textbf{Marché dominé par le livre scolaire :} 40 à 60\% du chiffre d'affaires provient des fournitures et manuels scolaires, avec une saisonnalité très marquée (août-octobre).
+    \item \textbf{Coûts d'importation élevés :} La TVA de 19,25\% sur les livres importés réduit significativement la compétitivité.
+    \item \textbf{Faible taux de bancarisation :} Environ 15-20\% de la population possède un compte bancaire, rendant le mobile money (Orange Money, MTN Mobile Money) essentiel.
+    \item \textbf{Marché de l'occasion dynamique :} Les manuels scolaires d'occasion se vendent à 50-70\% du prix neuf sur les marchés populaires.
+    \item \textbf{Concurrence du secteur informel :} Vente à la sauvette, marchés parallèles, contrefaçon.
+\end{itemize}
+
+\subsubsection{Enjeux et perspectives}
+
+Le métier de libraire au Cameroun fait face à plusieurs enjeux majeurs :
+
+\begin{enumerate}
+    \item \textbf{Formation professionnelle :} Absence de formation spécifique au métier de libraire dans le système éducatif camerounais.
+    \item \textbf{Numérisation :} Transition vers le e-commerce et les outils numériques de gestion.
+    \item \textbf{Marché du livre africain :} Faible production locale (moins de 10\% des livres vendus sont publiés localement).
+    \item \textbf{Piratage :} Contrefaçon et photocopies illégales affectant les revenus des éditeurs et libraires.
+    \item \textbf{Promotion de la lecture :} Défis d'alphabétisation et de culture du livre dans un pays où le SMIG est d'environ 42 000 FCFA.
+\end{enumerate}
+
+\subsection{Analyse de l'existant}
+
+\subsubsection{Plateformes similaires}
+
+Plusieurs plateformes existent dans le domaine du livre et de la librairie :
+
+\begin{longtable}{@{}p{3.5cm}p{4.5cm}p{5cm}@{}}
+    \toprule
+    \textbf{Plateforme} & \textbf{Fonctionnalités} & \textbf{Limites} \\
+    \midrule
+    Electre (France) & Base de données bibliographique & Payante, centrée France \\
+    Dilicom (France) & Distribution libraires & Technique, non pédagogique \\
+    Amazon & E-commerce, avis & Pas de contenu formatif \\
+    Fédération Française des Librairies & Ressources professionnelles & Non adaptée au Cameroun \\
+    libraires.tv & Tutoriels vidéo & Peu de contenu africain \\
+    \bottomrule
+\end{longtable}
+
+\subsubsection{Limites identifiées}
+
+L'analyse de l'existant révèle plusieurs lacunes :
+
+\begin{itemize}
+    \item Absence de plateforme dédiée au contexte camerounais ou africain
+    \item Manque d'information centralisée sur le métier de libraire
+    \item Faible utilisation des technologies web modernes
+    \item Absence d'interactivité (chatbot, intelligence artificielle)
+\end{itemize}
+
+\subsection{Cahier des charges}
+
+\subsubsection{Besoins fonctionnels}
+
+\begin{longtable}{@{}p{1cm}p{5cm}p{7cm}@{}}
+    \toprule
+    \textbf{N°} & \textbf{Besoin} & \textbf{Description} \\
+    \midrule
+    BF01 & Navigation & Menu responsive avec 14 pages thématiques \\
+    BF02 & Pages d'information & 14 pages couvrant tous les aspects du métier \\
+    BF03 & Carrousel & Diaporama automatique avec contrôles \\
+    BF04 & Galerie & Affichage masonry d'images commentées \\
+    BF05 & Chatbot & Assistant conversationnel FAQ + IA \\
+    BF06 & Contact & Formulaire de contact avec envoi email \\
+    BF07 & Gestion de contenu & Contenu externalisé en JSON \\
+    BF08 & Cache-busting & Rafraîchissement automatique des images \\
+    \bottomrule
+\end{longtable}
+
+\subsubsection{Besoins non fonctionnels}
+
+\begin{longtable}{@{}p{1cm}p{5cm}p{7cm}@{}}
+    \toprule
+    \textbf{N°} & \textbf{Besoin} & \textbf{Description} \\
+    \midrule
+    BNF01 & Performance & Temps de chargement < 3 secondes \\
+    BNF02 & Responsive & Compatible mobile, tablette, desktop \\
+    BNF03 & Accessibilité & Navigation clavier, contrastes, aria \\
+    BNF04 & Maintenabilité & Code typé, structuré, documenté \\
+    BNF05 & Sécurité & Protection des données, variables d'environnement \\
+    BNF06 & Scalabilité & Architecture headless, cache ISR \\
+    BNF07 & Compatibilité & Navigateurs modernes (Chrome, Firefox, Safari, Edge) \\
+    \bottomrule
+\end{longtable}
+
+
+\section{Technologies et outils}
+
+\subsection{Architecture client-serveur}
+
+L'architecture de la plateforme suit le modèle \textbf{client-serveur} avec un rendu côté serveur (SSR). Le navigateur (client) envoie des requêtes HTTP au serveur Next.js qui génère le HTML dynamiquement avant de le renvoyer au client. Cette approche offre :
+
+\begin{itemize}
+    \item \textbf{SEO optimisé} : Les moteurs de recherche indexent le contenu complet
+    \item \textbf{Performance perçue} : Affichage immédiat sans attente JavaScript
+    \item \textbf{Séparation des responsabilités} : Présentation (client) vs logique métier (serveur)
+\end{itemize}
+
+\subsection{Framework Next.js 14}
+
+Next.js 14 est un framework React développé par Vercel qui étend les capacités de React avec :
+
+\begin{itemize}
+    \item \textbf{App Router} : Nouveau système de routage basé sur l'arborescence des fichiers
+    \item \textbf{Server Components} : Composants rendus côté serveur
+    \item \textbf{Client Components} : Composants interactifs côté navigateur
+    \item \textbf{API Routes} : Fonctions serverless intégrées
+    \item \textbf{ISR} : Regénération statique incrémentale (60s)
+\end{itemize}
+
+\begin{lstlisting}[style=typescript, caption=Exemple de Server Component, label=code:server]
+// src/app/economie/page.tsx — Composant serveur
+import { PageHero } from "@/components/layout/PageHero";
+import { getPageContent } from "@/lib/content/fetch-content";
+
+export default async function EconomiePage() {
+  const data = await getPageContent("economie", "economie.json");
+  return (
+    <>
+      <PageHero title={data.title} intro={data.intro} image={data.image} />
+      <section className="page-container py-12">
+        {/* Sections de contenu */}
+      </section>
+    </>
+  );
+}
+\end{lstlisting}
+
+\subsection{React 18}
+
+React 18 introduit les \textbf{Server Components} et l'\textbf{hydratation sélective}. Dans notre projet, nous utilisons :
+
+\begin{itemize}
+    \item \textbf{Server Components} (défaut) : Pour les pages statiques et le rendu initial
+    \item \textbf{Client Components} (directive \texttt{"use client"}) : Pour l'interactivité (ChatBot, carrousel, formulaire)
+\end{itemize}
+
+\begin{lstlisting}[style=typescript, caption=Exemple de Client Component, label=code:client]
+"use client"; // Directive obligatoire
+import { useState } from "react";
+
+export function ChatBot() {
+  const [open, setOpen] = useState(false);
+  // ...
+}
+\end{lstlisting}
+
+\subsection{TypeScript}
+
+TypeScript apporte un typage statique qui prévient les erreurs à la compilation :
+
+\begin{lstlisting}[style=typescript, caption=Interfaces TypeScript, label=code:types]
+// src/types/content.ts
+interface ImageMeta {
+  src: string;
+  alt: string;
+  credit: string;
+}
+
+interface CarouselSlide {
+  id: string;
+  src: string;
+  alt: string;
+  title: string;
+  subtitle: string;
+  credit: string;
+}
+
+interface GalleryImage extends ImageMeta {
+  id: string;
+  caption: string;
+  location: string;
+}
+\end{lstlisting}
+
+\subsection{Tailwind CSS 3}
+
+Framework CSS utilitaire qui permet un design responsive sans écrire de CSS personnalisé :
+
+\begin{lstlisting}[style=typescript, caption=Configuration Tailwind, label=code:tailwind]
+// tailwind.config.ts
+theme: {
+  extend: {
+    colors: {
+      accent: "#ff6944",
+      ink: "#343434",
+      canvas: "#f3f3f3",
+      bordeaux: "#6b2c3e",
+      forest: "#2d4a3e",
+    },
+    fontFamily: {
+      sans: ["Poppins", "sans-serif"],
+      serif: ["Literata", "serif"],
+    },
+  },
+}
+\end{lstlisting}
+
+\subsection{Nodemailer}
+
+Bibliothèque Node.js pour l'envoi d'emails via SMTP. Dans notre projet, elle est utilisée par l'API de contact :
+
+\begin{lstlisting}[style=typescript, caption=Configuration SMTP, label=code:smtp]
+const transporter = nodemailer.createTransport({
+  host: process.env.SMTP_HOST, // smtp.gmail.com
+  port: Number(process.env.SMTP_PORT) || 587,
+  secure: false,
+  auth: {
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS,
+  },
+});
+\end{lstlisting}
+
+\subsection{API OpenRouter et Intelligence Artificielle}
+
+OpenRouter est une passerelle vers plusieurs modèles d'IA. Notre chatbot utilise le modèle \textbf{google/gemma-4-31b-it:free} :
+
+\begin{lstlisting}[style=typescript, caption=Appel API OpenRouter, label=code:openrouter]
+const response = await fetch(
+  "https://openrouter.ai/api/v1/chat/completions",
+  {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model: "google/gemma-4-31b-it:free",
+      messages: [
+        {
+          role: "system",
+          content: "Tu es un expert du metier de libraire au Cameroun...",
+        },
+        { role: "user", content: question },
+      ],
+      max_tokens: 300,
+      temperature: 0.7,
+    }),
+  }
+);
+\end{lstlisting}
+
+\subsection{Vercel (déploiement)}
+
+Vercel est la plateforme de déploiement optimisée pour Next.js. Elle offre :
+
+\begin{itemize}
+    \item \textbf{Serverless Functions} : Exécution à la demande des API Routes
+    \item \textbf{CDN intégré} : Distribution mondiale des assets statiques
+    \item \textbf{CI/CD} : Déploiement automatique à chaque push git
+    \item \textbf{HTTPS} : Certificats SSL automatiques
+\end{itemize}
+
+\begin{lstlisting}[caption=Fichier de configuration Vercel]
+// vercel.json
+{
+  "framework": "nextjs"
+}
+\end{lstlisting}
+
+\subsection{Justification du choix technologique}
+
+\begin{longtable}{@{}p{3.5cm}p{5cm}p{4.5cm}@{}}
+    \toprule
+    \textbf{Besoin} & \textbf{Technologie choisie} & \textbf{Justification} \\
+    \midrule
+    Framework web & Next.js 14 & SSR, ISR, Server Components, API Routes \\
+    Langage & TypeScript & Typage statique, maintenance facilitée \\
+    Style & Tailwind CSS 3 & Rapidité, responsive, personnalisation \\
+    Email & Nodemailer & Léger, fiable, bien documenté \\
+    IA & OpenRouter (Gemma 4) & Gratuit, performant, facile à intégrer \\
+    Déploiement & Vercel & Optimisé Next.js, gratuit pour petits projets \\
+    \bottomrule
+\end{longtable}
+
+
+% =======================================================
+% PARTIE 2 : MODÈLE MATHÉMATIQUE
+% =======================================================
+\part{Modèle mathématique}
+
+\section{Cadre formel et notations}
+
+Cette partie formalise le fonctionnement de la plateforme et du métier de libraire à l'aide d'ensembles, de fonctions et d'équations simples. L'objectif est de disposer d'un cadre rigoureux pour l'analyse des prix, des flux financiers, des interactions entre acteurs et des indicateurs de performance.
+
+\subsection{Ensembles fondamentaux}
+
+Soient les ensembles suivants :
+\begin{align*}
+P &= \{p_1, p_2, \dots, p_n\} &&\text{(produits)}\\
+C &= \{c_1, c_2, \dots, c_m\} &&\text{(clients)}\\
+O &= \{o_1, o_2, \dots, o_k\} &&\text{(commandes)}\\
+A &= \{a_1, a_2, \dots, a_t\} &&\text{(acteurs de la chaîne du livre)}\\
+F &= \{f_1, f_2, \dots, f_s\} &&\text{(flux financiers)}\\
+R &= \{r_1, r_2, \dots, r_u\} &&\text{(règles métier)}.
+\end{align*}
+
+Les acteurs majeurs sont :
+\[
+A = \{\text{Client, Libraire, Distributeur, Éditeur, Auteur, État}\}.
+\]
+
+\subsection{Fonctions de base}
+
+\begin{itemize}
+    \item Fonction de type de produit : $\tau : P \to T$, où $T$ est l'ensemble des catégories (scolaire, littérature, jeunesse, etc.).
+    \item Fonction de prix d'achat : $PA : P \to \mathbb{R}^+$.
+    \item Fonction de marge : $m : P \to [0,1]$.
+    \item Fonction de TVA : $t : P \to [0,1]$.
+    \item Fonction de prix de vente : $PV : P \to \mathbb{R}^+$.
+\end{itemize}
+
+\section{Modélisation des prix et des marges}
+
+\subsection{Prix de vente TTC}
+
+Pour tout produit $p \in P$, on modélise le prix de vente TTC par :
+\[
+PV_{\text{TTC}}(p) = PA(p)\times (1+m(p)) \times (1+t(p)).
+\]
+
+Dans le contexte camerounais, on retient généralement :
+\[
+m(p)\in [0{,}35;0{,}40], \quad
+t(p)=0{,}1925 \text{ (import)}, \quad
+t(p)=0{,}05 \text{ (production locale)}.
+\]
+
+\subsection{Marge nette}
+
+La marge nette relative est donnée par :
+\[
+m_{\text{nette}}(p)=\frac{PV(p)-PA(p)-C_{\text{import}}(p)-C_{\text{exploitation}}(p)}{PV(p)}.
+\]
+
+Avec :
+\[
+C_{\text{import}}(p)=C_{\text{fret}}(p)+C_{\text{douane}}(p)+TVA(p),
+\]
+\[
+C_{\text{exploitation}}(p)=\text{part loyer}+\text{part salaires}+\text{part énergie}.
+\]
+
+\subsection{Cas des livres d'occasion et remises}
+
+\[
+PV_{\text{occasion}}(p)=\alpha \times PV_{\text{neuf}}(p),\quad \alpha \in [0{,}50;0{,}70].
+\]
+
+Pour un client institutionnel $c_i$ :
+\[
+PV_{\text{inst}}(p,c_i)=PV(p)\times(1-d(c_i)),
+\]
+où $d(c_i)\in [0{,}05;0{,}15]$.
+
+\section{Modélisation des flux financiers}
+
+\subsection{Graphe de flux}
+
+On représente la chaîne financière par un graphe orienté pondéré :
+\[
+G_F=(A,F),\quad F \subseteq A\times A \times \mathbb{R}^+.
+\]
+
+Chaque arc $f=(a_i,a_j,w)$ signifie qu'une valeur monétaire $w$ circule de $a_i$ vers $a_j$.
+
+\subsection{Répartition du chiffre d'affaires}
+
+Soit $R_{\text{total}}$ le revenu annuel total :
+\[
+R_{\text{total}}=R_{\text{neufs}}+R_{\text{fournitures}}+R_{\text{occasion}}+R_{\text{services}}+R_{\text{events}}.
+\]
+
+Hypothèses usuelles :
+\begin{align*}
+R_{\text{neufs}} &\in [0{,}50;0{,}70]R_{\text{total}},\\
+R_{\text{fournitures}} &\in [0{,}15;0{,}30]R_{\text{total}},\\
+R_{\text{occasion}} &\in [0{,}05;0{,}15]R_{\text{total}},\\
+R_{\text{services}} &\in [0{,}05;0{,}10]R_{\text{total}},\\
+R_{\text{events}} &\in [0{,}02;0{,}05]R_{\text{total}}.
+\end{align*}
+
+\subsection{Saisonnalité}
+
+On définit une fonction de saisonnalité $S(m)$ sur les 12 mois avec :
+\[
+\sum_{m=1}^{12} S(m)=1.
+\]
+
+Pour la rentrée scolaire :
+\[
+S(\text{août})+S(\text{septembre})+S(\text{octobre})\in [0{,}40;0{,}60].
+\]
+
+\section{Modélisation des interactions réseau-métier}
+
+\subsection{Graphe de communication}
+
+Le système de communication est défini par :
+\[
+G_R=(A,E,\mathcal{P}),
+\]
+où $E\subseteq A\times A$ représente les échanges, et $\mathcal{P}$ l'ensemble des protocoles métier.
+
+\subsection{Fonction de correspondance conceptuelle}
+
+On introduit une fonction de mapping :
+\[
+\phi:C_{\text{réseau}}\to C_{\text{métier}}.
+\]
+
+Exemples :
+\begin{align*}
+\phi(\text{Émetteur}) &= \text{Client demandeur},\\
+\phi(\text{Récepteur}) &= \text{Libraire},\\
+\phi(\text{Message}) &= \text{Bon de commande / facture},\\
+\phi(\text{Canal}) &= \text{Web, mobile, comptoir physique},\\
+\phi(\text{Accusé réception}) &= \text{Confirmation de commande}.
+\end{align*}
+
+\section{Règles de gestion formalisées}
+
+Soit $\mathcal{R}=\{r_1,\dots,r_7\}$ :
+\begin{align*}
+r_1 &: \forall p\in P,\ PV(p)\ge PA(p)\times(1+m_{\min}),\\
+r_2 &: \forall o\in O,\ \exists!\ \text{numéro}(o),\\
+r_3 &: \text{Retour}(p,c)\Rightarrow (\Delta t\le 7)\land \neg\text{endommagé}(p),\\
+r_4 &: \text{ClientInstitutionnel}(c)\Rightarrow \exists\ \text{contrat}(c),\\
+r_5 &: \text{Stock}(p)<S_{\min}(p)\Rightarrow \text{Réappro}(p),\\
+r_6 &: \forall \text{paiement},\ \text{reçu numérique obligatoire},\\
+r_7 &: \forall \text{commande fournisseur},\ \text{validation responsable}.
+\end{align*}
+
+Le seuil minimal de réapprovisionnement est :
+\[
+S_{\min}(p)=D_{\text{moy}}(p)\times L(p)\times \beta,\quad \beta=1{,}5.
+\]
+
+\section{Indicateurs d'évaluation}
+
+\subsection{Indicateurs web}
+\begin{align*}
+T_{\text{conversion chatbot}} &= \frac{N_{\text{sessions chatbot}}}{N_{\text{visiteurs}}},\\
+T_{\text{rebond}} &= \frac{N_{\text{sessions 1 page}}}{N_{\text{sessions}}},\\
+V_{\text{pages/session}} &= \frac{N_{\text{pages vues}}}{N_{\text{sessions}}}.
+\end{align*}
+
+\subsection{Indice d'accessibilité du livre}
+
+Pour un produit de prix $PV(p)$ et un SMIG $S$ :
+\[
+I_{\text{acc}}(p)=\frac{PV(p)}{S}.
+\]
+
+On considère qu'un livre est économiquement accessible si :
+\[
+I_{\text{acc}}(p)<0{,}10.
+\]
+
+Exemple avec $PV=8\,500$ FCFA et $S=42\,000$ FCFA :
+\[
+I_{\text{acc}}=\frac{8\,500}{42\,000}\approx 0{,}20.
+\]
+Le livre représente environ 20\% du SMIG mensuel, ce qui confirme un problème d'accessibilité.
+
+% =======================================================
+% PARTIE 3 : CONCEPTION
+% =======================================================
+\part{Conception}
+
+\section{Architecture globale du système}
+
+L'architecture du système suit le modèle \textbf{headless} où le contenu est séparé de la présentation. Elle se décompose en quatre couches :
+
+\begin{enumerate}
+    \item \textbf{Couche Présentation (Client)} : Composants React rendus dans le navigateur
+    \item \textbf{Couche Métier (Serveur)} : Logique de chargement et traitement des données
+    \item \textbf{Couche API (Serveur)} : Points d'accès pour le chatbot et le contact
+    \item \textbf{Couche Données} : Fichiers JSON et services externes (OpenRouter, SMTP)
+\end{enumerate}
+
+Le diagramme ci-dessous illustre l'architecture en couches :
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    every node/.style={font=\small},
+    layer/.style={draw, rounded corners, minimum width=12cm, minimum height=0.8cm, text centered, font=\bfseries},
+    comp/.style={draw, rectangle, rounded corners, minimum width=2.5cm, minimum height=0.6cm, font=\footnotesize, fill=white}
+]
+
+% Couche Client
+\node[layer, fill=blue!10, minimum height=3.5cm] at (6, 0) (client) {};
+\node[above] at (client.north) {\textbf{Couche Présentation (Client)}};
+\node[comp] at (1.5, 0) (header) {Header};
+\node[comp] at (4, 0) (caro) {ImageCarousel};
+\node[comp] at (6.5, 0) (chat) {ChatBot};
+\node[comp] at (9, 0) (form) {ContactezNous};
+\node[comp] at (2.5, -0.8) (hero) {PageHero};
+\node[comp] at (5.5, -0.8) (gallery) {GalleryGrid};
+\node[comp] at (8.5, -0.8) (cards) {FeatureCards};
+
+% Couche Métier
+\node[layer, fill=green!10, minimum height=2.5cm] at (6, -2.5) (metier) {};
+\node[above] at (metier.north) {\textbf{Couche Métier (Serveur)}};
+\node[comp] at (2, -2.5) (content) {getPageContent};
+\node[comp] at (5, -2.5) (loader) {loadJson};
+\node[comp] at (8, -2.5) (api) {apiFetch};
+\node[comp] at (5, -3.3) (routes) {NAV\_ITEMS};
+
+% Couche API
+\node[layer, fill=yellow!10, minimum height=1.8cm] at (6, -4.5) (apiLayer) {};
+\node[above] at (apiLayer.north) {\textbf{Couche API (Serveur)}};
+\node[comp] at (3.5, -4.5) (chatapi) {POST /api/chat};
+\node[comp] at (8.5, -4.5) (contactapi) {POST /api/contact};
+
+% Couche Données
+\node[layer, fill=red!10, minimum height=1.8cm] at (6, -6.2) (data) {};
+\node[above] at (data.north) {\textbf{Couche Données}};
+\node[comp] at (3, -6.2) (json) {Fichiers JSON};
+\node[comp] at (6.5, -6.2) (or) {OpenRouter API};
+\node[comp] at (9.5, -6.2) (smtp) {SMTP Gmail};
+
+% Flèches
+\draw[->, thick] (0.5, 0.3) -- (0.5, -2.2);
+\draw[->, thick] (chat.south) -- (chatapi.north);
+\draw[->, thick] (form.south) -- (contactapi.north);
+\draw[->, thick] (content.south) -- (chatapi.north);
+\draw[->, thick] (api.south) -- (chatapi.north);
+\draw[->, thick] (chatapi.south) -- (or.north);
+\draw[->, thick] (contactapi.south) -- (smtp.north);
+\draw[->, thick] (loader.south) -- (json.north);
+
+\end{tikzpicture}
+\caption{Architecture en couches du système}
+\label{fig:architecture}
+\end{figure}
+
+
+\section{Diagramme de cas d'utilisation}
+
+Le diagramme de cas d'utilisation présente les interactions entre les acteurs (Visiteur et Administrateur) et le système.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    actor/.style={draw, cylinder, shape border rotate=90, minimum width=0.8cm, minimum height=1.2cm},
+    usecase/.style={draw, ellipse, minimum width=3cm, minimum height=0.7cm, fill=usecasecolor},
+    boundary/.style={draw, rounded corners, dashed, minimum width=8cm, minimum height=5cm, fill=systemboundary!20},
+    every node/.style={font=\small}
+]
+
+% Système
+\node[boundary] at (5, 0) (system) {};
+\node[above] at (system.north) {\textbf{Plateforme BookStore Business Core}};
+
+% Acteurs
+\node[actor] at (-1, 1) (visiteur) {};
+\node at (-1, -0.3) {Visiteur};
+
+\node[actor] at (-1, -3) (admin) {};
+\node at (-1, -4.3) {Administrateur};
+
+% Cas d'utilisation
+\node[usecase] at (4, 2) (uc1) {Consulter les informations};
+\node[usecase] at (4, 0.5) (uc2) {Naviguer entre les pages};
+\node[usecase] at (4, -1) (uc3) {Rechercher via le ChatBot};
+\node[usecase] at (4, -2.5) (uc4) {Envoyer un message};
+\node[usecase] at (7, 2) (uc5) {Consulter la galerie};
+\node[usecase] at (7, 0.5) (uc6) {Visualiser le carrousel};
+\node[usecase] at (7, -2.5) (uc7) {Modifier le contenu (JSON)};
+
+% Relations acteur -> cas
+\draw[->] (visiteur.east) -- (uc1.west);
+\draw[->] (visiteur.east) -- (uc2.west);
+\draw[->] (visiteur.east) -- (uc3.west);
+\draw[->] (visiteur.east) -- (uc4.west);
+\draw[->] (visiteur.east) -- (uc5.west);
+\draw[->] (visiteur.east) -- (uc6.west);
+\draw[->] (admin.east) -- (uc7.west);
+
+% Inclusion entre cas
+\draw[->, dashed] (uc3) -- node[auto] {\footnotesize\texttt{<<include>>}} (uc2);
+\draw[->, dashed] (uc4) -- node[auto] {\footnotesize\texttt{<<include>>}} (uc2);
+
+\end{tikzpicture}
+\caption{Diagramme de cas d'utilisation}
+\label{fig:usecase}
+\end{figure}
+
+Le tableau suivant détaille chaque cas d'utilisation :
+
+\begin{longtable}{@{}p{1cm}p{3cm}p{5cm}p{2.5cm}@{}}
+    \toprule
+    \textbf{ID} & \textbf{Cas d'utilisation} & \textbf{Description} & \textbf{Acteur} \\
+    \midrule
+    UC1 & Consulter les informations & Parcourir les 14 pages thématiques & Visiteur \\
+    UC2 & Naviguer entre les pages & Utiliser le menu responsive & Visiteur \\
+    UC3 & Rechercher via le ChatBot & Poser des questions (FAQ + IA) & Visiteur \\
+    UC4 & Envoyer un message & Formulaire de contact & Visiteur \\
+    UC5 & Consulter la galerie & Images en disposition masonry & Visiteur \\
+    UC6 & Visualiser le carrousel & Diapositives avec lecture auto & Visiteur \\
+    UC7 & Modifier le contenu & Éditer les fichiers JSON & Admin \\
+    \bottomrule
+\end{longtable}
+
+
+\section{Diagramme de classes}
+
+Le diagramme de classes présente la structure statique du système, avec les relations entre les différents composants.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    class/.style={draw, rectangle, rounded corners, minimum width=5cm, minimum height=0.5cm, text centered, fill=classcolor, font=\footnotesize},
+    interface/.style={draw, rectangle, rounded corners, minimum width=5cm, minimum height=0.5cm, text centered, fill=interfacecolor, font=\footnotesize, dashed},
+    arrow/.style={draw, ->, >=stealth, thick},
+    arrowdashed/.style={draw, ->, >=stealth, thick, dashed},
+    every node/.style={font=\footnotesize}
+]
+
+% Classe PageHero
+\node[class] at (0, 0) (hero) {\textbf{PageHero}};
+\node[class, minimum height=1.8cm, anchor=north] at (hero.south) {\phantom{placeholder}};
+\node[align=left] at (0, -0.8) {
+    - title: string\\
+    - intro: string\\
+    - image: ImageMeta
+};
+\node[align=left] at (0, -1.6) {
+    + render(): JSX
+};
+
+% Classe ImageMeta
+\node[class] at (6, 0) (imgmeta) {\textbf{ImageMeta}};
+\node[class, minimum height=1.8cm, anchor=north] at (imgmeta.south) {\phantom{placeholder}};
+\node[align=left] at (6, -0.8) {
+    - src: string\\
+    - alt: string\\
+    - credit: string
+};
+
+% Classe GalleryImage
+\node[class] at (6, -2.8) (galleryimg) {\textbf{GalleryImage}};
+\node[class, minimum height=1.5cm, anchor=north] at (galleryimg.south) {\phantom{placeholder}};
+\node[align=left] at (6, -3.4) {
+    - id: string\\
+    - caption: string\\
+    - location: string
+};
+
+% Classe CarouselSlide
+\node[class] at (0, -3) (slide) {\textbf{CarouselSlide}};
+\node[class, minimum height=2cm, anchor=north] at (slide.south) {\phantom{placeholder}};
+\node[align=left] at (0, -3.8) {
+    - id: string\\
+    - src: string\\
+    - alt: string\\
+    - title: string\\
+    - subtitle: string\\
+    - credit: string
+};
+
+% Classe ImageCarousel
+\node[class] at (-3, -6.5) (caro) {\textbf{ImageCarousel}};
+\node[class, minimum height=2.5cm, anchor=north] at (caro.south) {\phantom{placeholder}};
+\node[align=left] at (-3, -7.3) {
+    - slides: CarouselSlide[]\\
+    - intervalMs: int\\
+    - current: int\\
+    - paused: bool\\
+    + render(): JSX\\
+    + nextSlide(): void\\
+    + prevSlide(): void
+};
+
+% Classe ChatBot
+\node[class] at (2, -6.5) (chat) {\textbf{ChatBot}};
+\node[class, minimum height=2.5cm, anchor=north] at (chat.south) {\phantom{placeholder}};
+\node[align=left] at (2, -7.3) {
+    - open: bool\\
+    - messages: Message[]\\
+    - input: string\\
+    + render(): JSX\\
+    + sendMessage(): void\\
+    + matchFAQ(): string\\
+    + askAI(): string
+};
+
+% Classe Message
+\node[class] at (6, -6.5) (msg) {\textbf{Message}};
+\node[class, minimum height=1.2cm, anchor=north] at (msg.south) {\phantom{placeholder}};
+\node[align=left] at (6, -7) {
+    - role: string\\
+    - text: string
+};
+
+% Classe ContactezNous
+\node[class] at (3, -10) (contact) {\textbf{ContactezNous}};
+\node[class, minimum height=2.5cm, anchor=north] at (contact.south) {\phantom{placeholder}};
+\node[align=left] at (3, -10.8) {
+    - name, email, message: string\\
+    - sent, loading: bool\\
+    - error: string\\
+    + render(): JSX\\
+    + handleSubmit(): void
+};
+
+% Classe GalleryGrid
+\node[class] at (-3.5, -10) (gallery) {\textbf{GalleryGrid}};
+\node[class, minimum height=1.5cm, anchor=north] at (gallery.south) {\phantom{placeholder}};
+\node[align=left] at (-3.5, -10.6) {
+    - images: GalleryImage[]\\
+    + render(): JSX
+};
+
+% Classe getPageContent
+\node[class, fill=green!10] at (9, -10) (getpc) {\textbf{getPageContent}};
+\node[class, minimum height=2cm, anchor=north] at (getpc.south) {\phantom{placeholder}};
+\node[align=left] at (9, -10.8) {
+    + getPageContent(slug, file)\\
+    + getSiteContent()\\
+    + getCarouselSlides()
+};
+
+% Classe loadJson
+\node[class, fill=green!10] at (9, -7.5) (loadj) {\textbf{loadJson}};
+\node[class, minimum height=1.5cm, anchor=north] at (loadj.south) {\phantom{placeholder}};
+\node[align=left] at (9, -8.1) {
+    + loadJson(filename): T\\
+    - addCacheBusting(data, mtime)
+};
+
+% Classe apiFetch
+\node[class, fill=green!10] at (9, -5) (apif) {\textbf{apiFetch}};
+\node[class, minimum height=1.2cm, anchor=north] at (apif.south) {\phantom{placeholder}};
+\node[align=left] at (9, -5.5) {
+    + apiFetch(path): T\\
+    + getApiBaseUrl(): string
+};
+
+% Relations
+\draw[arrowdashed] (imgmeta.east) -- (galleryimg.east);
+\node[font=\tiny] at (7.5, -1.8) {\texttt{<<extends>>}};
+
+\draw[arrow] (hero.east) -- (imgmeta.west);
+\node[font=\tiny] at (3, -0.3) {utilise};
+
+\draw[arrow] (caro.north) -- (slide.south);
+\draw[arrow] (chat.east) -- (msg.west);
+\draw[arrow] (gallery.north) -- (galleryimg.south);
+\draw[arrow] (loadj.north) -- (apif.south);
+\draw[arrow] (getpc.west) -- (loadj.east);
+\draw[arrow] (getpc.west) -- (apif.east);
+
+\end{tikzpicture}
+\caption{Diagramme de classes}
+\label{fig:classes}
+\end{figure}
+
+
+\section{Diagrammes de séquence}
+
+\subsection{Navigation et chargement d'une page}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    inst/.style={draw, rectangle, minimum height=0.5cm, minimum width=1.8cm, font=\footnotesize},
+    line/.style={draw, ->, >=stealth, thick, font=\footnotesize},
+    return/.style={draw, ->, >=stealth, thick, dashed, font=\footnotesize},
+    note/.style={font=\small, align=left}
+]
+
+% Acteurs et instances
+\node[inst] at (0, 0) (user) {Utilisateur};
+\node[inst] at (3, 0) (nav) {Navigateur};
+\node[inst] at (6, 0) (next) {Next.js Server};
+\node[inst] at (9, 0) (fs) {File System};
+\node[inst] at (12, 0) (api) {API distante};
+
+% Lignes de vie
+\draw[dashed] (user.south) -- (user.south |- 0, -8);
+\draw[dashed] (nav.south) -- (nav.south |- 0, -8);
+\draw[dashed] (next.south) -- (next.south |- 0, -8);
+\draw[dashed] (fs.south) -- (fs.south |- 0, -8);
+\draw[dashed] (api.south) -- (api.south |- 0, -8);
+
+% Actions
+\draw[line] (user.260) -- node[auto] {Clic /economie} (nav.280);
+\draw[line] (nav.260) -- node[auto] {GET /economie} (next.280);
+
+\node[note] at (6, -0.8) {Server Component};
+
+\draw[line] (next.260) -- node[auto] {API fetch} (api.280);
+\draw[return] (api.260) -- node[auto] {Erreur} (next.280);
+
+\draw[line] (next.300) -- node[auto, swap] {Lecture fichier} (fs.280);
+\draw[return] (fs.260) -- node[auto, swap] {Données JSON} (next.280);
+
+\node[note] at (7.5, -2) {Cache-busting \_cb=mtime};
+
+\draw[line] (next.340) -- node[auto, swap] {HTML+CSS+JS} (nav.280);
+\draw[line] (nav.340) -- node[auto, swap] {Affichage} (user.280);
+
+\end{tikzpicture}
+\caption{Diagramme de séquence — Chargement d'une page}
+\label{fig:seq-page}
+\end{figure}
+
+\subsection{Interaction avec le ChatBot}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    inst/.style={draw, rectangle, minimum height=0.5cm, minimum width=1.8cm, font=\footnotesize},
+    line/.style={draw, ->, >=stealth, thick, font=\footnotesize},
+    return/.style={draw, ->, >=stealth, thick, dashed, font=\footnotesize},
+    note/.style={font=\small, align=left}
+]
+
+\node[inst] at (0, 0) (user) {Utilisateur};
+\node[inst] at (3.5, 0) (chat) {ChatBot (Client)};
+\node[inst] at (7, 0) (next) {Serveur Next.js};
+\node[inst] at (11, 0) (or) {OpenRouter API};
+
+\draw[dashed] (user.south) -- (user.south |- 0, -9);
+\draw[dashed] (chat.south) -- (chat.south |- 0, -9);
+\draw[dashed] (next.south) -- (next.south |- 0, -9);
+\draw[dashed] (or.south) -- (or.south |- 0, -9);
+
+\draw[line] (user.260) -- node[auto] {Question} (chat.280);
+
+\node[note] at (4, -0.8) {Normalisation + FAQ};
+
+\draw[return] (chat.300) -- node[auto, swap] {Réponse FAQ} (user.280);
+
+\node[note] at (4, -1.8) {Si FAQ non trouvée};
+
+\draw[line] (chat.260) -- node[auto] {\small POST /api/chat} (next.280);
+\draw[line] (next.260) -- node[auto] {\small Appel IA} (or.280);
+\draw[return] (or.260) -- node[auto] {\small Réponse} (next.280);
+\draw[return] (next.260) -- node[auto] {\small Réponse formatée} (chat.280);
+\draw[return] (chat.260) -- node[auto] {\small Réponse} (user.280);
+
+\end{tikzpicture}
+\caption{Diagramme de séquence — Interaction ChatBot}
+\label{fig:seq-chat}
+\end{figure}
+
+\subsection{Envoi du formulaire de contact}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    inst/.style={draw, rectangle, minimum height=0.5cm, minimum width=1.8cm, font=\footnotesize},
+    line/.style={draw, ->, >=stealth, thick, font=\footnotesize},
+    return/.style={draw, ->, >=stealth, thick, dashed, font=\footnotesize}
+]
+
+\node[inst] at (0, 0) (user) {Utilisateur};
+\node[inst] at (3, 0) (form) {ContactezNous};
+\node[inst] at (6.5, 0) (next) {Serveur};
+\node[inst] at (10, 0) (smtp) {SMTP Gmail};
+
+\draw[dashed] (user.south) -- (user.south |- 0, -6);
+\draw[dashed] (form.south) -- (form.south |- 0, -6);
+\draw[dashed] (next.south) -- (next.south |- 0, -6);
+\draw[dashed] (smtp.south) -- (smtp.south |- 0, -6);
+
+\draw[line] (user.260) -- node[auto] {Remplir + Envoyer} (form.280);
+\draw[line] (form.260) -- node[auto] {POST /api/contact} (next.280);
+\draw[line] (next.260) -- node[auto] {Envoi email} (smtp.280);
+\draw[return] (smtp.260) -- node[auto] {Succès} (next.280);
+\draw[return] (next.260) -- node[auto, swap] {Confirmation} (form.280);
+\draw[return] (form.260) -- node[auto, swap] {Message OK} (user.280);
+
+\end{tikzpicture}
+\caption{Diagramme de séquence — Formulaire de contact}
+\label{fig:seq-contact}
+\end{figure}
+
+
+\section{Diagramme d'activité}
+
+\subsection{Chargement du contenu}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    startstop/.style={draw, ellipse, minimum width=2cm, minimum height=0.6cm, fill=red!20},
+    process/.style={draw, rectangle, minimum width=5cm, minimum height=0.6cm, fill=blue!10, text centered},
+    decision/.style={draw, diamond, minimum width=2cm, minimum height=0.6cm, fill=green!10, text centered, aspect=2},
+    arrow/.style={draw, ->, >=stealth, thick}
+]
+
+\node[startstop] (start) {Requête page};
+\node[decision, below of=start] (api) {API distante disponible ?};
+\node[process, below of=api] (fetch) {Fetch API};
+\node[decision, below of=fetch] (status) {Statut 200 ?};
+\node[process, below of=status, xshift=3.5cm] (fallback) {Fallback fichier JSON};
+\node[process, below of=fallback] (mtime) {Obtenir mtime du fichier};
+\node[process, below of=mtime] (cb) {Injecter \_cb=mtime dans URLs};
+\node[process, below of=cb, xshift=-3.5cm] (render) {Rendu du composant};
+\node[process, below of=status, xshift=-3.5cm] (direct) {Utiliser données API};
+\node[startstop, below of=render, xshift=3.5cm] (end) {Page affichée};
+
+\draw[arrow] (start) -- (api);
+\draw[arrow] (api.east) -- node[auto] {Non} (fallback.west);
+\draw[arrow] (api.south) -- node[auto] {Oui} (fetch.north);
+\draw[arrow] (fetch) -- (status);
+\draw[arrow] (status.east) -- node[auto] {Non} (fallback.west);
+\draw[arrow] (status.south) -- node[auto] {Oui} (direct.north);
+\draw[arrow] (fallback) -- (mtime);
+\draw[arrow] (mtime) -- (cb);
+\draw[arrow] (cb) -| (render.south);
+\draw[arrow] (direct) -| (render.north);
+\draw[arrow] (render) -- (end);
+
+\end{tikzpicture}
+\caption{Diagramme d'activité — Chargement du contenu}
+\label{fig:activity-content}
+\end{figure}
+
+\subsection{Processus du ChatBot}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.7cm,
+    startstop/.style={draw, ellipse, minimum width=2.5cm, minimum height=0.6cm, fill=red!20},
+    process/.style={draw, rectangle, minimum width=5cm, minimum height=0.6cm, fill=blue!10, text centered},
+    decision/.style={draw, diamond, minimum width=2cm, minimum height=0.6cm, fill=green!10, text centered, aspect=2},
+    arrow/.style={draw, ->, >=stealth, thick}
+]
+
+\node[startstop] (start) {Question utilisateur};
+\node[process, below of=start] (normalize) {Normaliser le texte};
+\node[process, below of=normalize] (search) {Rechercher dans FAQ};
+\node[decision, below of=search] (found) {Correspondance ?};
+\node[process, below of=found, xshift=3cm] (ai) {Afficher "Je cherche..."};
+\node[process, below of=ai] (post) {POST /api/chat};
+\node[decision, below of=post] (key) {API Key configurée ?};
+\node[process, below of=key, xshift=-3cm] (noai) {Service non configuré};
+\node[process, below of=key, xshift=3cm] (call) {Appel OpenRouter};
+\node[decision, below of=call] (valid) {Réponse valide ?};
+\node[process, below of=valid, xshift=-3cm] (parse) {Parser réponse IA};
+\node[process, below of=valid, xshift=3cm] (err) {Message d'erreur};
+\node[process, below of=found, xshift=-3cm] (faq) {Réponse FAQ};
+\node[process, below of=err, xshift=-3cm] (add) {Ajouter à la conversation};
+\node[process, below of=add] (scroll) {Scroll vers le bas};
+\node[startstop, below of=scroll] (end) {Prêt pour nouvelle question};
+
+\draw[arrow] (start) -- (normalize);
+\draw[arrow] (normalize) -- (search);
+\draw[arrow] (search) -- (found);
+\draw[arrow] (found.east) -- node[auto] {Non} (ai.west);
+\draw[arrow] (found.south) -- node[auto] {Oui} (faq.north);
+\draw[arrow] (ai) -- (post);
+\draw[arrow] (post) -- (key);
+\draw[arrow] (key.west) -- node[auto] {Non} (noai.east);
+\draw[arrow] (key.south) -- node[auto] {Oui} (call.north);
+\draw[arrow] (call) -- (valid);
+\draw[arrow] (valid.west) -- node[auto] {Oui} (parse.east);
+\draw[arrow] (valid.east) -- node[auto] {Non} (err.west);
+\draw[arrow] (faq) |- (add);
+\draw[arrow] (noai) |- (add);
+\draw[arrow] (parse) |- (add);
+\draw[arrow] (err) |- (add);
+\draw[arrow] (add) -- (scroll);
+\draw[arrow] (scroll) -- (end);
+
+\end{tikzpicture}
+\caption{Diagramme d'activité — Processus du ChatBot}
+\label{fig:activity-chat}
+\end{figure}
+
+
+\section{Diagramme de composants}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    comp/.style={draw, rectangle, rounded corners, minimum width=3.5cm, minimum height=0.8cm, text centered, font=\footnotesize},
+    layer/.style={draw, rounded corners, dashed, minimum width=13cm},
+    arrow/.style={draw, ->, >=stealth, thick}
+]
+
+% Couche Client
+\node[layer, fill=blue!5, minimum height=5cm] at (6.5, 0) {};
+\node[above] at (6.5, 2.3) {\textbf{Couche Présentation (Client)}};
+
+\node[comp, fill=blue!20] at (1.5, 1.5) (header) {Header};
+\node[comp, fill=blue!20] at (5, 1.5) (hero) {PageHero};
+\node[comp, fill=blue!20] at (8.5, 1.5) (caro) {ImageCarousel};
+\node[comp, fill=blue!20] at (11.5, 1.5) (gallery) {GalleryGrid};
+\node[comp, fill=blue!20] at (1.5, 0) (cards) {FeatureCards};
+\node[comp, fill=blue!20] at (5, 0) (chat) {ChatBot};
+\node[comp, fill=blue!20] at (8.5, 0) (form) {ContactezNous};
+\node[comp, fill=blue!20] at (11.5, 0) (table) {ActorTable};
+\node[comp, fill=blue!20] at (5, -1.5) (footer) {Footer};
+
+% Couche Métier
+\node[layer, fill=green!5, minimum height=1.5cm] at (6.5, -3.5) {};
+\node[above] at (6.5, -2.7) {\textbf{Couche Métier (Serveur)}};
+
+\node[comp, fill=green!20] at (3, -3.5) (content) {getPageContent};
+\node[comp, fill=green!20] at (6.5, -3.5) (loader) {loadJson};
+\node[comp, fill=green!20] at (10, -3.5) (apifetch) {apiFetch};
+
+% Couche Données
+\node[layer, fill=red!5, minimum height=1.5cm] at (6.5, -5.5) {};
+\node[above] at (6.5, -4.7) {\textbf{Couche Données}};
+
+\node[comp, fill=red!20] at (3, -5.5) (json) {Fichiers JSON};
+\node[comp, fill=red!20] at (7, -5.5) (router) {OpenRouter};
+\node[comp, fill=red!20] at (11, -5.5) (smtp) {SMTP Gmail};
+
+% Flèches
+\draw[arrow] (hero.south) -- (content.north);
+\draw[arrow] (caro.south) -- (content.north);
+\draw[arrow] (gallery.south) -- (content.north);
+\draw[arrow] (table.south) -- (content.north);
+\draw[arrow] (chat.south) -- (content.north);
+\draw[arrow] (form.south) -- (content.north);
+\draw[arrow] (cards.south) -- (content.north);
+\draw[arrow] (content.south) -- (loader.north);
+\draw[arrow] (content.south) -- (apifetch.north);
+\draw[arrow] (loader.south) -- (json.north);
+\draw[arrow] (chat.south) -- (router.north);
+\draw[arrow] (form.south) -- (smtp.north);
+
+\end{tikzpicture}
+\caption{Diagramme de composants}
+\label{fig:components}
+\end{figure}
+
+
+\section{Diagramme de déploiement}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node/.style={draw, rectangle, rounded corners, minimum width=4cm, minimum height=0.6cm, font=\footnotesize, text centered},
+    subnode/.style={draw, rectangle, rounded corners, minimum width=3cm, minimum height=0.5cm, font=\footnotesize, text centered, fill=white},
+    system/.style={draw, rectangle, rounded corners, dashed},
+    arrow/.style={draw, ->, >=stealth, thick}
+]
+
+% Machine utilisateur
+\node[system, minimum width=5cm, minimum height=2.5cm] at (2, 0) (user) {};
+\node[above] at (user.north) {\textbf{Machine Utilisateur}};
+\node[node, fill=blue!20] at (2, 0) (browser) {Navigateur Web};
+
+% Vercel Cloud
+\node[system, minimum width=7cm, minimum height=8cm] at (8, -2) (vercel) {};
+\node[above] at (vercel.north) {\textbf{Vercel Cloud Platform}};
+
+\node[system, minimum width=6cm, minimum height=1.8cm] at (8, -1) (cdn) {};
+\node[above] at (cdn.north) {\textbf{CDN / Edge Network}};
+
+\node[system, minimum width=6cm, minimum height=3cm] at (8, -3.8) (serverless) {};
+\node[above] at (serverless.north) {\textbf{Serverless Functions}};
+\node[subnode] at (8, -3.8) (pages) {Pages SSR (Next.js)};
+\node[subnode] at (6.5, -5) (chatapi) {API /api/chat};
+\node[subnode] at (9.5, -5) (contactapi) {API /api/contact};
+
+\node[system, minimum width=6cm, minimum height=1.2cm] at (8, -6.8) (static) {};
+\node[above] at (static.north) {\textbf{Static Assets}};
+\node[subnode] at (8, -6.8) (assets) {CSS / JS / Fonts};
+
+\node[system, minimum width=6cm, minimum height=1.2cm] at (8, -8.5) (jsonlayer) {};
+\node[above] at (jsonlayer.north) {\textbf{Content Layer}};
+\node[subnode] at (8, -8.5) (jsonfiles) {Fichiers JSON};
+
+% Services Externes
+\node[system, minimum width=5cm, minimum height=2.5cm] at (4, -10) (ext) {};
+\node[above] at (ext.north) {\textbf{Services Externes}};
+\node[subnode] at (3.5, -10.5) (orapi) {OpenRouter API};
+\node[subnode] at (3.5, -11.8) (smtpsrv) {SMTP Gmail};
+\node[subnode] at (3.5, -13.1) (unsplash) {Unsplash Images};
+
+% Flèches
+\draw[arrow, <->] (browser.south) -- (cdn.north);
+\draw[arrow] (cdn.south) -- (pages.north);
+\draw[arrow] (cdn.south) -- (assets.north);
+\draw[arrow] (pages.south) -- (jsonfiles.north);
+\draw[arrow] (pages.south) -- (chatapi.north);
+\draw[arrow] (pages.south) -- (contactapi.north);
+\draw[arrow] (chatapi.south) -- (orapi.north);
+\draw[arrow] (contactapi.south) -- (smtpsrv.north);
+\draw[arrow] (pages.south) -- (unsplash.north);
+
+\end{tikzpicture}
+\caption{Diagramme de déploiement}
+\label{fig:deployment}
+\end{figure}
+
+
+% =======================================================
+% PARTIE 3 : RÉALISATION ET IMPLÉMENTATION
+% =======================================================
+\part{Réalisation et implémentation}
+
+\section{Structure du projet}
+
+Le projet est organisé selon l'architecture standard Next.js 14 avec App Router :
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single, backgroundcolor=\color{gray!5}]
+dollards3/
+  content/fr/                     # Fichiers JSON source (15 fichiers)
+    site.json                     # Configuration du site
+    carousel.json                 # Diapositives du carrousel
+    metier.json                   # Page metier
+    quotidien.json                # Page quotidien
+    difficultes.json              # Page difficultes
+    formation.json                # Page formation
+    espaces.json                  # Page espaces
+    produits.json                 # Page produits & services
+    achats.json                   # Page achats & flux
+    economie.json                 # Page economie
+    outils.json                   # Page outils
+    reseau.json                   # Page reseau
+    protocoles.json               # Page protocoles
+    galerie.json                  # Page galerie
+    contact.json                  # Page contact
+  
+  web/                            # Application Next.js
+    next.config.mjs               # Configuration Next.js
+    vercel.json                   # Configuration Vercel
+    package.json                  # Dependances
+    tailwind.config.ts            # Theme Tailwind
+    tsconfig.json                 # Configuration TypeScript
+    public/
+      content-fr/                 # Copie des JSON (fallback)
+      images/                     # Images statiques
+    src/
+      app/                        # Pages et API routes
+        page.tsx                  # Accueil
+        layout.tsx                # Layout racine
+        globals.css               # Styles globaux
+        metier/page.tsx
+        quotidien/page.tsx
+        (14 pages au total)
+        api/
+          chat/route.ts           # API chatbot
+          contact/route.ts        # API contact
+      components/
+        layout/                   # Header, Footer, PageHero
+        home/                     # ImageCarousel, FeatureCards
+        contact/                  # ContactezNous
+        gallery/                  # GalleryGrid
+        metier/                   # ActorTable
+        chatbot/                  # ChatBot
+      lib/
+        api/client.ts             # Client HTTP
+        content/fetch-content.ts   # Gestionnaire contenu
+        content/loader.ts          # Lecteur JSON + cache
+        constants/routes.ts       # Navigation
+        utils/cn.ts               # Utilitaires CSS
+      types/
+        content.ts                # Types TypeScript
+\end{lstlisting}
+
+
+\section{Composants réutilisables}
+
+\subsection{Header et Footer}
+
+Le \textbf{Header} est un composant client responsif avec menu hamburger sur mobile :
+
+\begin{lstlisting}[style=typescript, caption=Header avec navigation responsive]
+"use client";
+import { NAV_ITEMS } from "@/lib/constants/routes";
+import { cn } from "@/lib/utils/cn";
+
+export function Header() {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  return (
+    <header className="sticky top-0 z-50 backdrop-blur-md">
+      {/* Logo + Navigation */}
+      {NAV_ITEMS.map((item) => (
+        <Link
+          key={item.href}
+          href={item.href}
+          className={cn(
+            "transition-colors hover:text-accent",
+            pathname === item.href && "text-accent font-semibold"
+          )}
+        >
+          {item.label}
+        </Link>
+      ))}
+    </header>
+  );
+}
+\end{lstlisting}
+
+\subsection{PageHero}
+
+Composant serveur réutilisé sur toutes les pages pour afficher une bannière :
+
+\begin{lstlisting}[style=typescript, caption=Composant PageHero]
+interface PageHeroProps {
+  title: string;
+  intro: string;
+  image?: { src: string; alt: string; credit: string };
+}
+
+export function PageHero({ title, intro, image }: PageHeroProps) {
+  return (
+    <section className="page-container py-12">
+      <div className={image ? "grid lg:grid-cols-2 gap-10" : ""}>
+        <div>
+          <span className="badge">BookStore</span>
+          <h1>{title}</h1>
+          <p>{intro}</p>
+        </div>
+        {image && (
+          <div className="relative aspect-[4/3]">
+            <Image src={image.src} alt={image.alt} priority fill />
+            <p>&copy; {image.credit}</p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+\end{lstlisting}
+
+\subsection{ImageCarousel}
+
+Le carrousel est un composant client avec lecture automatique :
+
+\begin{lstlisting}[style=typescript, caption=Carrousel avec auto-play]
+"use client";
+export function ImageCarousel({ slides, intervalMs = 5500 }) {
+  const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(() => {
+      setCurrent((c) => (c + 1) % slides.length);
+    }, intervalMs);
+    return () => clearInterval(timer);
+  }, [slides.length, intervalMs, paused]);
+
+  // Navigation: fleches, dots, compteur
+  // Transition cross-fade 1s
+}
+\end{lstlisting}
+
+
+\section{Pages et routes}
+
+\subsection{Page d'accueil}
+
+La page d'accueil combine plusieurs sections :
+
+\begin{lstlisting}[style=typescript, caption=Page d'accueil]
+export default async function HomePage() {
+  const slides = await getCarouselSlides();
+  const site = await getSiteContent();
+
+  return (
+    <>
+      <ImageCarousel slides={slides} />
+      <section className="page-container py-16 text-center">
+        <p className="text-lg">{site.tagline}</p>
+        <p className="text-sm text-ink/60">
+          Projet 3GI — Genie Informatique, Cameroun
+        </p>
+      </section>
+      <FeatureCards />
+      <BookSalesLink />
+      <ContactezNous />
+    </>
+  );
+}
+\end{lstlisting}
+
+\subsection{Pages thématiques}
+
+Chacune des 14 pages suit le même motif : chargement des données via \texttt{getPageContent}, puis rendu des sections spécifiques :
+
+\begin{longtable}{@{}p{3cm}p{4cm}p{6cm}@{}}
+    \toprule
+    \textbf{Route} & \textbf{Fichier JSON} & \textbf{Sections} \\
+    \midrule
+    / & site.json + carousel.json & Carrousel, FeatureCards, Contact \\
+    /metier & metier.json & Definition, Categories, Conditions \\
+    /quotidien & quotidien.json & Emploi du temps, Realites, Temoignage \\
+    /difficultes & difficultes.json & Defis, Solutions \\
+    /formation & formation.json & Diplomes, Competences \\
+    /espaces & espaces.json & Types d'espaces en grille \\
+    /produits & produits.json & Types de livres, Services \\
+    /achats & achats.json & Circuit d'achat, Flux, Paiements \\
+    /economie & economie.json & Leviers, Chiffre d'affaires \\
+    /outils & outils.json & Outils en grille \\
+    /reseau & reseau.json & Mapping, Acteurs, Scenario \\
+    /protocoles & protocoles.json & Regles metier \\
+    /galerie & galerie.json & Galerie masonry \\
+    /contact & contact.json & Formulaire de contact \\
+    \bottomrule
+\end{longtable}
+
+
+\section{API Routes}
+
+\subsection{API de chat (/api/chat)}
+
+L'API de chat fait office de pont entre le chatbot client et l'IA OpenRouter :
+
+\begin{lstlisting}[style=typescript, caption=API Route de chat]
+// src/app/api/chat/route.ts
+export async function POST(request: Request) {
+  const { question } = await request.json();
+
+  if (!process.env.OPENROUTER_API_KEY) {
+    return Response.json({
+      reply: "Le service de chat IA n'est pas configure."
+    });
+  }
+
+  try {
+    const response = await fetch(
+      "https://openrouter.ai/api/v1/chat/completions",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: "google/gemma-4-31b-it:free",
+          messages: [
+            {
+              role: "system",
+              content: "Tu es un expert du metier de libraire...",
+            },
+            { role: "user", content: question },
+          ],
+          max_tokens: 300,
+          temperature: 0.7,
+        }),
+      }
+    );
+
+    const data = await response.json();
+    return Response.json({ reply: data.choices[0].message.content });
+  } catch (error) {
+    return Response.json({
+      reply: "Desole, une erreur est survenue."
+    });
+  }
+}
+\end{lstlisting}
+
+\subsection{API de contact (/api/contact)}
+
+L'API de contact utilise Nodemailer pour envoyer les messages par email :
+
+\begin{lstlisting}[style=typescript, caption=API Route de contact]
+import nodemailer from "nodemailer";
+
+export async function POST(request: Request) {
+  const { name, email, message } = await request.json();
+
+  if (!name || !email || !message) {
+    return Response.json(
+      { error: "Tous les champs sont requis" },
+      { status: 400 }
+    );
+  }
+
+  // Mode demo si SMTP non configure
+  if (!process.env.SMTP_HOST) {
+    return Response.json({
+      success: true,
+      demo: true,
+      message: "Formulaire recu (mode demo)",
+    });
+  }
+
+  const transporter = nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port: Number(process.env.SMTP_PORT) || 587,
+    secure: false,
+    auth: {
+      user: process.env.SMTP_USER,
+      pass: process.env.SMTP_PASS,
+    },
+  });
+
+  await transporter.sendMail({
+    from: process.env.SMTP_USER,
+    to: process.env.CONTACT_EMAIL,
+    subject: `Message de ${name}`,
+    html: `<p><strong>Nom:</strong> ${name}</p>
+           <p><strong>Email:</strong> ${email}</p>
+           <p><strong>Message:</strong><br/>${message}</p>`,
+  });
+
+  return Response.json({ success: true });
+}
+\end{lstlisting}
+
+
+\section{ChatBot intelligent}
+
+\subsection{Architecture de la FAQ locale}
+
+Le chatbot implémente un système hybride à deux niveaux :
+
+\begin{enumerate}
+    \item \textbf{Niveau 1 — FAQ locale} : 40+ entrées couvrant tous les aspects du métier, avec matching par mots-clés
+    \item \textbf{Niveau 2 — IA} : Fallback vers OpenRouter si aucun matching trouvé
+\end{enumerate}
+
+\begin{lstlisting}[style=typescript, caption=Système de FAQ locale]
+const FAQ = [
+  {
+    keywords: ["salaire", "gagner", "payer", "remuneration", "smic", "smig"],
+    answer: "Le salaire d'un libraire au Cameroun varie entre 100 000 et 350 000 FCFA selon l'experience..."
+  },
+  {
+    keywords: ["formation", "etude", "diplome", "ecole", "universite"],
+    answer: "Il n'existe pas de formation specifique au metier de libraire au Cameroun..."
+  },
+  {
+    keywords: ["ouvrir", "creer", "lancer", "librairie", "boutique"],
+    answer: "Pour ouvrir une librairie au Cameroun, il faut un local, un capital initial..."
+  },
+  // ... 40+ entrees
+];
+
+function matchFAQ(question: string): string | null {
+  const normalized = question.toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+  for (const entry of FAQ) {
+    if (entry.keywords.some(k => normalized.includes(k))) {
+      return entry.answer;
+    }
+  }
+  return null;
+}
+\end{lstlisting}
+
+\subsection{Algorithmes de matching}
+
+L'algorithme de matching suit ces étapes :
+
+\begin{enumerate}
+    \item \textbf{Normalisation} : Suppression des accents, passage en minuscules
+    \item \textbf{Tokenisation} : Découpage de la question en mots
+    \item \textbf{Recherche} : Parcours des entrées FAQ
+    \item \textbf{Matching} : Détection de mots-clés dans la question normalisée
+    \item \textbf{Réponse} : Retour de la réponse associée ou passage à l'IA
+\end{enumerate}
+
+
+\section{Gestion du contenu}
+
+\subsection{Système de fallback API/JSON}
+
+Le système utilise une approche \textbf{headless} avec double source :
+
+\begin{lstlisting}[style=typescript, caption=Système de fallback]
+export async function getPageContent<T>(slug: string, fallbackFile: string) {
+  try {
+    // Tentative API distante
+    return await apiFetch<T>(`/api/v1/content/pages/${slug}`);
+  } catch {
+    // Fallback fichier JSON local
+    return loadJson<T>(fallbackFile);
+  }
+}
+\end{lstlisting}
+
+\subsection{Cache-busting des images}
+
+Le cache-busting force le navigateur à recharger les images modifiées :
+
+\begin{lstlisting}[style=typescript, caption=Cache-busting automatique]
+function addCacheBusting<T>(data: T, mtimeMs: number): T {
+  if (Array.isArray(data)) {
+    return data.map(item => addCacheBusting(item, mtimeMs)) as T;
+  }
+  if (data && typeof data === "object") {
+    const result: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(data)) {
+      if (key === "src" && typeof value === "string" && value.startsWith("http")) {
+        const sep = value.includes("?") ? "&" : "?";
+        result[key] = `${value}${sep}_cb=${mtimeMs}`;
+      } else {
+        result[key] = addCacheBusting(value, mtimeMs);
+      }
+    }
+    return result as T;
+  }
+  return data;
+}
+
+export function loadJson<T>(filename: string): T {
+  const filePath = path.join(CONTENT_DIR, filename);
+  const raw = fs.readFileSync(filePath, "utf-8");
+  const data = JSON.parse(raw) as T;
+  const stats = fs.statSync(filePath);
+  return addCacheBusting(data, stats.mtimeMs);
+}
+\end{lstlisting}
+
+
+\section{Design et interface utilisateur}
+
+\subsection{Charte graphique}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+    % Couleurs
+    \fill[myorange] (0, 0) rectangle (2, 1);
+    \fill[mybordeaux] (2.5, 0) rectangle (4.5, 1);
+    \fill[myforest] (5, 0) rectangle (7, 1);
+    \fill[black!80] (7.5, 0) rectangle (9.5, 1);
+    \fill[gray!10] (10, 0) rectangle (12, 1);
+
+    \node[below] at (1, -0.3) {\footnotesize \#ff6944};
+    \node[below] at (3.5, -0.3) {\footnotesize \#6b2c3e};
+    \node[below] at (6, -0.3) {\footnotesize \#2d4a3e};
+    \node[below] at (8.5, -0.3) {\footnotesize \#343434};
+    \node[below] at (11, -0.3) {\footnotesize \#f3f3f3};
+\end{tikzpicture}
+\caption{Palette de couleurs de la plateforme}
+\label{fig:colors}
+\end{figure}
+
+\begin{longtable}{@{}p{3cm}p{3cm}p{7cm}@{}}
+    \toprule
+    \textbf{Token} & \textbf{Couleur} & \textbf{Usage} \\
+    \midrule
+    \texttt{accent} & \#ff6944 (orange) & Liens, boutons, éléments interactifs \\
+    \texttt{bordeaux} & \#6b2c3e & En-tête ChatBot, sections spéciales \\
+    \texttt{forest} & \#2d4a3e & Messages de confirmation \\
+    \texttt{ink} & \#343434 & Texte principal \\
+    \texttt{canvas} & \#f3f3f3 & Fond de page \\
+    \texttt{cream} & \#faf8f5 & Lignes de tableau alternées \\
+    \bottomrule
+\end{longtable}
+
+\subsection{Responsive design}
+
+La plateforme s'adapte à trois breakpoints :
+
+\begin{itemize}
+    \item \textbf{Mobile} (< 768px) : Menu hamburger, grille 1 colonne
+    \item \textbf{Tablette} (768px—1024px) : Menu horizontal, grille 2 colonnes
+    \item \textbf{Desktop} (> 1024px) : Menu complet, grille 3-4 colonnes
+\end{itemize}
+
+\begin{lstlisting}[style=typescript, caption=Classes Tailwind responsive]
+<!-- Exemple de grille responsive -->
+<div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  {/* Contenu adaptatif */}
+</div>
+\end{lstlisting}
+
+
+\section{Déploiement}
+
+\subsection{Configuration Vercel}
+
+Le déploiement est automatisé via Vercel avec un fichier de configuration minimal :
+
+\begin{lstlisting}[caption=Configuration Vercel]
+// vercel.json
+{
+  "framework": "nextjs"
+}
+\end{lstlisting}
+
+\subsection{Variables d'environnement}
+
+Les variables sensibles sont configurées dans le dashboard Vercel :
+
+\begin{longtable}{@{}p{5cm}p{8cm}@{}}
+    \toprule
+    \textbf{Variable} & \textbf{Valeur} \\
+    \midrule
+    \texttt{OPENROUTER\_API\_KEY} & Clé API OpenRouter \\
+    \texttt{SMTP\_HOST} & \texttt{smtp.gmail.com} \\
+    \texttt{SMTP\_PORT} & \texttt{587} \\
+    \texttt{SMTP\_USER} & \texttt{plateformedelivre@gmail.com} \\
+    \texttt{SMTP\_PASS} & Mot de passe d'application Gmail \\
+    \texttt{CONTACT\_EMAIL} & \texttt{plateformedelivre@gmail.com} \\
+    \bottomrule
+\end{longtable}
+
+\subsection{CI/CD}
+
+Le pipeline CI/CD est automatique :
+
+\begin{enumerate}
+    \item \textbf{Push} sur la branche \texttt{main} (GitHub)
+    \item \textbf{Déclenchement} automatique du build Vercel
+    \item \textbf{Installation} des dépendances (\texttt{npm install})
+    \item \textbf{Build} Next.js (\texttt{next build})
+    \item \textbf{Publication} sur le domaine \texttt{dollards3.vercel.app}
+\end{enumerate}
+
+
+% =======================================================
+% PARTIE 4 : DISCUSSION ET PERSPECTIVES
+% =======================================================
+\part{Discussion et perspectives}
+
+\section{Discussion}
+
+\subsection{Difficultés rencontrées}
+
+\begin{enumerate}
+    \item \textbf{Connexion réseau limitée} : L'environnement de développement avait un accès internet restreint, empêchant l'utilisation de Node.js \texttt{fetch} pour les appels externes. Solution : passage à \texttt{node:https} pour une meilleure compatibilité.
+    
+    \item \textbf{Cache navigateur agressif} : Les images Unsplash avec \texttt{Cache-Control: max-age=31536000} (1 an) ne se rafraîchissaient pas après modification. Solution : implémentation d'un cache-busting automatique via le timestamp de modification des fichiers.
+    
+    \item \textbf{Optimisation d'images Next.js} : Le composant \texttt{<Image>} de Next.js tentait de télécharger les images distantes via le serveur, causant des timeouts. Solution : désactivation de l'optimisation avec \texttt{unoptimized: true}.
+    
+    \item \textbf{Déploiement Vercel} : La racine du projet Next.js devait être configurée correctement (dossier \texttt{web/}) pour que le build fonctionne.
+\end{enumerate}
+
+\subsection{Limites du projet}
+
+\begin{itemize}
+    \item \textbf{Pas de base de données} : Le contenu est stocké dans des fichiers JSON, limitant les capacités de recherche et de filtrage avancées.
+    \item \textbf{Pas d'authentification} : Aucun système de connexion n'est implémenté pour les administrateurs.
+    \item \textbf{Pas d'interface d'administration} : La modification du contenu nécessite une édition manuelle des fichiers JSON.
+    \item \textbf{Monolinguisme} : L'interface est uniquement en français (prévue pour le contexte camerounais).
+    \item \textbf{Dépendance à OpenRouter} : L'IA du chatbot dépend d'un service externe gratuit avec des limites d'utilisation.
+\end{itemize}
+
+
+\section{Perspectives}
+
+\subsection{Améliorations envisagées}
+
+\begin{enumerate}
+    \item \textbf{Backend Spring Boot} : Remplacer les fichiers JSON par une véritable API REST avec base de données PostgreSQL.
+    \item \textbf{Interface d'administration} : Créer un tableau de bord CRUD pour modifier le contenu sans éditer les fichiers.
+    \item \textbf{Authentification} : Ajouter un système d'authentification (NextAuth.js ou Auth0).
+    \item \textbf{Recherche full-text} : Implémenter une recherche sur l'ensemble du contenu avec Algolia ou MeiliSearch.
+\end{enumerate}
+
+\subsection{Évolutions futures}
+
+\begin{enumerate}
+    \item \textbf{Module e-commerce} : Extension vers la vente en ligne de livres avec intégration de paiement mobile (Orange Money, MTN Mobile Money).
+    \item \textbf{Multilinguisme} : Ajout des langues anglaise et langues locales camerounaises.
+    \item \textbf{PWA} : Transformer en Progressive Web App pour une expérience hors-ligne.
+    \item \textbf{Analytics} : Intégration d'outils d'analyse pour comprendre le comportement des visiteurs.
+    \item \textbf{Mode sombre} : Ajout d'un thème sombre pour le confort de lecture.
+\end{enumerate}
+
+
+% =======================================================
+% CONCLUSION
+% =======================================================
+\section*{Conclusion générale}
+\addcontentsline{toc}{section}{Conclusion générale}
+
+Le projet \textbf{BookStore Business Core} a permis de concevoir et réaliser une plateforme web complète d'information sur le métier de libraire au Cameroun. À travers 14 pages thématiques, un chatbot intelligent, une galerie d'images et un formulaire de contact, la plateforme couvre l'ensemble des aspects de cette profession essentielle à la chaîne du livre.
+
+Sur le plan technique, ce projet a démontré la puissance de Next.js 14 avec son App Router et ses Server Components, combiné à TypeScript pour la robustesse et Tailwind CSS pour l'efficacité du design. L'architecture headless, avec son système de fallback API/JSON et son cache-busting automatique, offre une solution flexible et maintenable.
+
+Les concepts fondamentaux des systèmes d'exploitation — synchronisation, exclusion mutuelle, gestion des ressources — ont trouvé une application concrète dans la gestion des accès concurrents (chatbot, formulaire) et dans l'architecture du système de cache.
+
+Ce projet constitue une base solide pour des évolutions futures, notamment l'ajout d'un backend Spring Boot, d'une interface d'administration, et d'un module e-commerce adapté au contexte camerounais. Il illustre parfaitement comment les compétences en Génie Informatique peuvent être mises au service du développement culturel et économique local.
+
+
+\newpage
+% =======================================================
+% ANNEXES
+% =======================================================
+\appendix
+
+\section{Guide d'installation et d'utilisation}
+
+\subsection{Prérequis}
+
+\begin{itemize}
+    \item Node.js 20.x ou supérieur
+    \item npm 9.x ou supérieur
+    \item Un compte Vercel (pour le déploiement)
+    \item Une clé API OpenRouter (pour le chatbot)
+\end{itemize}
+
+\subsection{Installation locale}
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single]
+# Cloner le depot
+git clone https://github.com/votre-compte/dollards3.git
+cd dollards3/web
+
+# Installer les dependances
+npm install
+
+# Configurer les variables d'environnement
+cp .env.example .env.local
+# Editer .env.local avec vos cles
+
+# Lancer le serveur de developpement
+npm run dev
+
+# Ouvrir http://localhost:3000
+\end{lstlisting}
+
+\subsection{Déploiement sur Vercel}
+
+\begin{enumerate}
+    \item Pousser le code sur GitHub
+    \item Importer le dépôt dans Vercel
+    \item Configurer la racine du projet : \texttt{web}
+    \item Ajouter les variables d'environnement dans le dashboard
+    \item Déployer
+\end{enumerate}
+
+
+\section{Captures d'écran}
+
+\subsection{Page d'accueil}
+
+La page d'accueil présente le carrousel d'images, les cartes de liens rapides, la section de mise en avant et le formulaire de contact.
+
+\subsection{Page Économie}
+
+La page Économie affiche les leviers économiques et la répartition du chiffre d'affaires.
+
+\subsection{ChatBot}
+
+Le chatbot flotte en bas à droite de chaque page, accessible via un bouton. Il répond aux questions sur le métier de libraire.
+
+\subsection{Page Galerie}
+
+La galerie présente les images en disposition masonry avec légendes et crédits.
+
+\section{Descriptions détaillées des cas d'utilisation}
+
+Cette annexe reprend, sous forme synthétique mais complète, les cas d'utilisation du système pour assurer la traçabilité entre besoins, conception et implémentation.
+
+\subsection{UC01 à UC04}
+
+\begin{longtable}{@{}p{1.4cm}p{2.2cm}p{3.2cm}p{6.2cm}@{}}
+\toprule
+\textbf{UC} & \textbf{Acteur} & \textbf{Déclencheur} & \textbf{Scénario nominal (résumé)} \\
+\midrule
+UC01 & Visiteur & Accès URL / clic logo & Chargement de l'accueil, carrousel automatique, interaction par flèches/dots, accès rapide par cartes, mise en pause au survol.\\
+UC02 & Visiteur & Clic menu Métier & Affichage de la définition du métier, présentation des catégories de libraires, consultation des conditions de travail.\\
+UC03 & Visiteur & Clic menu Formation & Présentation des parcours de formation, compétences attendues, lecture des informations d'orientation académique et professionnelle.\\
+UC04 & Visiteur & Clic menu Outils & Consultation des outils métier (gestion, paiements, réseaux sociaux, importation), lecture des usages et limites par catégorie.\\
+\bottomrule
+\end{longtable}
+
+\subsection{UC05 à UC08}
+
+\begin{longtable}{@{}p{1.4cm}p{2.2cm}p{3.2cm}p{6.2cm}@{}}
+\toprule
+\textbf{UC} & \textbf{Acteur} & \textbf{Déclencheur} & \textbf{Scénario nominal (résumé)} \\
+\midrule
+UC05 & Visiteur & Clic menu Galerie & Affichage d'une galerie responsive, défilement des images, consultation des légendes, des lieux et des crédits photographiques.\\
+UC06 & Visiteur & Ouverture ChatBot & Lecture des questions suggérées, sélection d'une question fréquente, retour immédiat depuis la FAQ locale sans appel IA.\\
+UC07 & Visiteur & Envoi question libre & Normalisation de la question, recherche FAQ locale, fallback OpenRouter si nécessaire, restitution de la réponse dans le fil de discussion.\\
+UC08 & Visiteur & Soumission formulaire & Validation des champs, appel API contact, envoi SMTP (ou mode démo), affichage d'un message de succès/erreur.\\
+\bottomrule
+\end{longtable}
+
+\subsection{UC09 à UC12}
+
+\begin{longtable}{@{}p{1.4cm}p{2.2cm}p{3.2cm}p{6.2cm}@{}}
+\toprule
+\textbf{UC} & \textbf{Acteur} & \textbf{Déclencheur} & \textbf{Scénario nominal (résumé)} \\
+\midrule
+UC09 & Admin & Besoin de mise à jour & Édition des fichiers JSON, commit/push Git, redéploiement Vercel, vérification de la publication des contenus actualisés.\\
+UC10 & Admin & Réception d'un message & Réception du message dans la boîte de contact, lecture et traitement, possibilité de réponse directe au visiteur.\\
+UC11 & Admin & Nouvelle question récurrente & Enrichissement de la FAQ locale, vérification des clés API, tests du chatbot en environnement de développement.\\
+UC12 & Système ChatBot & Question utilisateur reçue & Pipeline de traitement: normalisation, matching FAQ, prompt IA si nécessaire, formatage et renvoi de la réponse.\\
+\bottomrule
+\end{longtable}
+
+\section{Plan de tests fonctionnels}
+
+\begin{longtable}{@{}p{1.4cm}p{3.6cm}p{5.6cm}p{2.6cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Objectif} & \textbf{Procédure} & \textbf{Résultat attendu} \\
+\midrule
+TF-01 & Vérifier le chargement accueil & Ouvrir la racine, observer carrousel et cartes rapides. & Page et sections visibles en moins de 3 secondes.\\
+TF-02 & Tester navigation desktop & Cliquer chaque lien du menu principal. & Redirection correcte sur chaque route thématique.\\
+TF-03 & Tester menu mobile & Simuler viewport mobile, ouvrir/fermer menu hamburger. & Menu fluide, liens accessibles et lisibles.\\
+TF-04 & Tester FAQ locale & Poser une question fréquente connue. & Réponse locale immédiate, sans latence IA notable.\\
+TF-05 & Tester fallback IA & Poser une question hors FAQ. & Appel OpenRouter et réponse contextuelle affichée.\\
+TF-06 & Tester erreur IA & Retirer temporairement la clé API et poser une question libre. & Message de service indisponible clair et non bloquant.\\
+TF-07 & Tester formulaire valide & Soumettre nom, email valide, message. & Confirmation d'envoi (SMTP ou mode démo).\\
+TF-08 & Tester validation email & Soumettre un email mal formé. & Message d'erreur de validation, envoi bloqué.\\
+TF-09 & Tester galerie responsive & Visualiser galerie en mobile puis desktop. & Grille adaptée automatiquement aux colonnes prévues.\\
+TF-10 & Tester mise à jour contenu & Modifier un JSON puis recharger la page concernée. & Nouveau contenu visible après build/déploiement.\\
+\bottomrule
+\end{longtable}
+
+\section{Matrice de traçabilité (exigences $\rightarrow$ implémentation)}
+
+\begin{longtable}{@{}p{2.8cm}p{4.6cm}p{4.6cm}@{}}
+\toprule
+\textbf{Exigence} & \textbf{Composant / Route} & \textbf{Source de données / API} \\
+\midrule
+Navigation responsive & Header, Footer, routes App Router & NAV\_ITEMS, routes statiques \\
+Carrousel d'accueil & ImageCarousel, page d'accueil & carousel.json \\
+Pages métier/formation/outils & Pages thématiques + PageHero & fichiers JSON dédiés \\
+Galerie visuelle & GalleryGrid, route /galerie & galerie.json + images \\
+ChatBot hybride & ChatBot + /api/chat & FAQ locale + OpenRouter \\
+Formulaire de contact & ContactezNous + /api/contact & SMTP Gmail / mode démo \\
+Fallback contenu & fetch-content.ts + loader.ts & API distante puis JSON local \\
+Cache-busting images & loader.ts (mtime) & query \_cb injectée sur URLs \\
+Déploiement continu & Vercel + GitHub & build Next.js automatique \\
+\bottomrule
+\end{longtable}
+
+\section{Guide de maintenance et d'évolution}
+
+\subsection{Procédure de mise à jour éditoriale}
+
+Pour maintenir la plateforme à jour sans régression, la démarche recommandée est la suivante :
+\begin{enumerate}
+    \item Identifier la page concernée et le fichier JSON associé.
+    \item Mettre à jour le contenu en conservant la structure attendue par les types TypeScript.
+    \item Vérifier localement le rendu visuel de la page (desktop et mobile).
+    \item Exécuter la compilation et les vérifications de base du projet.
+    \item Commiter avec un message explicite (ex.: \texttt{update contenu formation 2026}).
+    \item Publier sur la branche de déploiement et contrôler la version en production.
+\end{enumerate}
+
+\subsection{Bonnes pratiques de qualité}
+
+\begin{itemize}
+    \item Maintenir la cohérence terminologique sur toutes les pages (même vocabulaire métier).
+    \item Éviter les paragraphes trop longs et privilégier les blocs lisibles (listes, tableaux).
+    \item Vérifier systématiquement les crédits d'images et les sources des chiffres publiés.
+    \item Contrôler le comportement en mode dégradé (absence de clé API, SMTP non configuré).
+    \item Documenter toute modification structurelle dans le README.
+\end{itemize}
+
+\subsection{Plan d'évolution sur 12 mois}
+
+\begin{longtable}{@{}p{2.2cm}p{4.5cm}p{4.9cm}@{}}
+\toprule
+\textbf{Trimestre} & \textbf{Évolution prioritaire} & \textbf{Valeur attendue} \\
+\midrule
+T1 & Refonte de la FAQ et enrichissement des réponses locales & Diminution des appels IA, réponses plus rapides \\
+T2 & Intégration d'un tableau de bord d'administration & Mise à jour de contenu plus simple, moins d'erreurs humaines \\
+T3 & Ajout d'indicateurs analytiques (usage chatbot, pages les plus consultées) & Pilotage par la donnée et amélioration continue \\
+T4 & Préparation d'un module e-commerce local (sans paiement immédiat) & Transition progressive vers une plateforme transactionnelle \\
+\bottomrule
+\end{longtable}
+
+\section{Synthèse opérationnelle finale}
+
+La plateforme BookStore Business Core fournit déjà un socle solide pour la diffusion de connaissances professionnelles sur le métier de libraire au Cameroun. Du point de vue opérationnel, trois axes doivent rester prioritaires : la qualité éditoriale du contenu, la stabilité technique des parcours critiques (navigation, chatbot, contact) et la gouvernance des mises à jour en production.
+
+En pratique, l'équipe projet peut s'appuyer sur une routine mensuelle simple : revue du contenu existant, traitement des retours utilisateurs, ajout de nouvelles entrées FAQ, et vérification de cohérence entre JSON, interface et documentation. Cette discipline permet de conserver une plateforme pédagogique claire, fiable et évolutive, tout en préparant des extensions futures vers l'administration avancée et le e-commerce.
+
+
+\newpage
+% =======================================================
+% BIBLIOGRAPHIE
+% =======================================================
+\addcontentsline{toc}{section}{Bibliographie}
+
+\begin{thebibliography}{99}
+
+\bibitem{nextjs14}
+Vercel Inc. (2024). \emph{Next.js 14 Documentation}. 
+\url{https://nextjs.org/docs}
+
+\bibitem{react18}
+Meta Platforms Inc. (2024). \emph{React 18 Documentation}.
+\url{https://react.dev}
+
+\bibitem{typescript}
+Microsoft Corp. (2024). \emph{TypeScript Documentation}.
+\url{https://www.typescriptlang.org/docs}
+
+\bibitem{tailwind}
+Tailwind Labs (2024). \emph{Tailwind CSS Documentation}.
+\url{https://tailwindcss.com/docs}
+
+\bibitem{nodemailer}
+Nodemailer (2024). \emph{Nodemailer Documentation}.
+\url{https://nodemailer.com/about}
+
+\bibitem{openrouter}
+OpenRouter (2024). \emph{OpenRouter API Documentation}.
+\url{https://openrouter.ai/docs}
+
+\bibitem{vercel}
+Vercel Inc. (2024). \emph{Vercel Documentation}.
+\url{https://vercel.com/docs}
+
+\bibitem{posix}
+IEEE (2017). \emph{IEEE Standard 1003.1-2017 — POSIX.1-2017}.
+\url{https://pubs.opengroup.org/onlinepubs/9699919799}
+
+\bibitem{djotio2025}
+Prof Dr Ing Thomas Djotio Ndié (2025-2026). \emph{Cours de Systèmes d'Exploitation}. 
+École Nationale Supérieure Polytechnique de Yaoundé.
+
+\bibitem{tanenbaum}
+Tanenbaum, A. S. (2015). \emph{Modern Operating Systems} (4th ed.). Pearson.
+
+\bibitem{unsplash}
+Unsplash (2024). \emph{Unsplash License}.
+\url{https://unsplash.com/license}
+
+\end{thebibliography}
+
+\end{document}

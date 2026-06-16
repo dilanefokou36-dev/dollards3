@@ -1,0 +1,113 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{Remerciements}{2}{section*.1}%
+\contentsline {section}{Résumé}{3}{section*.2}%
+\contentsline {section}{Liste des sigles et abréviations}{10}{section*.6}%
+\contentsline {section}{Introduction générale}{11}{section*.7}%
+\contentsline {part}{I\hspace {1em}Cahier de charge}{11}{part.1}%
+\contentsline {section}{\numberline {1}Présentation du domaine}{11}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Le métier de libraire}{11}{subsection.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.1}Définition et historique}{11}{subsubsection.1.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.2}La librairie au Cameroun}{11}{subsubsection.1.1.2}%
+\contentsline {subsubsection}{\numberline {1.1.3}Enjeux et perspectives}{12}{subsubsection.1.1.3}%
+\contentsline {subsection}{\numberline {1.2}Analyse de l'existant}{12}{subsection.1.2}%
+\contentsline {subsubsection}{\numberline {1.2.1}Plateformes similaires}{12}{subsubsection.1.2.1}%
+\contentsline {subsubsection}{\numberline {1.2.2}Limites identifiées}{12}{subsubsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.3}Cahier des charges}{13}{subsection.1.3}%
+\contentsline {subsubsection}{\numberline {1.3.1}Besoins fonctionnels}{13}{subsubsection.1.3.1}%
+\contentsline {subsubsection}{\numberline {1.3.2}Besoins non fonctionnels}{13}{subsubsection.1.3.2}%
+\contentsline {section}{\numberline {2}Technologies et outils}{13}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Architecture client-serveur}{13}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Framework Next.js 14}{14}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}React 18}{14}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}TypeScript}{15}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Tailwind CSS 3}{15}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}Nodemailer}{16}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}API OpenRouter et Intelligence Artificielle}{16}{subsection.2.7}%
+\contentsline {subsection}{\numberline {2.8}Vercel (déploiement)}{17}{subsection.2.8}%
+\contentsline {subsection}{\numberline {2.9}Justification du choix technologique}{17}{subsection.2.9}%
+\contentsline {part}{II\hspace {1em}Modèle mathématique}{17}{part.2}%
+\contentsline {section}{\numberline {3}Cadre formel et notations}{18}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Ensembles fondamentaux}{18}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Fonctions de base}{18}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Modélisation des prix et des marges}{18}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Prix de vente TTC}{18}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Marge nette}{19}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Cas des livres d'occasion et remises}{19}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Modélisation des flux financiers}{19}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Graphe de flux}{19}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Répartition du chiffre d'affaires}{19}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Saisonnalité}{20}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Modélisation des interactions réseau-métier}{20}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Graphe de communication}{20}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Fonction de correspondance conceptuelle}{20}{subsection.6.2}%
+\contentsline {section}{\numberline {7}Règles de gestion formalisées}{21}{section.7}%
+\contentsline {section}{\numberline {8}Indicateurs d'évaluation}{21}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Indicateurs web}{21}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Indice d'accessibilité du livre}{21}{subsection.8.2}%
+\contentsline {part}{III\hspace {1em}Conception}{22}{part.3}%
+\contentsline {section}{\numberline {9}Architecture globale du système}{22}{section.9}%
+\contentsline {section}{\numberline {10}Diagramme de cas d'utilisation}{22}{section.10}%
+\contentsline {section}{\numberline {11}Diagramme de classes}{23}{section.11}%
+\contentsline {section}{\numberline {12}Diagrammes de séquence}{25}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Navigation et chargement d'une page}{25}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Interaction avec le ChatBot}{25}{subsection.12.2}%
+\contentsline {subsection}{\numberline {12.3}Envoi du formulaire de contact}{26}{subsection.12.3}%
+\contentsline {section}{\numberline {13}Diagramme d'activité}{26}{section.13}%
+\contentsline {subsection}{\numberline {13.1}Chargement du contenu}{26}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}Processus du ChatBot}{27}{subsection.13.2}%
+\contentsline {section}{\numberline {14}Diagramme de composants}{27}{section.14}%
+\contentsline {section}{\numberline {15}Diagramme de déploiement}{28}{section.15}%
+\contentsline {part}{IV\hspace {1em}Réalisation et implémentation}{28}{part.4}%
+\contentsline {section}{\numberline {16}Structure du projet}{28}{section.16}%
+\contentsline {section}{\numberline {17}Composants réutilisables}{30}{section.17}%
+\contentsline {subsection}{\numberline {17.1}Header et Footer}{30}{subsection.17.1}%
+\contentsline {subsection}{\numberline {17.2}PageHero}{30}{subsection.17.2}%
+\contentsline {subsection}{\numberline {17.3}ImageCarousel}{31}{subsection.17.3}%
+\contentsline {section}{\numberline {18}Pages et routes}{32}{section.18}%
+\contentsline {subsection}{\numberline {18.1}Page d'accueil}{32}{subsection.18.1}%
+\contentsline {subsection}{\numberline {18.2}Pages thématiques}{32}{subsection.18.2}%
+\contentsline {section}{\numberline {19}API Routes}{33}{section.19}%
+\contentsline {subsection}{\numberline {19.1}API de chat (/api/chat)}{33}{subsection.19.1}%
+\contentsline {subsection}{\numberline {19.2}API de contact (/api/contact)}{34}{subsection.19.2}%
+\contentsline {section}{\numberline {20}ChatBot intelligent}{35}{section.20}%
+\contentsline {subsection}{\numberline {20.1}Architecture de la FAQ locale}{35}{subsection.20.1}%
+\contentsline {subsection}{\numberline {20.2}Algorithmes de matching}{36}{subsection.20.2}%
+\contentsline {section}{\numberline {21}Gestion du contenu}{36}{section.21}%
+\contentsline {subsection}{\numberline {21.1}Système de fallback API/JSON}{36}{subsection.21.1}%
+\contentsline {subsection}{\numberline {21.2}Cache-busting des images}{37}{subsection.21.2}%
+\contentsline {section}{\numberline {22}Design et interface utilisateur}{38}{section.22}%
+\contentsline {subsection}{\numberline {22.1}Charte graphique}{38}{subsection.22.1}%
+\contentsline {subsection}{\numberline {22.2}Responsive design}{38}{subsection.22.2}%
+\contentsline {section}{\numberline {23}Déploiement}{38}{section.23}%
+\contentsline {subsection}{\numberline {23.1}Configuration Vercel}{38}{subsection.23.1}%
+\contentsline {subsection}{\numberline {23.2}Variables d'environnement}{39}{subsection.23.2}%
+\contentsline {subsection}{\numberline {23.3}CI/CD}{39}{subsection.23.3}%
+\contentsline {part}{V\hspace {1em}Discussion et perspectives}{39}{part.5}%
+\contentsline {section}{\numberline {24}Discussion}{39}{section.24}%
+\contentsline {subsection}{\numberline {24.1}Difficultés rencontrées}{39}{subsection.24.1}%
+\contentsline {subsection}{\numberline {24.2}Limites du projet}{40}{subsection.24.2}%
+\contentsline {section}{\numberline {25}Perspectives}{40}{section.25}%
+\contentsline {subsection}{\numberline {25.1}Améliorations envisagées}{40}{subsection.25.1}%
+\contentsline {subsection}{\numberline {25.2}Évolutions futures}{40}{subsection.25.2}%
+\contentsline {section}{Conclusion générale}{41}{section*.8}%
+\contentsline {section}{\numberline {A}Guide d'installation et d'utilisation}{42}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}Prérequis}{42}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}Installation locale}{42}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.3}Déploiement sur Vercel}{42}{subsection.A.3}%
+\contentsline {section}{\numberline {B}Captures d'écran}{42}{appendix.B}%
+\contentsline {subsection}{\numberline {B.1}Page d'accueil}{42}{subsection.B.1}%
+\contentsline {subsection}{\numberline {B.2}Page Économie}{42}{subsection.B.2}%
+\contentsline {subsection}{\numberline {B.3}ChatBot}{43}{subsection.B.3}%
+\contentsline {subsection}{\numberline {B.4}Page Galerie}{43}{subsection.B.4}%
+\contentsline {section}{\numberline {C}Descriptions détaillées des cas d'utilisation}{43}{appendix.C}%
+\contentsline {subsection}{\numberline {C.1}UC01 à UC04}{43}{subsection.C.1}%
+\contentsline {subsection}{\numberline {C.2}UC05 à UC08}{43}{subsection.C.2}%
+\contentsline {subsection}{\numberline {C.3}UC09 à UC12}{44}{subsection.C.3}%
+\contentsline {section}{\numberline {D}Plan de tests fonctionnels}{44}{appendix.D}%
+\contentsline {section}{\numberline {E}Matrice de traçabilité (exigences $\rightarrow $ implémentation)}{46}{appendix.E}%
+\contentsline {section}{\numberline {F}Guide de maintenance et d'évolution}{47}{appendix.F}%
+\contentsline {subsection}{\numberline {F.1}Procédure de mise à jour éditoriale}{47}{subsection.F.1}%
+\contentsline {subsection}{\numberline {F.2}Bonnes pratiques de qualité}{47}{subsection.F.2}%
+\contentsline {subsection}{\numberline {F.3}Plan d'évolution sur 12 mois}{47}{subsection.F.3}%
+\contentsline {section}{\numberline {G}Synthèse opérationnelle finale}{47}{appendix.G}%
+\contentsline {section}{Bibliographie}{49}{appendix.G}%
